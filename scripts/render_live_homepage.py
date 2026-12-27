@@ -148,10 +148,7 @@ def selected_breaking_visible(live: dict, archive: dict, now: dt.datetime) -> li
         if breaking:
             return pick_diverse(breaking, 2)
 
-    # When an incident ends, keep its newest verified outcome in this rail until
-    # the next breaking item or local update replaces it. If publishing has been
-    # quiet for longer than a day, retain one clearly dated archive fallback so
-    # the established mobile stack never collapses into the header.
+    # Match the client-side freshness cutoff even when publishing is paused.
     archive_rows = [
         row for row in (archive.get("items") or [])
         if isinstance(row, dict)
@@ -165,7 +162,7 @@ def selected_breaking_visible(live: dict, archive: dict, now: dt.datetime) -> li
         reverse=True,
     )
     fresh = [row for row in local if base.age(row, now) <= FRESH_LOCAL_MAX_AGE]
-    return (fresh or local)[:1]
+    return fresh[:1]
 
 
 def editorial_hero(home: dict, live: dict, archive: dict, now: dt.datetime):

@@ -15,7 +15,8 @@
       "editorialScore": 66,
       "fingerprint": "cc143ac35bf0165ee4e7",
       "updatedAt": "2026-09-04T01:20:53Z",
-      "updateCount": 2
+      "updateCount": 2,
+      "archiveHidden": true
     },
     {
       "headline": "What 26,503 fish revealed about a damaged local marsh.",
@@ -27,7 +28,8 @@
       "image": "/assets/home/fishway.webp",
       "alt": "The Burlington Canal Fishway and surrounding marsh habitat.",
       "editorialScore": 62,
-      "fingerprint": "3fee959fb384cd571315"
+      "fingerprint": "3fee959fb384cd571315",
+      "archiveHidden": true
     },
     {
       "headline": "Candidate nominations have closed. Here is the registered field.",
@@ -37,9 +39,12 @@
       "path": "/articles/auto/2026-08-24-candidate-nominations-have-closed-here-is-the-registered-field.html",
       "sourceUrl": "https://myvote.burlington.ca/for-voters/list-of-candidates/",
       "visual": "candidate-collage",
-      "alt": "Available Burlington mayoral candidate portraits with a note that five candidates are registered.",
+      "alt": "A folded ballot goes into a ballot box.",
       "editorialScore": 81,
-      "fingerprint": "9fd9fa8080a56c05afad"
+      "fingerprint": "9fd9fa8080a56c05afad",
+      "image": "/assets/editorial/dec26/vote.webp",
+      "credit": "Burlington News illustration",
+      "imageRights": "Original AI-assisted editorial illustration for Burlington News"
     },
     {
       "headline": "Burlington’s ward map changed. Check yours before voting.",
@@ -48,10 +53,12 @@
       "tag": "Your ward",
       "path": "/articles/auto/2026-08-24-burlington-s-ward-map-changed-check-yours-before-voting.html",
       "sourceUrl": "https://myvote.burlington.ca/news/posts/new-ward-boundaries-in-effect-for-the-2026-municipal-election-has-your-ward-changed/",
-      "image": "/assets/editorial/burlington-wards-2026.svg",
-      "alt": "Simplified orientation map of Burlington’s six 2026 voting wards.",
+      "image": "/assets/editorial/dec26/wards.webp",
+      "alt": "Sun and shade divide a street of homes and apartment buildings.",
       "editorialScore": 81,
-      "fingerprint": "eb6814326c5ea5c6dce0"
+      "fingerprint": "eb6814326c5ea5c6dce0",
+      "credit": "Burlington News illustration",
+      "imageRights": "Original AI-assisted editorial illustration for Burlington News"
     }
   ]
 }

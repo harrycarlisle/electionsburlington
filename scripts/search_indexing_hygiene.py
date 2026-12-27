@@ -196,7 +196,7 @@ def existing_news_schema(doc: str) -> dict:
             candidates.extend(node for node in payload if isinstance(node, dict))
         for node in candidates:
             kinds = node.get("@type")
-            if kinds == "NewsArticle" or (isinstance(kinds, list) and "NewsArticle" in kinds):
+            if kinds in ("NewsArticle", "ShortStory") or (isinstance(kinds, list) and "NewsArticle" in kinds):
                 return node
     return {}
 
@@ -337,7 +337,9 @@ def normalize_story(path: Path, hints: dict[str, str]) -> tuple[bool, str]:
     canonical_path = f"/stories/{slug}/"
     canonical = BASE + canonical_path
     doc = remove_source_only_redirects(doc)
-    doc = remove_meta(doc, "name", "robots")
+    if existing_news_schema(doc).get("@type") == "ShortStory":
+        return True, doc
+    doc = upsert_meta(doc, "name", "robots", "index,follow,max-image-preview:large")
     doc = upsert_canonical(doc, canonical)
     doc = upsert_meta(doc, "property", "og:url", canonical)
     doc = upsert_meta(doc, "name", "author", "Burlington News")
@@ -373,6 +375,10 @@ def normalize_story(path: Path, hints: dict[str, str]) -> tuple[bool, str]:
         schema["datePublished"] = published
     if modified:
         schema["dateModified"] = modified
+    original = existing_news_schema(doc)
+    for field in ("citation", "articleSection", "inLanguage"):
+        if field in original:
+            schema[field] = original[field]
     doc = replace_news_schema(doc, schema)
     return True, doc
 
@@ -427,7 +433,7 @@ def story_records(hints: dict[str, str]) -> list[dict]:
         title = first_h1(doc) or page_title(doc)
         pub = published_date(doc, canonical_path, hints)
         mod = modified_date(doc, pub)
-        records.append({"path": canonical_path, "title": title, "published": pub, "modified": mod})
+        records.append({"path": canonical_path, "title": title, "published": pub, "modified": mod, "type": existing_news_schema(doc).get("@type")})
     return records
 
 
@@ -471,7 +477,7 @@ def date_part(value: str) -> dt.date | None:
 def build_news_sitemap(stories: list[dict]) -> None:
     today = dt.datetime.now(dt.timezone.utc).date()
     cutoff = today - dt.timedelta(days=2)
-    current = [row for row in stories if (date_part(row.get("published", "")) or dt.date.min) >= cutoff]
+    current = [row for row in stories if row.get("type") == "NewsArticle" and (date_part(row.get("published", "")) or dt.date.min) >= cutoff]
     current.sort(key=lambda row: row.get("published", ""), reverse=True)
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
@@ -510,7 +516,7 @@ def validate(stories: list[dict]) -> list[str]:
             errors.append(f"{path.relative_to(ROOT)}: real story is noindex")
         schema = existing_news_schema(doc)
         if not schema:
-            errors.append(f"{path.relative_to(ROOT)}: missing NewsArticle schema")
+            errors.append(f"{path.relative_to(ROOT)}: missing story schema")
             continue
         publisher = schema.get("publisher") if isinstance(schema.get("publisher"), dict) else {}
         logo = publisher.get("logo") if isinstance(publisher.get("logo"), dict) else {}

@@ -156,23 +156,23 @@
 
   function heroForPath() {
     const map = {
-      '730-brant-vacant-building': ['/assets/editorial/730-brant-vacant-building.webp', 'Editorial visual of a vacant four-storey commercial building, grounded in the 730 Brant Street site. Not a fire-scene photograph.', 'Burlington News editorial visual'],
-      'back-to-school-2026': ['/assets/home/school-bus.webp', 'A yellow Ontario school bus', 'Photo credit in source story'],
-      'burlington-rabies-bat-2026': ['/assets/explore/night-sky-mount-nemo.webp', 'Night sky over Burlington-area escarpment', 'Burlington News visual'],
+      '730-brant-vacant-building': ["/assets/editorial/730-brant-vacant-building.webp","A vacant four-storey commercial building on Brant Street.","Burlington News illustration of 730 Brant St."],
+      'back-to-school-2026': ["/assets/back-to-school.png","Students walking toward a school entrance beside a yellow school bus.","Burlington News visual"],
+      'burlington-rabies-bat-2026': ["/assets/editorial/dec26/bat.webp","A bat hangs under the eaves of a house at dusk.","Burlington News illustration"],
       'fishway-26000-fish': ['/assets/home/fishway.webp', 'Cootes Paradise Fishway', 'Photo credit in source story'],
-      'millcroft-phase-2-138-homes': ['/assets/explore/burlington-orientation-map.svg', 'Orientation map of Burlington', 'Burlington News map'],
-      'nelson-quarry-tribunal-decision': ['/assets/explore/night-sky-mount-nemo.webp', 'Mount Nemo and the Burlington escarpment area', 'Burlington News visual'],
-      'ontario-student-rights-school': ['/assets/home/school-rights.webp', 'Students arriving at an Ontario school', 'Burlington News illustration'],
-      'ribfest-2026': ['/assets/home/ribs.webp', 'Barbecue ribs at a festival', 'Photo credit in source story'],
+      'millcroft-phase-2-138-homes': ["/assets/editorial/dec26/fairway.webp","A line of homes borders a golf green in the early morning.","Burlington News illustration · Illustrative view"],
+      'nelson-quarry-tribunal-decision': ["/assets/editorial/dec26/quarry.webp","An open quarry with exposed rock and a tree line in the distance.","Burlington News visual"],
+      'ontario-student-rights-school': ["/assets/editorial/dec26/phone.webp","A student puts a phone into a backpack in a classroom.","Burlington News illustration"],
+      'ribfest-2026': ["/assets/rib-fest.png","Ribs cooking on a grill at Burlington Ribfest.","Burlington News visual"],
       'salamander-road-closure': ['/assets/home/salamander.webp', 'Jefferson salamander', 'Photo credit in source story'],
       'skyway-bridge-story': ['/assets/home/skyway-reader.webp', 'Burlington Bay James N. Allan Skyway', 'Photo credit in source story'],
-      'upper-middle-road-construction-2026': ['/assets/explore/burlington-orientation-map.svg', 'Orientation map of Burlington', 'Burlington News map'],
+      'upper-middle-road-construction-2026': ["/assets/editorial/dec26/construction.webp","A multi-lane road narrows near an orange construction barrier.","Burlington News visual"],
       'burlington-data-centre-not-ai': ['/assets/stories/data-centre/proposed-data-centre-3110-south-service-road.webp', 'Illustrative concept and site context for the proposed data centre at 3110 South Service Road, Burlington. This is not a rendering of the final building.', 'Illustrative site concept for 3110 South Service Road. This is not a rendering of the final building.'],
       'burlington-hotspots-0-24': ['/assets/ultimate-frisbee-burlington.png', 'Burlington ultimate players on a grass field during a recreational game.', ''],
       'burlington-ultimate-team-0-24': ['/assets/ultimate-frisbee-burlington.png', 'Burlington ultimate players on a grass field during a recreational game.', ''],
       'how-bad-is-burlington-crime': ['/assets/stories/public-safety/halton-police-crime-burlington.webp', 'Illustrative Burlington News visual of a Halton Regional Police vehicle behind crime-scene tape.', 'Burlington News visual'],
       'nostalgia-games-cafe-closure': ['/assets/local-business/nostalgia-games-cafe.webp', 'The interior of Nostalgia Candy Café, with a blue counter, wooden tables and a wall logo.', ''],
-      'e-scooter-burlington-rules': ['/assets/editorial/centennial-trail-e-scooter.webp', 'Diagram showing e-scooters are allowed only on Centennial Trail between Brant Street and Burloak Drive.', 'Burlington News diagram']
+      'e-scooter-burlington-rules': ["/assets/e-scooter.png","A person riding an e-scooter along the right side of a suburban street.","Burlington News visual"]
     };
     return map[currentSlug] || ['/assets/editorial/home-share.webp', 'Burlington News', 'Burlington News'];
   }
@@ -371,7 +371,7 @@
     const items = (payload.items || []).filter(item => {
       const url = String(item.url || '');
       if (!url || url.startsWith('http')) return false;
-      const slug = url.replace(/^articles\/(?:auto\/)?/, '').replace(/\.html$/, '').replace(/^.*\//, '');
+      const slug = url.replace(/\/$/, '').split('/').pop().replace(/\.html$/, '');
       return slug && slug !== currentSlug;
     });
     items.forEach(item => {
@@ -507,7 +507,7 @@
   }
 
   function addSchema() {
-    if (document.getElementById('articleStructuredData')) return;
+    if (document.getElementById('articleStructuredData') || [...document.querySelectorAll('script[type="application/ld+json"]')].some(s => /"@type"\s*:\s*"(?:NewsArticle|Article|ShortStory)"/.test(s.textContent))) return;
     const title = document.querySelector('.article-head h1')?.textContent?.trim() || document.title;
     const description = document.querySelector('meta[name="description"]')?.content || '';
     const image = document.querySelector('.article-hero img')?.src || 'https://burlingtonnews.ca/assets/editorial/home-share.webp';
@@ -529,7 +529,7 @@
 
   function normalizeArticleMeta() {
     const description = document.querySelector('meta[name="description"]')?.content || '';
-    const title = document.querySelector('.article-head h1')?.textContent?.trim() || document.title.replace(/\s*\|\s*Burlington News.*/, '');
+    const title = document.querySelector('meta[property="article:section"][content="Sports fiction"]') ? document.querySelector('meta[property="og:title"]').content : document.querySelector('.article-head h1')?.textContent?.trim() || document.title.replace(/\s*\|\s*Burlington News.*/, '');
     const hero = document.querySelector('.article-hero img');
     const image = hero?.src || 'https://burlingtonnews.ca/assets/editorial/home-share.webp';
     const canonical = document.querySelector('link[rel="canonical"]');

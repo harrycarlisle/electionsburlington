@@ -51,7 +51,10 @@ def main() -> int:
         write_copy(src, dest)
     count = 0
     for article in sorted((ROOT / "articles").glob("*.html")) + sorted((ROOT / "articles" / "auto").glob("*.html")):
-        write_story_copy(article, ROOT / "stories" / article.stem / "index.html")
+        dest = ROOT / "stories" / article.stem / "index.html"
+        if dest.exists() and "article-body" in dest.read_text(encoding="utf-8") and "article-body" not in article.read_text(encoding="utf-8"):
+            continue
+        write_story_copy(article, dest)
         count += 1
     print(f"Published {len(pairs)} section URLs and {count} story URLs")
     return 0

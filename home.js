@@ -18,57 +18,57 @@ import {
 
   const BREAKING_HERO_OVERRIDES={
     'burlington-maple-richmond-fatal-hit-and-run':{
-      image:'assets/IMG_4780.jpeg',
-      alt:'Image related to the fatal hit-and-run investigation near Maple Avenue and Richmond Road in Burlington.',
+      image:"assets/editorial/dec26/crosswalk.webp",
+      alt:"An amber pedestrian stop signal at an intersection.",
       deck:'Police are asking for help finding a dark sedan after Thursday’s collision near Maple Avenue and Richmond Road.'
     },
     '57a3ede36411e1b6':{
-      image:'assets/cops-2.png',
-      alt:'Police vehicles and emergency lights at a nighttime police scene.',
+      image:"assets/editorial/dec26/police-lights.webp",
+      alt:"Red and blue lights reflected in rain on a police car.",
       deck:'Several people fled as officers arrived on Mud Street East, and the Shooting Response Team is investigating what happened.'
     },
     'police-seize-five-firearms-mud-street':{
-      image:'assets/cops-2.png',
-      alt:'Police vehicles and emergency lights at a nighttime police scene.',
+      image:"assets/editorial/dec26/police-lights.webp",
+      alt:"Red and blue lights reflected in rain on a police car.",
       deck:'Several people fled as officers arrived on Mud Street East, and the Shooting Response Team is investigating what happened.'
     }
   };
 
   /* Only reference assets that actually exist in the published repository. */
   const IMAGE_OVERRIDES={
-    'e-scooter-burlington-rules':'assets/e-scooter.png',
-    'burlington-rabies-bat-2026':'assets/bat.png',
-    'upper-middle-road-construction-2026':'assets/upper-middle-construction.png',
-    'burlington-road-closures-september-2026':'assets/road-closure.png',
-    'burlington-flood-protection-90-million':'assets/upper-middle-construction.png',
-    'sekisui-burlington-modular-factory':'assets/condo-construction.png',
-    'ribfest-2026':'assets/rib-fest.png',
-    'ontario-student-rights-school':'assets/back-to-school.png',
-    'back-to-school-2026':'assets/back-to-school.png',
-    'millcroft-phase-2-138-homes':'assets/condo-construction.png',
-    'costco-burloak-wyecroft':'assets/costco.png',
-    'nelson-quarry-tribunal-decision':'assets/nelson-quarry.png',
-    'burlington-maple-richmond-fatal-hit-and-run':'assets/IMG_4780.jpeg',
-    '57a3ede36411e1b6':'assets/cops-2.png',
-    'police-seize-five-firearms-mud-street':'assets/cops-2.png'
+    'e-scooter-burlington-rules':"assets/e-scooter.png",
+    'burlington-rabies-bat-2026':"assets/editorial/dec26/bat.webp",
+    'upper-middle-road-construction-2026':"assets/editorial/dec26/construction.webp",
+    'burlington-road-closures-september-2026':"assets/road-closure.png",
+    'burlington-flood-protection-90-million':"assets/editorial/dec26/storm-drain.webp",
+    'sekisui-burlington-modular-factory':"assets/editorial/dec26/prefabrication.webp",
+    'ribfest-2026':"assets/rib-fest.png",
+    'ontario-student-rights-school':"assets/editorial/dec26/phone.webp",
+    'back-to-school-2026':"assets/back-to-school.png",
+    'millcroft-phase-2-138-homes':"assets/editorial/dec26/fairway.webp",
+    'costco-burloak-wyecroft':"assets/costco.png",
+    'nelson-quarry-tribunal-decision':"assets/editorial/dec26/quarry.webp",
+    'burlington-maple-richmond-fatal-hit-and-run':"assets/editorial/dec26/crosswalk.webp",
+    '57a3ede36411e1b6':"assets/editorial/dec26/police-lights.webp",
+    'police-seize-five-firearms-mud-street':"assets/editorial/dec26/police-lights.webp"
   };
 
   const ALT_OVERRIDES={
-    'e-scooter-burlington-rules':'A person riding an e-scooter along the right side of a suburban Burlington-area street.',
-    'burlington-rabies-bat-2026':'A bat hanging beneath the eaves of a suburban home at dusk.',
-    'upper-middle-road-construction-2026':'Road construction on a wide Burlington arterial road.',
-    'burlington-road-closures-september-2026':'Road construction and lane restrictions on a Burlington arterial road.',
-    'burlington-flood-protection-90-million':'Infrastructure construction along a Burlington roadway.',
-    'sekisui-burlington-modular-factory':'Residential construction underway in the Burlington area.',
-    'ribfest-2026':'Ribs cooking on a grill at Burlington Ribfest.',
-    'ontario-student-rights-school':'Students walking toward a school entrance beside a yellow school bus.',
-    'back-to-school-2026':'Students walking toward a school entrance beside a yellow school bus.',
-    'millcroft-phase-2-138-homes':'A mid-rise residential building under construction with a tower crane.',
-    'costco-burloak-wyecroft':'Costco storefront and entrance in a suburban shopping area.',
-    'nelson-quarry-tribunal-decision':'Nelson Quarry and the Mount Nemo area in north Burlington.',
-    'burlington-maple-richmond-fatal-hit-and-run':'Image related to the fatal hit-and-run investigation near Maple Avenue and Richmond Road in Burlington.',
-    '57a3ede36411e1b6':'Police vehicles and emergency lights at a nighttime police scene.',
-    'police-seize-five-firearms-mud-street':'Police vehicles and emergency lights at a nighttime police scene.'
+    'e-scooter-burlington-rules':"A person riding an e-scooter along the right side of a suburban street.",
+    'burlington-rabies-bat-2026':"A bat hangs under the eaves of a house at dusk.",
+    'upper-middle-road-construction-2026':"A multi-lane road narrows near an orange construction barrier.",
+    'burlington-road-closures-september-2026':"Road construction and lane restrictions on a Burlington arterial road.",
+    'burlington-flood-protection-90-million':"Water rushes into a curbside storm drain during heavy rain.",
+    'sekisui-burlington-modular-factory':"A prefabricated building module under a gantry crane inside a factory.",
+    'ribfest-2026':"Ribs cooking on a grill at Burlington Ribfest.",
+    'ontario-student-rights-school':"A student puts a phone into a backpack in a classroom.",
+    'back-to-school-2026':"Students walking toward a school entrance beside a yellow school bus.",
+    'millcroft-phase-2-138-homes':"A line of homes borders a golf green in the early morning.",
+    'costco-burloak-wyecroft':"Costco storefront and entrance in a suburban shopping area.",
+    'nelson-quarry-tribunal-decision':"An open quarry with exposed rock and a tree line in the distance.",
+    'burlington-maple-richmond-fatal-hit-and-run':"An amber pedestrian stop signal at an intersection.",
+    '57a3ede36411e1b6':"Red and blue lights reflected in rain on a police car.",
+    'police-seize-five-firearms-mud-street':"Red and blue lights reflected in rain on a police car."
   };
 
   const imageFor=item=>BREAKING_HERO_OVERRIDES[item?.id]?.image||IMAGE_OVERRIDES[item?.id]||item?.image||'';

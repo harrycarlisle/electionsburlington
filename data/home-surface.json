@@ -1,33 +1,61 @@
 {
-  "generatedFor": "2026-08-31",
+  "generatedFor": "2026-12-27",
   "method": "Evidence/rights gates first. Placement blends interest, relevance, novelty, familiarity, consequence, source confidence, originality, visual strength, freshness, radar context and rotation pressure, then applies a diversity rerank so nearby homepage slots prefer different categories and subjects. Editorial story-overrides are applied before ranking so approved headlines and imagery persist across generated homepage surfaces.",
   "feature": [
     {
-      "id": "domcon-2026-burlington-atrium",
-      "kind": "original",
-      "headline": "Nationalist conference moved to Burlington after two Hamilton venues cancelled bookings",
-      "deck": "DomCon 2026 was held at The Atrium on North Service Road. The private venue says it did not know the Dominion Society's background when it accepted the booking.",
-      "label": "Local affairs",
+      "id": "why-brant-street-pier-turns-red",
+      "kind": "feature",
+      "headline": "Why does Burlington’s Brant Street Pier turn red?",
+      "deck": "Community groups can book the beacon four months ahead. A patch of fog you can’t see from Spencer Smith Park can change the colour.",
+      "label": "On the waterfront",
       "labelEssential": true,
-      "topic": "city",
+      "topic": "history",
       "subjects": [
-        "domcon",
-        "dominion-society",
-        "the-atrium",
-        "private-venues",
-        "hamilton",
-        "burlington"
+        "pier lights",
+        "Spencer Smith Park",
+        "waterfront",
+        "fog",
+        "beacon"
       ],
-      "url": "stories/domcon-2026-burlington-atrium/",
-      "image": "assets/editorial/domcon-hamilton-to-burlington.png",
-      "alt": "Graphic showing DomCon moving along the QEW from two cancelled Hamilton venues to Burlington.",
-      "credit": "Burlington News graphic",
-      "published": "2026-08-31",
-      "activeFrom": "2026-08-31",
-      "storyGoal": "Explain how DomCon relocated from two cancelled Hamilton bookings to a private Burlington venue and identify the unanswered questions about the booking and notice.",
-      "publishedAt": "2026-08-31T16:00:00-04:00",
-      "datePublished": "2026-08-31T16:00:00-04:00",
-      "placementScore": 100,
+      "url": "stories/why-brant-street-pier-turns-red/",
+      "image": "assets/editorial/dec26/pier.webp",
+      "alt": "A red beacon reflects in Lake Ontario at Burlington’s Brant Street Pier.",
+      "credit": "Burlington News illustration",
+      "published": "2026-12-27",
+      "activeFrom": "2026-12-27",
+      "storyGoal": "The Brant Street Pier beacon turns red automatically in bad weather, even when fog is invisible from shore. Here’s how to check the lighting schedule.",
+      "publishedAt": "2026-12-27T17:52:00-05:00",
+      "datePublished": "2026-12-27T17:52:00-05:00",
+      "placementScore": 90,
+      "status": "normal"
+    },
+    {
+      "id": "who-rides-free-burlington-transit",
+      "kind": "explainer",
+      "headline": "Who rides Burlington Transit for free?",
+      "deck": "A 17-year-old boarding on Saturday could pay nothing, $2.85 or $3.75. It depends on which card they tap.",
+      "label": "Burlington Transit",
+      "labelEssential": true,
+      "topic": "roads",
+      "subjects": [
+        "bus fares",
+        "PRESTO",
+        "transit",
+        "seniors",
+        "youth",
+        "children",
+        "SPLIT"
+      ],
+      "url": "stories/who-rides-free-burlington-transit/",
+      "image": "assets/editorial/dec26/bus.webp",
+      "alt": "A passenger with a backpack boards a city bus as dusk falls.",
+      "credit": "Burlington News illustration",
+      "published": "2026-12-27",
+      "activeFrom": "2026-12-27",
+      "storyGoal": "Who rides for free, when youth fares apply and how to set up a PRESTO card for children, teens and seniors on Burlington Transit.",
+      "publishedAt": "2026-12-27T17:52:00-05:00",
+      "datePublished": "2026-12-27T17:52:00-05:00",
+      "placementScore": 84,
       "status": "normal"
     },
     {
@@ -46,183 +74,216 @@
         "citizen-action"
       ],
       "url": "articles/burlington-recycling-pilot-1971.html",
-      "image": "assets/editorial/burlington-recycling-1971.webp",
-      "alt": "A 1970s kitchen counter with a glass jar, metal can, newspapers and sorting bags, with Burlington homes beyond the window.",
-      "credit": "Burlington News editorial reconstruction",
+      "image": "assets/editorial/dec26/recycling.webp",
+      "alt": "Tied newspapers and a paper bag of sorted glass bottles at a curb in the 1970s.",
+      "credit": "Burlington News illustration · Historical reconstruction",
       "published": "2026-08-31",
       "activeFrom": "2026-08-31",
       "storyGoal": "Reconstruct Burlington's 1971 curbside recycling experiment and explain why weak weekly set-out numbers concealed much broader participation and a lesson about the public infrastructure recycling would require.",
       "publishedAt": "2026-08-31T09:04:00-04:00",
       "datePublished": "2026-08-31T09:04:00-04:00",
-      "placementScore": 92,
+      "placementScore": 82,
       "status": "normal"
     },
     {
-      "id": "which-burlington-intersection-is-worst",
-      "kind": "original",
-      "headline": "Which Burlington intersection is actually the worst?",
-      "deck": "The public records point to a larger problem along one of Burlington's busiest roads.",
-      "label": "Road safety",
+      "id": "burlington-transit-go-train-one-fare",
+      "kind": "explainer",
+      "headline": "Is the Burlington bus free if you take the GO train?",
+      "deck": "The bus reader can show a $2.85 fare on your way to Burlington GO and $0 on the way home. Both can be right.",
+      "label": "GO Transit",
       "labelEssential": true,
-      "topic": "traffic",
+      "topic": "roads",
       "subjects": [
-        "intersections",
-        "road-safety",
-        "guelph-line",
-        "traffic-data"
+        "PRESTO",
+        "commute",
+        "One Fare",
+        "GO Transit",
+        "transfers",
+        "bus"
       ],
-      "url": "articles/which-burlington-intersection-is-worst.html",
-      "image": "assets/burling-car-crash.png",
-      "alt": "Illustration of a damaged car and motorcycle at an intersection; not a photograph of a collision discussed in this article.",
+      "url": "stories/burlington-transit-go-train-one-fare/",
+      "image": "assets/editorial/dec26/go.webp",
+      "alt": "A green double-decker GO train and a city bus at a station.",
       "credit": "Burlington News illustration",
-      "published": "2026-08-28",
-      "activeFrom": "2026-08-28",
-      "storyGoal": "Use collision counts, red-light camera totals and engineering records to explain why Burlington's worst intersection changes by the measure used, and why different problems keep appearing along Guelph Line.",
-      "publishedAt": "2026-08-28T17:55:00-04:00",
-      "datePublished": "2026-08-28T17:55:00-04:00",
-      "placementScore": 86,
-      "status": "normal"
-    },
-    {
-      "id": "king-road-magnetic-hill",
-      "kind": "original",
-      "headline": "Why do cars appear to roll uphill on Burlington's King Road?",
-      "deck": "For decades, one short stretch of King Road has made Burlington drivers question which way is down. The explanation is stranger than a hidden magnet.",
-      "label": "Local mysteries",
-      "labelEssential": true,
-      "topic": "history",
-      "subjects": [
-        "king-road",
-        "magnetic-hill",
-        "optical-illusion",
-        "local-history",
-        "folklore"
-      ],
-      "url": "articles/king-road-magnetic-hill.html",
-      "image": "assets/king-road.png",
-      "alt": "A car travelling along the wooded section of King Road in Burlington near the area known for its magnetic hill.",
-      "credit": "User-supplied image",
-      "published": "2026-08-30",
-      "activeFrom": "2026-08-30",
-      "storyGoal": "Start with the apparent gravity-defying motion on King Road, trace the decades-old Burlington legend, and reveal the visual-perception mechanism only after the mystery has been established.",
-      "publishedAt": "2026-08-30T11:07:00-04:00",
-      "datePublished": "2026-08-30T11:07:00-04:00",
-      "placementScore": 85,
-      "status": "normal"
-    },
-    {
-      "id": "burlington-technologies-used-around-world",
-      "kind": "original",
-      "headline": "Four Burlington technologies that ended up around the world",
-      "deck": "Four Burlington operations make things most residents will never see, even though their work shows up far beyond the city.",
-      "label": "Made in Burlington",
-      "labelEssential": true,
-      "topic": "burlington",
-      "subjects": [
-        "made-in-burlington",
-        "technology",
-        "manufacturing",
-        "water",
-        "robotics",
-        "broadcast"
-      ],
-      "url": "articles/burlington-technologies-used-around-world.html",
-      "image": "assets/editorial/burlington-global-technologies.svg",
-      "alt": "Illustration linking Burlington to water, laboratory, broadcast and bio-based technologies around the world.",
-      "credit": "Burlington News illustration",
-      "published": "2026-08-29",
-      "activeFrom": "2026-08-29",
-      "storyGoal": "Show Burlington's global technology footprint through four verified examples whose products or systems are used around the world.",
-      "publishedAt": "2026-08-29T22:55:00-04:00",
-      "datePublished": "2026-08-29T22:55:00-04:00",
-      "placementScore": 85,
+      "published": "2026-12-27",
+      "activeFrom": "2026-12-27",
+      "storyGoal": "Burlington Transit connections to GO are free with an eligible transfer. Which card to tap, when the clock starts and which tickets count.",
+      "publishedAt": "2026-12-27T17:52:00-05:00",
+      "datePublished": "2026-12-27T17:52:00-05:00",
+      "placementScore": 84,
       "status": "normal"
     }
   ],
   "rail": [
     {
-      "id": "can-you-have-backyard-fire-pit-burlington",
-      "kind": "service",
-      "headline": "Can you have a backyard fire pit in Burlington?",
-      "deck": "The answer changes depending on what you burn, what you burn it in and where in Burlington you live.",
-      "label": "Home rules",
+      "id": "burlington-canal-lift-bridge-wait-times",
+      "kind": "feature",
+      "headline": "How long does the Burlington Canal Lift Bridge stay up?",
+      "deck": "A sailboat and a freighter can mean very different waits on Eastport Drive. Only one has to stick to the half-hour schedule.",
+      "label": "Roads & transit",
       "labelEssential": true,
-      "topic": "public-safety",
+      "topic": "roads",
       "subjects": [
-        "fire-pits",
-        "open-air-burning",
-        "backyards",
-        "fire-safety"
+        "ship",
+        "Eastport Drive",
+        "QEW",
+        "traffic",
+        "lift bridge",
+        "vessel tracker"
       ],
-      "url": "articles/can-you-have-backyard-fire-pit-burlington.html",
-      "image": "assets/editorial/burlington-backyard-fire-rules.svg",
-      "alt": "Illustration comparing a wood fire pit with a propane fire table in a Burlington backyard.",
+      "url": "stories/burlington-canal-lift-bridge-wait-times/",
+      "image": "assets/editorial/dec26/canal.webp",
+      "alt": "The Burlington Canal Lift Bridge with the Skyway lit behind it at night.",
+      "credit": "Dennis G. Jarvis · CC BY-SA 2.0 · Resized and converted to WebP",
+      "published": "2026-12-27",
+      "activeFrom": "2026-12-27",
+      "storyGoal": "A Burlington Canal Lift Bridge opening typically lasts five to 10 minutes for pleasure boats and 30 to 60 for commercial vessels. Here’s how to check for ships.",
+      "publishedAt": "2026-12-27T17:52:00-05:00",
+      "datePublished": "2026-12-27T17:52:00-05:00",
+      "placementScore": 88,
+      "status": "normal"
+    },
+    {
+      "id": "free-outdoor-skating-burlington",
+      "kind": "explainer",
+      "headline": "Where can you skate outdoors for free in Burlington?",
+      "deck": "Spencer Smith Park lends skates for free. You can borrow a pair at noon on a school break, but on a regular school day you’ll have to wait until 5 p.m.",
+      "label": "Winter recreation",
+      "labelEssential": true,
+      "topic": "sports",
+      "subjects": [
+        "skating",
+        "Spencer Smith Park",
+        "sports",
+        "skate lending",
+        "Centennial Pond",
+        "free skates"
+      ],
+      "url": "stories/free-outdoor-skating-burlington/",
+      "image": "assets/editorial/dec26/skating.webp",
+      "alt": "Skate blades carve fresh lines into the surface of an outdoor rink.",
       "credit": "Burlington News illustration",
-      "published": "2026-08-29",
-      "activeFrom": "2026-08-29",
-      "storyGoal": "Explain the Burlington backyard-fire rule in plain language, including the urban wood-fire ban, cooking exception, propane and natural-gas exception, and rural permit system.",
-      "publishedAt": "2026-08-29T22:51:00-04:00",
-      "datePublished": "2026-08-29T22:51:00-04:00",
+      "published": "2026-12-27",
+      "activeFrom": "2026-12-27",
+      "storyGoal": "Find free outdoor skating at Spencer Smith Park in Burlington, including ice conditions, skate lending hours and when the rink closes for flooding.",
+      "publishedAt": "2026-12-27T17:52:00-05:00",
+      "datePublished": "2026-12-27T17:52:00-05:00",
       "placementScore": 87,
       "status": "normal"
     },
     {
-      "id": "five-creepiest-burlington-mysteries",
-      "kind": "original",
-      "headline": "Five creepiest Burlington mysteries",
-      "deck": "A child vanished 400 yards from home. A dinner in Niagara Falls ended with no trace. Some of Burlington's strangest questions are still open.",
-      "label": "Local mysteries",
+      "id": "burlington-sidewalk-snow-clearing",
+      "kind": "explainer",
+      "headline": "When will Burlington plow your sidewalk?",
+      "deck": "The road, the sidewalk and the path to your bus stop can all be on different plowing schedules.",
+      "label": "Winter maintenance",
       "labelEssential": true,
-      "topic": "history",
+      "topic": "city",
       "subjects": [
-        "mysteries",
-        "missing-persons",
-        "unsolved-homicide",
-        "local-history",
-        "folklore"
+        "snow removal",
+        "sidewalks",
+        "plow tracker",
+        "winter",
+        "windrow"
       ],
-      "url": "articles/five-creepiest-burlington-mysteries.html",
-      "image": "assets/editorial/burlington-mysteries.jpg",
-      "alt": "A dark waterfront scene used as an illustration for Burlington mysteries.",
+      "url": "stories/burlington-sidewalk-snow-clearing/",
+      "image": "assets/editorial/dec26/snow.webp",
+      "alt": "A small municipal plow clears a snow-covered neighbourhood sidewalk.",
       "credit": "Burlington News illustration",
-      "published": "2026-08-29",
-      "activeFrom": "2026-08-29",
-      "storyGoal": "Tell five verified Burlington mystery stories with narrative tension while clearly separating open police cases from folklore and never presenting speculation as fact.",
-      "publishedAt": "2026-08-29T23:59:00-04:00",
-      "datePublished": "2026-08-29T23:59:00-04:00",
-      "placementScore": 86,
-      "status": "normal"
-    },
-    {
-      "id": "least-expensive-complete-lunches-burlington",
-      "kind": "original",
-      "headline": "The least expensive complete lunches we found in Burlington",
-      "deck": "We checked current restaurant menus and recent reviews to see how far $11 still goes at Burlington lunch spots.",
-      "label": "Food & drink",
-      "labelEssential": true,
-      "topic": "food",
-      "subjects": [
-        "restaurants",
-        "lunch",
-        "cheap-eats",
-        "food",
-        "prices"
-      ],
-      "url": "articles/least-expensive-complete-lunches-burlington.html",
-      "image": "assets/editorial/burlington-cheap-lunches.jpg",
-      "alt": "A sandwich, soup and drink arranged as an inexpensive lunch.",
-      "credit": "Burlington News illustration",
-      "published": "2026-08-29",
-      "activeFrom": "2026-08-29",
-      "storyGoal": "Find the lowest currently verifiable Burlington lunch prices that still buy a main plus at least one meaningful side, bread, soup, salad or drink.",
-      "publishedAt": "2026-08-29T23:58:00-04:00",
-      "datePublished": "2026-08-29T23:58:00-04:00",
-      "placementScore": 86,
+      "published": "2026-12-27",
+      "activeFrom": "2026-12-27",
+      "storyGoal": "Burlington aims to plow sidewalks within 48 hours after snowfall ends. Here’s how to check the plow tracker and report a missed sidewalk.",
+      "publishedAt": "2026-12-27T17:52:00-05:00",
+      "datePublished": "2026-12-27T17:52:00-05:00",
+      "placementScore": 84,
       "status": "normal"
     }
   ],
   "latest": [
     {
+      "id": "burlington-canal-lift-bridge-wait-times",
+      "kind": "feature",
+      "headline": "How long does the Burlington Canal Lift Bridge stay up?",
+      "deck": "A sailboat and a freighter can mean very different waits on Eastport Drive. Only one has to stick to the half-hour schedule.",
+      "label": "Roads & transit",
+      "labelEssential": true,
+      "topic": "roads",
+      "subjects": [
+        "ship",
+        "Eastport Drive",
+        "QEW",
+        "traffic",
+        "lift bridge",
+        "vessel tracker"
+      ],
+      "url": "stories/burlington-canal-lift-bridge-wait-times/",
+      "image": "assets/editorial/dec26/canal.webp",
+      "alt": "The Burlington Canal Lift Bridge with the Skyway lit behind it at night.",
+      "credit": "Dennis G. Jarvis · CC BY-SA 2.0 · Resized and converted to WebP",
+      "published": "2026-12-27",
+      "activeFrom": "2026-12-27",
+      "storyGoal": "A Burlington Canal Lift Bridge opening typically lasts five to 10 minutes for pleasure boats and 30 to 60 for commercial vessels. Here’s how to check for ships.",
+      "publishedAt": "2026-12-27T17:52:00-05:00",
+      "datePublished": "2026-12-27T17:52:00-05:00",
+      "placementScore": 88,
+      "status": "normal"
+    },
+    {
+      "id": "free-outdoor-skating-burlington",
+      "kind": "explainer",
+      "headline": "Where can you skate outdoors for free in Burlington?",
+      "deck": "Spencer Smith Park lends skates for free. You can borrow a pair at noon on a school break, but on a regular school day you’ll have to wait until 5 p.m.",
+      "label": "Winter recreation",
+      "labelEssential": true,
+      "topic": "sports",
+      "subjects": [
+        "skating",
+        "Spencer Smith Park",
+        "sports",
+        "skate lending",
+        "Centennial Pond",
+        "free skates"
+      ],
+      "url": "stories/free-outdoor-skating-burlington/",
+      "image": "assets/editorial/dec26/skating.webp",
+      "alt": "Skate blades carve fresh lines into the surface of an outdoor rink.",
+      "credit": "Burlington News illustration",
+      "published": "2026-12-27",
+      "activeFrom": "2026-12-27",
+      "storyGoal": "Find free outdoor skating at Spencer Smith Park in Burlington, including ice conditions, skate lending hours and when the rink closes for flooding.",
+      "publishedAt": "2026-12-27T17:52:00-05:00",
+      "datePublished": "2026-12-27T17:52:00-05:00",
+      "placementScore": 87,
+      "status": "normal"
+    },
+    {
+      "id": "burlington-sidewalk-snow-clearing",
+      "kind": "explainer",
+      "headline": "When will Burlington plow your sidewalk?",
+      "deck": "The road, the sidewalk and the path to your bus stop can all be on different plowing schedules.",
+      "label": "Winter maintenance",
+      "labelEssential": true,
+      "topic": "city",
+      "subjects": [
+        "snow removal",
+        "sidewalks",
+        "plow tracker",
+        "winter",
+        "windrow"
+      ],
+      "url": "stories/burlington-sidewalk-snow-clearing/",
+      "image": "assets/editorial/dec26/snow.webp",
+      "alt": "A small municipal plow clears a snow-covered neighbourhood sidewalk.",
+      "credit": "Burlington News illustration",
+      "published": "2026-12-27",
+      "activeFrom": "2026-12-27",
+      "storyGoal": "Burlington aims to plow sidewalks within 48 hours after snowfall ends. Here’s how to check the plow tracker and report a missed sidewalk.",
+      "publishedAt": "2026-12-27T17:52:00-05:00",
+      "datePublished": "2026-12-27T17:52:00-05:00",
+      "placementScore": 84,
+      "status": "normal"
+    },
+    {
       "id": "can-you-have-backyard-fire-pit-burlington",
       "kind": "service",
       "headline": "Can you have a backyard fire pit in Burlington?",
@@ -237,153 +298,44 @@
         "fire-safety"
       ],
       "url": "articles/can-you-have-backyard-fire-pit-burlington.html",
-      "image": "assets/editorial/burlington-backyard-fire-rules.svg",
-      "alt": "Illustration comparing a wood fire pit with a propane fire table in a Burlington backyard.",
+      "image": "assets/editorial/dec26/backyard-fire.webp",
+      "alt": "Flames rise from a fire pit between red chairs in a fenced backyard.",
       "credit": "Burlington News illustration",
       "published": "2026-08-29",
       "activeFrom": "2026-08-29",
       "storyGoal": "Explain the Burlington backyard-fire rule in plain language, including the urban wood-fire ban, cooking exception, propane and natural-gas exception, and rural permit system.",
       "publishedAt": "2026-08-29T22:51:00-04:00",
       "datePublished": "2026-08-29T22:51:00-04:00",
-      "placementScore": 87,
+      "placementScore": 83,
       "status": "normal"
     },
     {
-      "id": "five-creepiest-burlington-mysteries",
-      "kind": "original",
-      "headline": "Five creepiest Burlington mysteries",
-      "deck": "A child vanished 400 yards from home. A dinner in Niagara Falls ended with no trace. Some of Burlington's strangest questions are still open.",
-      "label": "Local mysteries",
+      "id": "burlington-recycling-pilot-1971",
+      "kind": "feature",
+      "headline": "Burlington tested curbside recycling before the blue box. The result looked like a failure.",
+      "deck": "No bins, four sorted streams and 1,000 homes exposed the problem that volunteers alone could not solve.",
+      "label": "Local history",
       "labelEssential": true,
       "topic": "history",
       "subjects": [
-        "mysteries",
-        "missing-persons",
-        "unsolved-homicide",
+        "recycling",
         "local-history",
-        "folklore"
+        "environment",
+        "blue-box",
+        "citizen-action"
       ],
-      "url": "articles/five-creepiest-burlington-mysteries.html",
-      "image": "assets/editorial/burlington-mysteries.jpg",
-      "alt": "A dark waterfront scene used as an illustration for Burlington mysteries.",
-      "credit": "Burlington News illustration",
-      "published": "2026-08-29",
-      "activeFrom": "2026-08-29",
-      "storyGoal": "Tell five verified Burlington mystery stories with narrative tension while clearly separating open police cases from folklore and never presenting speculation as fact.",
-      "publishedAt": "2026-08-29T23:59:00-04:00",
-      "datePublished": "2026-08-29T23:59:00-04:00",
-      "placementScore": 86,
+      "url": "articles/burlington-recycling-pilot-1971.html",
+      "image": "assets/editorial/dec26/recycling.webp",
+      "alt": "Tied newspapers and a paper bag of sorted glass bottles at a curb in the 1970s.",
+      "credit": "Burlington News illustration · Historical reconstruction",
+      "published": "2026-08-31",
+      "activeFrom": "2026-08-31",
+      "storyGoal": "Reconstruct Burlington's 1971 curbside recycling experiment and explain why weak weekly set-out numbers concealed much broader participation and a lesson about the public infrastructure recycling would require.",
+      "publishedAt": "2026-08-31T09:04:00-04:00",
+      "datePublished": "2026-08-31T09:04:00-04:00",
+      "placementScore": 82,
       "status": "normal"
     },
-    {
-      "id": "least-expensive-complete-lunches-burlington",
-      "kind": "original",
-      "headline": "The least expensive complete lunches we found in Burlington",
-      "deck": "We checked current restaurant menus and recent reviews to see how far $11 still goes at Burlington lunch spots.",
-      "label": "Food & drink",
-      "labelEssential": true,
-      "topic": "food",
-      "subjects": [
-        "restaurants",
-        "lunch",
-        "cheap-eats",
-        "food",
-        "prices"
-      ],
-      "url": "articles/least-expensive-complete-lunches-burlington.html",
-      "image": "assets/editorial/burlington-cheap-lunches.jpg",
-      "alt": "A sandwich, soup and drink arranged as an inexpensive lunch.",
-      "credit": "Burlington News illustration",
-      "published": "2026-08-29",
-      "activeFrom": "2026-08-29",
-      "storyGoal": "Find the lowest currently verifiable Burlington lunch prices that still buy a main plus at least one meaningful side, bread, soup, salad or drink.",
-      "publishedAt": "2026-08-29T23:58:00-04:00",
-      "datePublished": "2026-08-29T23:58:00-04:00",
-      "placementScore": 86,
-      "status": "normal"
-    },
-    {
-      "id": "which-burlington-intersection-is-worst",
-      "kind": "original",
-      "headline": "Which Burlington intersection is actually the worst?",
-      "deck": "The public records point to a larger problem along one of Burlington's busiest roads.",
-      "label": "Road safety",
-      "labelEssential": true,
-      "topic": "traffic",
-      "subjects": [
-        "intersections",
-        "road-safety",
-        "guelph-line",
-        "traffic-data"
-      ],
-      "url": "articles/which-burlington-intersection-is-worst.html",
-      "image": "assets/burling-car-crash.png",
-      "alt": "Illustration of a damaged car and motorcycle at an intersection; not a photograph of a collision discussed in this article.",
-      "credit": "Burlington News illustration",
-      "published": "2026-08-28",
-      "activeFrom": "2026-08-28",
-      "storyGoal": "Use collision counts, red-light camera totals and engineering records to explain why Burlington's worst intersection changes by the measure used, and why different problems keep appearing along Guelph Line.",
-      "publishedAt": "2026-08-28T17:55:00-04:00",
-      "datePublished": "2026-08-28T17:55:00-04:00",
-      "placementScore": 86,
-      "status": "normal"
-    },
-    {
-      "id": "burlington-technologies-used-around-world",
-      "kind": "original",
-      "headline": "Four Burlington technologies that ended up around the world",
-      "deck": "Four Burlington operations make things most residents will never see, even though their work shows up far beyond the city.",
-      "label": "Made in Burlington",
-      "labelEssential": true,
-      "topic": "burlington",
-      "subjects": [
-        "made-in-burlington",
-        "technology",
-        "manufacturing",
-        "water",
-        "robotics",
-        "broadcast"
-      ],
-      "url": "articles/burlington-technologies-used-around-world.html",
-      "image": "assets/editorial/burlington-global-technologies.svg",
-      "alt": "Illustration linking Burlington to water, laboratory, broadcast and bio-based technologies around the world.",
-      "credit": "Burlington News illustration",
-      "published": "2026-08-29",
-      "activeFrom": "2026-08-29",
-      "storyGoal": "Show Burlington's global technology footprint through four verified examples whose products or systems are used around the world.",
-      "publishedAt": "2026-08-29T22:55:00-04:00",
-      "datePublished": "2026-08-29T22:55:00-04:00",
-      "placementScore": 85,
-      "status": "normal"
-    },
-    {
-      "id": "burlington-flood-protection-90-million",
-      "kind": "original",
-      "headline": "Burlington spent more than $90 million on stormwater upgrades. Did it work?",
-      "deck": "Tuck Creek is one place to see what changed after 2014, and what remains unfinished.",
-      "label": "Infrastructure",
-      "labelEssential": true,
-      "topic": "development",
-      "subjects": [
-        "flooding",
-        "stormwater",
-        "tuck-creek",
-        "infrastructure"
-      ],
-      "url": "articles/burlington-flood-protection-90-million.html",
-      "image": "assets/D141A9BF-BA83-4191-BD57-C2051798D457.png",
-      "alt": "Flooding in Burlington during a major rain event.",
-      "credit": "Burlington News visual",
-      "published": "2026-08-26",
-      "activeFrom": "2026-08-26",
-      "storyGoal": "Explain what Burlington's more than $90 million in stormwater investment has physically changed, using Tuck Creek as a concrete example while being explicit about unfinished and paused work.",
-      "publishedAt": "2026-08-26T22:35:00-04:00",
-      "datePublished": "2026-08-26T22:35:00-04:00",
-      "placementScore": 85,
-      "status": "normal"
-    }
-  ],
-  "picks": [
     {
       "id": "730-brant-vacant-building",
       "kind": "investigation",
@@ -397,200 +349,242 @@
       ],
       "url": "articles/730-brant-vacant-building.html",
       "image": "assets/editorial/730-brant-vacant-building.webp",
-      "alt": "Editorial visual of a vacant four-storey commercial building, grounded in the 730 Brant Street site. Not a fire-scene photograph.",
+      "alt": "A vacant four-storey commercial building on Brant Street.",
+      "credit": "Burlington News illustration of 730 Brant St.",
       "published": "2026-08-24",
       "placementScore": 87,
       "publishedAt": "2026-08-24T12:00:00-04:00",
       "datePublished": "2026-08-24T12:00:00-04:00",
       "status": "normal"
+    }
+  ],
+  "picks": [
+    {
+      "id": "who-rides-free-burlington-transit",
+      "kind": "explainer",
+      "headline": "Who rides Burlington Transit for free?",
+      "deck": "A 17-year-old boarding on Saturday could pay nothing, $2.85 or $3.75. It depends on which card they tap.",
+      "label": "Burlington Transit",
+      "url": "stories/who-rides-free-burlington-transit/",
+      "image": "assets/editorial/dec26/bus.webp",
+      "alt": "A passenger with a backpack boards a city bus as dusk falls.",
+      "credit": "Burlington News illustration",
+      "publishedAt": "2026-12-27T17:52:00-05:00",
+      "datePublished": "2026-12-27T17:52:00-05:00",
+      "topic": "roads",
+      "subjects": [
+        "bus fares",
+        "PRESTO",
+        "transit",
+        "seniors",
+        "youth",
+        "children",
+        "SPLIT"
+      ]
     },
     {
-      "id": "which-burlington-intersection-is-worst",
-      "kind": "original",
-      "headline": "Which Burlington intersection is actually the worst?",
-      "deck": "The public records point to a larger problem along one of Burlington's busiest roads.",
-      "label": "Road safety",
-      "labelEssential": true,
-      "topic": "traffic",
-      "subjects": [
-        "intersections",
-        "road-safety",
-        "guelph-line",
-        "traffic-data"
-      ],
-      "url": "articles/which-burlington-intersection-is-worst.html",
-      "image": "assets/burling-car-crash.png",
-      "alt": "Illustration of a damaged car and motorcycle at an intersection; not a photograph of a collision discussed in this article.",
-      "credit": "Burlington News illustration",
-      "published": "2026-08-28",
-      "activeFrom": "2026-08-28",
-      "storyGoal": "Use collision counts, red-light camera totals and engineering records to explain why Burlington's worst intersection changes by the measure used, and why different problems keep appearing along Guelph Line.",
-      "publishedAt": "2026-08-28T17:55:00-04:00",
-      "datePublished": "2026-08-28T17:55:00-04:00",
-      "placementScore": 86,
-      "status": "normal"
+      "url": "stories/flight-risk-burlington-ultimate/",
+      "image": "assets/editorial/dec26/flight-risk.webp",
+      "alt": "A player wearing No. 6 in black and purple dives for a disc at the edge of the field.",
+      "label": "Sports fiction",
+      "headline": "How Flight Risk won a title from out of bounds",
+      "deck": "H. Carlisle leapt over two lawn chairs to seal a 14–1 season for Flight Risk, a Burlington ultimate team.",
+      "id": "flight-risk-burlington-ultimate",
+      "topic": "sports",
+      "kind": "fiction",
+      "publishedAt": "2026-12-27T17:52:00-05:00"
     },
     {
-      "id": "burlington-technologies-used-around-world",
-      "kind": "original",
-      "headline": "Four Burlington technologies that ended up around the world",
-      "deck": "Four Burlington operations make things most residents will never see, even though their work shows up far beyond the city.",
-      "label": "Made in Burlington",
-      "labelEssential": true,
-      "topic": "burlington",
-      "subjects": [
-        "made-in-burlington",
-        "technology",
-        "manufacturing",
-        "water",
-        "robotics",
-        "broadcast"
-      ],
-      "url": "articles/burlington-technologies-used-around-world.html",
-      "image": "assets/editorial/burlington-global-technologies.svg",
-      "alt": "Illustration linking Burlington to water, laboratory, broadcast and bio-based technologies around the world.",
+      "id": "burlington-transit-go-train-one-fare",
+      "kind": "explainer",
+      "headline": "Is the Burlington bus free if you take the GO train?",
+      "deck": "The bus reader can show a $2.85 fare on your way to Burlington GO and $0 on the way home. Both can be right.",
+      "label": "GO Transit",
+      "url": "stories/burlington-transit-go-train-one-fare/",
+      "image": "assets/editorial/dec26/go.webp",
+      "alt": "A green double-decker GO train and a city bus at a station.",
       "credit": "Burlington News illustration",
-      "published": "2026-08-29",
-      "activeFrom": "2026-08-29",
-      "storyGoal": "Show Burlington's global technology footprint through four verified examples whose products or systems are used around the world.",
-      "publishedAt": "2026-08-29T22:55:00-04:00",
-      "datePublished": "2026-08-29T22:55:00-04:00",
-      "placementScore": 85,
-      "status": "normal"
+      "publishedAt": "2026-12-27T17:52:00-05:00",
+      "datePublished": "2026-12-27T17:52:00-05:00",
+      "topic": "roads",
+      "subjects": [
+        "PRESTO",
+        "commute",
+        "One Fare",
+        "GO Transit",
+        "transfers",
+        "bus"
+      ]
     }
   ],
   "audit": [
     {
-      "id": "burlington-recycling-pilot-1971",
+      "id": "why-brant-street-pier-turns-red",
       "state": "eligible",
-      "placementScore": 92,
+      "placementScore": 90,
       "reason": "all gates passed"
     },
     {
-      "id": "king-road-magnetic-hill",
-      "state": "eligible",
-      "placementScore": 85,
-      "reason": "all gates passed"
-    },
-    {
-      "id": "five-creepiest-burlington-mysteries",
-      "state": "eligible",
-      "placementScore": 86,
-      "reason": "all gates passed"
-    },
-    {
-      "id": "least-expensive-complete-lunches-burlington",
-      "state": "eligible",
-      "placementScore": 86,
-      "reason": "all gates passed"
-    },
-    {
-      "id": "burlington-strangest-street-names",
+      "id": "burlington-sidewalk-snow-clearing",
       "state": "eligible",
       "placementScore": 84,
       "reason": "all gates passed"
     },
     {
-      "id": "why-is-snake-road-so-winding",
+      "id": "who-rides-free-burlington-transit",
       "state": "eligible",
-      "placementScore": 85,
+      "placementScore": 84,
       "reason": "all gates passed"
     },
     {
-      "id": "best-small-park-burlington",
-      "state": "eligible",
-      "placementScore": 83,
-      "reason": "all gates passed"
-    },
-    {
-      "id": "burlington-technologies-used-around-world",
-      "state": "eligible",
-      "placementScore": 85,
-      "reason": "all gates passed"
-    },
-    {
-      "id": "can-you-park-overnight-burlington",
-      "state": "eligible",
-      "placementScore": 81,
-      "reason": "all gates passed"
-    },
-    {
-      "id": "can-you-have-backyard-fire-pit-burlington",
+      "id": "free-outdoor-skating-burlington",
       "state": "eligible",
       "placementScore": 87,
       "reason": "all gates passed"
     },
     {
-      "id": "where-are-burlington-red-light-cameras",
+      "id": "burlington-canal-lift-bridge-wait-times",
       "state": "eligible",
-      "placementScore": 82,
+      "placementScore": 88,
       "reason": "all gates passed"
     },
     {
-      "id": "do-you-need-permit-shed-burlington",
-      "state": "eligible",
-      "placementScore": 81,
-      "reason": "all gates passed"
-    },
-    {
-      "id": "which-burlington-intersection-is-worst",
-      "state": "eligible",
-      "placementScore": 86,
-      "reason": "all gates passed"
-    },
-    {
-      "id": "domcon-2026-burlington-atrium",
+      "id": "burlington-transit-go-train-one-fare",
       "state": "eligible",
       "placementScore": 84,
       "reason": "all gates passed"
     },
     {
-      "id": "burlington-flood-protection-90-million",
+      "id": "burlington-recycling-pilot-1971",
       "state": "eligible",
-      "placementScore": 85,
+      "placementScore": 82,
       "reason": "all gates passed"
     },
     {
-      "id": "burlington-road-closures-september-2026",
-      "state": "eligible",
-      "placementScore": 81,
-      "reason": "all gates passed"
-    },
-    {
-      "id": "costco-burloak-wyecroft",
-      "state": "eligible",
-      "placementScore": 83,
-      "reason": "all gates passed"
-    },
-    {
-      "id": "sekisui-burlington-modular-factory",
-      "state": "eligible",
-      "placementScore": 83,
-      "reason": "all gates passed"
-    },
-    {
-      "id": "e-scooter-burlington-rules",
-      "state": "eligible",
-      "placementScore": 81,
-      "reason": "all gates passed"
-    },
-    {
-      "id": "burlington-crime-analysis-2026",
-      "state": "eligible",
-      "placementScore": 85,
-      "reason": "all gates passed"
-    },
-    {
-      "id": "nostalgia-games-cafe-closure",
+      "id": "king-road-magnetic-hill",
       "state": "eligible",
       "placementScore": 78,
       "reason": "all gates passed"
     },
     {
-      "id": "data-centre-not-ai",
+      "id": "five-creepiest-burlington-mysteries",
       "state": "eligible",
       "placementScore": 82,
       "reason": "all gates passed"
+    },
+    {
+      "id": "least-expensive-complete-lunches-burlington",
+      "state": "archive",
+      "placementScore": 82,
+      "reason": "seasonal window ended 2026-11-30"
+    },
+    {
+      "id": "burlington-strangest-street-names",
+      "state": "eligible",
+      "placementScore": 80,
+      "reason": "all gates passed"
+    },
+    {
+      "id": "why-is-snake-road-so-winding",
+      "state": "archive",
+      "placementScore": 80,
+      "reason": "seasonal window ended 2026-11-30"
+    },
+    {
+      "id": "best-small-park-burlington",
+      "state": "archive",
+      "placementScore": 79,
+      "reason": "seasonal window ended 2026-10-31"
+    },
+    {
+      "id": "burlington-technologies-used-around-world",
+      "state": "archive",
+      "placementScore": 80,
+      "reason": "seasonal window ended 2026-11-30"
+    },
+    {
+      "id": "can-you-park-overnight-burlington",
+      "state": "eligible",
+      "placementScore": 76,
+      "reason": "all gates passed"
+    },
+    {
+      "id": "can-you-have-backyard-fire-pit-burlington",
+      "state": "eligible",
+      "placementScore": 83,
+      "reason": "all gates passed"
+    },
+    {
+      "id": "where-are-burlington-red-light-cameras",
+      "state": "eligible",
+      "placementScore": 77,
+      "reason": "all gates passed"
+    },
+    {
+      "id": "do-you-need-permit-shed-burlington",
+      "state": "eligible",
+      "placementScore": 76,
+      "reason": "all gates passed"
+    },
+    {
+      "id": "which-burlington-intersection-is-worst",
+      "state": "archive",
+      "placementScore": 83,
+      "reason": "seasonal window ended 2026-10-31"
+    },
+    {
+      "id": "domcon-2026-burlington-atrium",
+      "state": "archive",
+      "placementScore": 78,
+      "reason": "seasonal window ended 2026-09-14"
+    },
+    {
+      "id": "burlington-flood-protection-90-million",
+      "state": "archive",
+      "placementScore": 85,
+      "reason": "seasonal window ended 2026-10-31"
+    },
+    {
+      "id": "burlington-road-closures-september-2026",
+      "state": "archive",
+      "placementScore": 81,
+      "reason": "seasonal window ended 2026-09-30"
+    },
+    {
+      "id": "costco-burloak-wyecroft",
+      "state": "archive",
+      "placementScore": 83,
+      "reason": "seasonal window ended 2026-10-31"
+    },
+    {
+      "id": "sekisui-burlington-modular-factory",
+      "state": "archive",
+      "placementScore": 82,
+      "reason": "seasonal window ended 2026-10-31"
+    },
+    {
+      "id": "e-scooter-burlington-rules",
+      "state": "archive",
+      "placementScore": 80,
+      "reason": "seasonal window ended 2026-09-30"
+    },
+    {
+      "id": "burlington-crime-analysis-2026",
+      "state": "archive",
+      "placementScore": 85,
+      "reason": "seasonal window ended 2026-09-30"
+    },
+    {
+      "id": "nostalgia-games-cafe-closure",
+      "state": "archive",
+      "placementScore": 78,
+      "reason": "seasonal window ended 2026-09-30"
+    },
+    {
+      "id": "data-centre-not-ai",
+      "state": "archive",
+      "placementScore": 82,
+      "reason": "seasonal window ended 2026-09-30"
     },
     {
       "id": "skyway-tunnels",
@@ -600,27 +594,27 @@
     },
     {
       "id": "ward-change-2026",
-      "state": "eligible",
+      "state": "archive",
       "placementScore": 80,
-      "reason": "all gates passed"
+      "reason": "seasonal window ended 2026-10-26"
     },
     {
       "id": "election-field-2026",
-      "state": "eligible",
-      "placementScore": 78,
-      "reason": "all gates passed"
+      "state": "archive",
+      "placementScore": 81,
+      "reason": "seasonal window ended 2026-10-26"
     },
     {
       "id": "back-to-school-2026",
-      "state": "eligible",
+      "state": "archive",
       "placementScore": 77,
-      "reason": "all gates passed"
+      "reason": "seasonal window ended 2026-09-08"
     },
     {
       "id": "ontario-student-rights-school",
-      "state": "eligible",
+      "state": "archive",
       "placementScore": 83,
-      "reason": "all gates passed"
+      "reason": "seasonal window ended 2026-09-30"
     },
     {
       "id": "730-brant-vacant-building",
@@ -630,21 +624,21 @@
     },
     {
       "id": "millcroft-phase-2-138-homes",
-      "state": "eligible",
+      "state": "archive",
       "placementScore": 66,
-      "reason": "all gates passed"
+      "reason": "seasonal window ended 2026-09-30"
     },
     {
       "id": "ribfest-2026",
-      "state": "eligible",
+      "state": "archive",
       "placementScore": 78,
-      "reason": "all gates passed"
+      "reason": "seasonal window ended 2026-09-07"
     },
     {
       "id": "sports-lockers",
-      "state": "eligible",
+      "state": "archive",
       "placementScore": 68,
-      "reason": "all gates passed"
+      "reason": "seasonal window ended 2026-09-15"
     },
     {
       "id": "fishway-2025",

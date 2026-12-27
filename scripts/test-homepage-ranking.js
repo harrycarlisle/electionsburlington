@@ -65,12 +65,30 @@ assert(uniqueCameraCount([{viewId: 1}, {cameraId: 1}, {viewId: 2}]) === 2, 'uniq
 const homepage = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
 const breakingArchive = JSON.parse(readFileSync(new URL('../data/breaking-archive.json', import.meta.url), 'utf8'));
 const exploreMarkup = homepage.match(/<section class="explore-band"[\s\S]*?<\/section>/)?.[0] || '';
-assert(/id="breakingNow"[^>]*data-state="local-update"/.test(homepage), 'homepage ships with a visible Local Update rail');
-assert(/id="breakingNow"[\s\S]*?Nationalist conference moved to Burlington after two Hamilton venues cancelled/.test(homepage), 'newest verified Burlington development replaces the older Ghent update');
-assert(/id="breakingNow"[\s\S]*?TODAY/.test(homepage), 'new local update is clearly dated today');
-assert(/class="top-story" data-story-id="domcon-2026-burlington-atrium"[\s\S]*?IMG_5125\.jpeg/.test(homepage), 'homepage lead preserves the newer local-affairs story with the original Atrium photograph');
-assert(/id="latestList"[\s\S]*?data-story-id="burlington-recycling-pilot-1971"/.test(homepage), 'published feature appears in the homepage Latest rail');
-assert(breakingArchive.items?.[0]?.id === 'domcon-2026-burlington-atrium', 'live Local Update data advances to the DomCon Burlington story');
+// Check the current edition against its published records, so this works after a change of lead.
+const surface = JSON.parse(readFileSync(new URL('../data/home-surface.json', import.meta.url), 'utf8'));
+const live = JSON.parse(readFileSync(new URL('../data/breaking-now.json', import.meta.url), 'utf8'));
+const rail = homepage.match(/<section[^>]*id="breakingNow"[\s\S]*?<\/section>/)?.[0] || '';
+const published = Date.parse(surface.feature[0]?.publishedAt || surface.generatedFor);
+const updates = [...live.items, ...breakingArchive.items].filter(row => row.status !== 'expired')
+  .map(row => ({row, time: Date.parse(row.contextTimestamp || row.lastMeaningfulUpdate || row.publishedAt || row.datePublished)}))
+  .filter(({time}) => Number.isFinite(time))
+  .sort((a,b) => b.time - a.time);
+assert(rail && updates.length, 'homepage has a live-update region and dated data');
+if (published - updates[0].time > 36 * 3600000) {
+  assert(/ hidden/.test(rail) && !/breaking-row/.test(rail), 'an old local alert must not appear above the current edition');
+} else {
+  assert(/class="breaking-row"/.test(rail) && /breaking-status/.test(rail), 'fresh local update has a link and visible date or time');
+  assert(rail.includes(updates[0].row.url.replaceAll('&','&amp;')), 'most recent qualifying local update appears');
+}
+const top = homepage.match(/<article class="top-story"[\s\S]*?<\/article>/)?.[0] || '';
+const lead = surface.feature[0];
+assert(top.includes('data-story-id="'+lead.id+'"') && top.includes(lead.image), 'homepage uses the selected feature and its assigned art');
+const latest = homepage.match(/id="latestList"[\s\S]*?<\/section>/)?.[0] || '';
+const ids = [...latest.matchAll(/data-story-id="([^"]+)"/g)].map(m => m[1]);
+assert(ids.length === 3 && new Set([lead.id,...ids]).size === 4, 'three recent stories are distinct from the lead');
+assert(ids.every(id => [...surface.feature,...surface.latest,...surface.rail,...breakingArchive.items].some(row => row.id === id)), 'latest stories match published records');
+assert(breakingArchive.items.some(item => item.id === 'domcon-2026-burlington-atrium' && item.image.endsWith('/IMG_5125.jpeg')), 'Atrium article retains its original photograph in the archive');
 assert(/class="pick-grid"/.test(exploreMarkup) && /class="pick-card"/.test(exploreMarkup), 'Explore reuses Top Picks grid and card markup');
 assert(!/explore-home-card|explore-home-grid|explore-intro|explore-heading/.test(exploreMarkup), 'legacy Explore-only presentation is absent');
 assert(/<footer class="site-legal-footer">/.test(homepage), 'homepage uses the shared publication footer');

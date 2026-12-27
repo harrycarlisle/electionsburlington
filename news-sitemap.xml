@@ -1,4 +1,52 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+  <url>
+    <loc>https://burlingtonnews.ca/stories/burlington-canal-lift-bridge-wait-times/</loc>
+    <news:news>
+      <news:publication><news:name>Burlington News</news:name><news:language>en</news:language></news:publication>
+      <news:publication_date>2026-12-27T17:52:00-05:00</news:publication_date>
+      <news:title>How long does the Burlington Canal Lift Bridge stay up?</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://burlingtonnews.ca/stories/burlington-sidewalk-snow-clearing/</loc>
+    <news:news>
+      <news:publication><news:name>Burlington News</news:name><news:language>en</news:language></news:publication>
+      <news:publication_date>2026-12-27T17:52:00-05:00</news:publication_date>
+      <news:title>When will Burlington plow your sidewalk?</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://burlingtonnews.ca/stories/burlington-transit-go-train-one-fare/</loc>
+    <news:news>
+      <news:publication><news:name>Burlington News</news:name><news:language>en</news:language></news:publication>
+      <news:publication_date>2026-12-27T17:52:00-05:00</news:publication_date>
+      <news:title>Is the Burlington bus free if you take the GO train?</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://burlingtonnews.ca/stories/free-outdoor-skating-burlington/</loc>
+    <news:news>
+      <news:publication><news:name>Burlington News</news:name><news:language>en</news:language></news:publication>
+      <news:publication_date>2026-12-27T17:52:00-05:00</news:publication_date>
+      <news:title>Where can you skate outdoors for free in Burlington?</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://burlingtonnews.ca/stories/who-rides-free-burlington-transit/</loc>
+    <news:news>
+      <news:publication><news:name>Burlington News</news:name><news:language>en</news:language></news:publication>
+      <news:publication_date>2026-12-27T17:52:00-05:00</news:publication_date>
+      <news:title>Who rides Burlington Transit for free?</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://burlingtonnews.ca/stories/why-brant-street-pier-turns-red/</loc>
+    <news:news>
+      <news:publication><news:name>Burlington News</news:name><news:language>en</news:language></news:publication>
+      <news:publication_date>2026-12-27T17:52:00-05:00</news:publication_date>
+      <news:title>Why does Burlington’s Brant Street Pier turn red?</news:title>
+    </news:news>
+  </url>
 </urlset>

@@ -1,7 +1,12 @@
 {
-  "currentLead": "domcon-2026-burlington-atrium",
-  "updated": "2026-08-31",
+  "currentLead": "why-brant-street-pier-turns-red",
+  "updated": "2026-12-27",
   "history": [
+    {
+      "id": "why-brant-street-pier-turns-red",
+      "headline": "Why does Burlington’s Brant Street Pier turn red?",
+      "date": "2026-12-27"
+    },
     {
       "id": "domcon-2026-burlington-atrium",
       "headline": "Nationalist conference moved to Burlington after two Hamilton venues cancelled bookings",

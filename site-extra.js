@@ -221,36 +221,6 @@
     }
   }
 
-  function applyStoryPresentation() {
-    const stories = {
-      'can-you-have-backyard-fire-pit-burlington': {
-        image: '/assets/ontario-backyard-fire-pit-gathering-16x9.png',
-        alt: 'People gathered around a backyard wood fire pit at dusk.',
-        caption: 'Burlington News image'
-      },
-      'do-you-need-permit-shed-burlington': {
-        image: '/assets/backyard-shed.png',
-        alt: 'Two people building a wooden shed in a residential backyard.',
-        caption: 'Burlington News image'
-      },
-      'where-are-burlington-red-light-cameras': {
-        image: '/assets/burlington-ontario-red-light-camera-16x9.png',
-        alt: 'A roadside red-light camera beside a signalized Burlington intersection.',
-        caption: 'Burlington News image'
-      }
-    };
-    const slug = path.match(/\/(?:articles|stories)\/([^/.]+)/)?.[1];
-    const story = slug && stories[slug];
-    if (!story) return;
-    const hero = document.querySelector('.article-hero img');
-    if (hero) {
-      hero.src = story.image;
-      hero.alt = story.alt;
-    }
-    const caption = document.querySelector('.article-hero figcaption');
-    if (caption) caption.textContent = story.caption;
-  }
-
   function torontoToday() {
     return new Date().toLocaleDateString('en-CA', { timeZone: 'America/Toronto' });
   }
@@ -702,7 +672,6 @@
     setTimeout(ensureBanner, 400);
     setTimeout(ensureBanner, 1200);
     addSeo();
-    applyStoryPresentation();
     prepareHeader();
     installDesktopNav();
     rotateSearchPrompt();
@@ -714,12 +683,12 @@
     if (electionHeading) electionHeading.textContent = 'Meet the mayoral candidates';
     ensureFooter();
     applyBrand();
-    ensureScript('/site-search.js?v=20260830wp1', 'site-search');
+    ensureScript('/site-search.js?v=20261227a', 'site-search');
     if (!isHome() && !isElectionPage() && !isArticle() && !document.body.classList.contains('authority-page') && !document.body.classList.contains('food-passport-page')) {
       ensureScript('/site-bundle.js?v=20260830logo1', 'site-bundle');
     }
     ensureScript('/weather-alert.js?v=20260826f', 'weather-alert');
-    if (isArticle()) ensureScript('/article-modern.js?v=20260826tb', 'article-modern');
+    if (isArticle()) ensureScript('/article-modern.js?v=20261227a', 'article-modern');
     setTheme(root.dataset.theme || preferredTheme(), false);
     const search = document.querySelector('.header-controls .header-search');
     const ready = () => {

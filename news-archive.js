@@ -37,12 +37,13 @@
       } catch (_) { return ''; }
     }
     if (!raw.startsWith('/')) raw = `/${raw}`;
-    if (/^\/articles\/auto\//.test(raw)) return raw;
+    raw = raw.replace(/^\/articles\/auto\//, '/articles/');
     const storyMatch = raw.match(/^\/articles\/([^/]+)\.html$/i);
     if (storyMatch) return `/stories/${storyMatch[1]}/`;
     return raw;
   };
   const topicFor = item => {
+    if (['city','sports','roads','history','schools','food','election','public-safety'].includes(item?.topic)) return item.topic;
     const topic = `${item?.topic || ''} ${item?.label || ''} ${(item?.subjects || []).join(' ')}`.toLowerCase();
     if (/public.?safety|police|crime|fire|emergency/.test(topic)) return 'public-safety';
     if (/traffic|road|transport|transit|e.?scooter|closure/.test(topic)) return 'roads';
@@ -58,7 +59,7 @@
     const tokens = new Set([topicFor(item)]);
     const kind = String(item?.kind || '').toLowerCase();
     if (['original','explainer','feature'].includes(kind)) tokens.add('originals');
-    if (kind === 'explainer' || /history|explainer/.test(`${item?.topic || ''} ${item?.label || ''}`.toLowerCase())) tokens.add('history');
+    if (/history|explainer/.test(`${item?.topic || ''} ${item?.label || ''}`.toLowerCase())) tokens.add('history');
     const subjectText = (item?.subjects || []).join(' ').toLowerCase();
     if (/traffic|road|transit|transport/.test(subjectText)) tokens.add('roads');
     if (/school|education|student/.test(subjectText)) tokens.add('schools');
@@ -109,53 +110,23 @@
     food: ['/assets/local-business/nostalgia-games-cafe.webp','/assets/rib-fest.png','/assets/home/ribs.webp'],
     sports: ['/assets/ultimate-frisbee-burlington.png','/assets/sports/burlington-ultimate-toss-bosses.webp','/assets/editorial/sports-collage.webp'],
     history: ['/assets/home/skyway-reader.webp','/assets/editorial/skyway-then-now.webp','/assets/editorial/skyway-alternatives-v2.webp'],
-    election: ['/assets/editorial/burlington-wards-2026.svg'],
-    city: ['/assets/condo-construction.png','/assets/0B3CAFA4-0C73-4954-8FEE-842AC0C5CC98.png','/assets/stories/data-centre/proposed-data-centre-3110-south-service-road.webp'],
+    election: ['/assets/editorial/dec26/wards.webp'],
+    city: ['/assets/condo-construction.png','/assets/editorial/dec26/prefabrication.webp','/assets/stories/data-centre/proposed-data-centre-3110-south-service-road.webp'],
     burlington: ['/assets/editorial/explore-collage.webp','/assets/explore/brant-street-pier.webp']
   };
 
-  const STORY_MEDIA = {
-    'can-you-have-backyard-fire-pit-burlington': '/assets/ontario-backyard-fire-pit-gathering-16x9.png',
-    'where-are-burlington-red-light-cameras': '/assets/burlington-ontario-red-light-camera-16x9.png',
-    'do-you-need-permit-shed-burlington': '/assets/backyard-shed.png'
-  };
-  const STORY_MEDIA_ALT = {
-    'can-you-have-backyard-fire-pit-burlington': 'People gathered around a backyard wood fire pit at dusk.',
-    'where-are-burlington-red-light-cameras': 'A roadside red-light camera beside a signalized Burlington intersection.',
-    'do-you-need-permit-shed-burlington': 'Two people building a wooden shed in a residential backyard.'
-  };
-
-  const candidateCollage = () => `
-    <div class="news-card-media candidate-collage" data-card-media data-media-key="candidate-field-2026" role="img" aria-label="Available Burlington mayoral candidate portraits and a note that five candidates are registered.">
-      <img src="/assets/candidates/mw.webp" alt="" loading="lazy" decoding="async">
-      <img src="/assets/candidates/lk.webp" alt="" loading="lazy" decoding="async">
-      <img src="/assets/candidates/rn.webp" alt="" loading="lazy" decoding="async">
-      <img src="/assets/candidates/yr.webp" alt="" loading="lazy" decoding="async">
-      <span class="candidate-count-tile"><strong>5</strong><span>registered candidates</span></span>
-    </div>`;
-
   function resolveMedia(item, path) {
-    const descriptor = `${path} ${item?.id || ''} ${item?.headline || ''}`.toLowerCase();
-    if (/candidate-nominations|registered-field|registered candidate/.test(descriptor)) {
-      return {type:'collage',key:'candidate-field-2026',html:candidateCollage(),candidates:[]};
-    }
-    let image = STORY_MEDIA[String(item?.id || '')] || normalizeImage(item?.image);
-    let className = 'news-card-media';
-    if (/ward-map|ward map changed|check yours before voting/.test(descriptor)) {
-      image = '/assets/editorial/burlington-wards-2026.svg';
-      className += ' ward-map-media';
-    } else if (/26-503-fish|fish revealed|fishway/.test(descriptor) && !image) {
-      image = '/assets/home/fishway.webp';
-    }
+    const image = normalizeImage(item?.image);
+    const className = 'news-card-media';
     const topic = topicFor(item);
-    const candidates = unique([image,...(TOPIC_MEDIA[topic] || TOPIC_MEDIA.burlington)]);
+    const candidates = image ? [image] : unique(TOPIC_MEDIA[topic] || TOPIC_MEDIA.burlington);
     const primary = candidates[0] || '/assets/editorial/home-share.webp';
     return {
       type:'image',
       key:mediaKey(primary),
       primary,
       candidates,
-      html:`<div class="${className}" data-card-media><img data-card-image src="${esc(primary)}" alt="${esc(STORY_MEDIA_ALT[String(item?.id || '')] || item?.alt || item?.headline || 'Burlington News')}" loading="lazy" decoding="async"></div>`
+      html:`<div class="${className}" data-card-media><img data-card-image src="${esc(primary)}" alt="${esc(item?.alt || item?.headline || 'Burlington News')}" loading="lazy" decoding="async"></div>`
     };
   }
 
@@ -168,6 +139,7 @@
     card.href = path;
     if (item.id) card.dataset.storyId = item.id;
     card.dataset.topic = topicTokens(item);
+    card.dataset.keywords = (item.subjects || []).join(' ');
     card.dataset.published = timestamp(item);
     const label = item.label || item.tag || (topicFor(item) === 'public-safety' ? 'Public safety' : 'Burlington');
     const media = resolveMedia(item,path);
@@ -219,7 +191,7 @@
           if (path) merged.set(path, item);
         });
 
-      (auto.items || []).filter(item => item?.headline && item?.path).forEach(item => {
+      (auto.items || []).filter(item => !item?.archiveHidden && item?.headline && item?.path).forEach(item => {
         const path = publicPath(item.path);
         if (!path || merged.has(path)) return;
         merged.set(path, {
@@ -261,7 +233,7 @@
   if (select && requestedTopic && [...select.options].some(option => option.value === requestedTopic)) select.value = requestedTopic;
 
   const isMobile = () => matchMedia('(max-width:760px)').matches;
-  const hay = card => `${card.dataset.topic || ''} ${card.textContent || ''}`.toLowerCase();
+  const hay = card => `${card.dataset.topic || ''} ${card.dataset.keywords || ''} ${card.textContent || ''}`.toLowerCase();
   const cardImage = card => card.querySelector('img[data-card-image]') || card.querySelector(':scope > img');
 
   function prepareExistingMedia(card) {
@@ -281,7 +253,7 @@
     const topic = (card.dataset.topic || 'burlington').split(/\s+/)[0];
     card.dataset.primaryImage = primary;
     card.dataset.mediaKey = mediaKey(primary);
-    card.dataset.mediaCandidates = unique([primary,...(TOPIC_MEDIA[topic] || TOPIC_MEDIA.burlington)]).join('|');
+    card.dataset.mediaCandidates = primary || (TOPIC_MEDIA[topic] || TOPIC_MEDIA.burlington).join('|');
   }
 
   function resetMedia(card) {

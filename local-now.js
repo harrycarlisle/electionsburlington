@@ -382,9 +382,10 @@ import { uniqueCameraCount } from '/lib/homepage-ranking.js';
   }
 
   function render(payload) {
+    const recent = value => Date.now() - Date.parse(value?.generatedAt || '') <= 24 * 60 * 60 * 1000;
     lastModels = {
-      driving: drivingModels(payload.surface),
-      go: goModel(payload.go),
+      driving: drivingModels(recent(payload.surface) ? payload.surface : null),
+      go: goModel(recent(payload.go) ? payload.go : null),
       skyway: skywayModel(payload.surface),
       today: todayModel(payload.explore)
     };

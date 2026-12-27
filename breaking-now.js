@@ -151,7 +151,7 @@
     const freshLocal = local.filter(item => ageMs(item) <= LOCAL_UPDATE_MAX_AGE_MS);
     const visible = isBreaking
       ? pickDiverse(breaking, 2)
-      : (freshLocal.length ? freshLocal : local).slice(0, 1);
+      : freshLocal.slice(0, 1);
 
     if (!visible.length) {
       hide();
@@ -169,7 +169,7 @@
     host.dataset.count = String(visible.length);
     host.dataset.selectionReason = isBreaking
       ? 'verified story published or meaningfully updated within three hours'
-      : 'newest verified outcome remains until a newer breaking or local update replaces it';
+      : 'newest qualifying local update from the past 36 hours';
 
     host.innerHTML = `
       <div class="breaking-heading">

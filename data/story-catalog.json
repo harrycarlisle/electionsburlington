@@ -3,6 +3,357 @@
   "scale": "Each placement signal is scored from 0 to 5. Evidence and image rights are gates, not engagement points.",
   "items": [
     {
+      "id": "why-brant-street-pier-turns-red",
+      "kind": "feature",
+      "surfaces": [
+        "feature",
+        "latest",
+        "rail"
+      ],
+      "headline": "Why does Burlington’s Brant Street Pier turn red?",
+      "deck": "Community groups can book the beacon four months ahead. A patch of fog you can’t see from Spencer Smith Park can change the colour.",
+      "label": "On the waterfront",
+      "labelEssential": true,
+      "url": "stories/why-brant-street-pier-turns-red/",
+      "image": "assets/editorial/dec26/pier.webp",
+      "alt": "A red beacon reflects in Lake Ontario at Burlington’s Brant Street Pier.",
+      "credit": "Burlington News illustration",
+      "imageRights": "Original AI-assisted editorial illustration for Burlington News",
+      "published": "2026-12-27",
+      "activeFrom": "2026-12-27",
+      "activeUntil": "2027-02-28",
+      "publishedAt": "2026-12-27T17:52:00-05:00",
+      "datePublished": "2026-12-27T17:52:00-05:00",
+      "storyGoal": "The Brant Street Pier beacon turns red automatically in bad weather, even when fog is invisible from shore. Here’s how to check the lighting schedule.",
+      "editorialStandard": "docs/EDITORIAL_OPERATING_SYSTEM.md",
+      "editorialWorkflow": "ready",
+      "verificationTier": "reported",
+      "sources": [
+        "https://www.burlington.ca/pier",
+        "https://rebuildhamilton.com/2013/08/07/the-brant-street-pier-finally-opens/",
+        "https://www.chch.com/chch-news/burlington-pier-opens-to-public/",
+        "https://www.chch.com/chch-news/brant-pier-agreement-reached/"
+      ],
+      "signals": {
+        "relevance": 5,
+        "breadth": 5,
+        "novelty": 5,
+        "familiarity": 5,
+        "consequence": 3,
+        "interest": 5,
+        "originality": 5,
+        "visualStrength": 5
+      },
+      "topic": "history",
+      "subjects": [
+        "pier lights",
+        "Spencer Smith Park",
+        "waterfront",
+        "fog",
+        "beacon"
+      ],
+      "gates": {
+        "evidence": "passed",
+        "burlington": "passed",
+        "imageRights": "passed",
+        "duplicate": "passed"
+      },
+      "lastHomepageLead": "2026-12-27"
+    },
+    {
+      "id": "burlington-sidewalk-snow-clearing",
+      "kind": "explainer",
+      "surfaces": [
+        "feature",
+        "latest",
+        "rail"
+      ],
+      "headline": "When will Burlington plow your sidewalk?",
+      "deck": "The road, the sidewalk and the path to your bus stop can all be on different plowing schedules.",
+      "label": "Winter maintenance",
+      "labelEssential": true,
+      "url": "stories/burlington-sidewalk-snow-clearing/",
+      "image": "assets/editorial/dec26/snow.webp",
+      "alt": "A small municipal plow clears a snow-covered neighbourhood sidewalk.",
+      "credit": "Burlington News illustration",
+      "imageRights": "Original AI-assisted editorial illustration for Burlington News",
+      "published": "2026-12-27",
+      "activeFrom": "2026-12-27",
+      "activeUntil": "2027-03-20",
+      "publishedAt": "2026-12-27T17:52:00-05:00",
+      "datePublished": "2026-12-27T17:52:00-05:00",
+      "storyGoal": "Burlington aims to plow sidewalks within 48 hours after snowfall ends. Here’s how to check the plow tracker and report a missed sidewalk.",
+      "editorialStandard": "docs/EDITORIAL_OPERATING_SYSTEM.md",
+      "editorialWorkflow": "ready",
+      "verificationTier": "primary",
+      "sources": [
+        "https://www.burlington.ca/roads-parking-and-traffic/snow-removal/snow-removal-plan/",
+        "https://www.burlington.ca/roads-parking-and-traffic/snow-removal/",
+        "https://www.burlington.ca/roads-parking-and-traffic/parking/winter-parking/",
+        "https://www.burlington.ca/roads-parking-and-traffic/snow-removal/windrow-clearing-program/",
+        "https://www.burlington.ca/news-and-notices/snow-control-updates/",
+        "https://www.burlington.ca/council-and-city-administration/service-burlington/#service_request"
+      ],
+      "signals": {
+        "relevance": 5,
+        "breadth": 4,
+        "novelty": 3,
+        "familiarity": 5,
+        "consequence": 4,
+        "interest": 4,
+        "originality": 4,
+        "visualStrength": 5
+      },
+      "topic": "city",
+      "subjects": [
+        "snow removal",
+        "sidewalks",
+        "plow tracker",
+        "winter",
+        "windrow"
+      ],
+      "gates": {
+        "evidence": "passed",
+        "burlington": "passed",
+        "imageRights": "passed",
+        "duplicate": "passed"
+      }
+    },
+    {
+      "id": "who-rides-free-burlington-transit",
+      "kind": "explainer",
+      "surfaces": [
+        "feature",
+        "latest",
+        "rail"
+      ],
+      "headline": "Who rides Burlington Transit for free?",
+      "deck": "A 17-year-old boarding on Saturday could pay nothing, $2.85 or $3.75. It depends on which card they tap.",
+      "label": "Burlington Transit",
+      "labelEssential": true,
+      "url": "stories/who-rides-free-burlington-transit/",
+      "image": "assets/editorial/dec26/bus.webp",
+      "alt": "A passenger with a backpack boards a city bus as dusk falls.",
+      "credit": "Burlington News illustration",
+      "imageRights": "Original AI-assisted editorial illustration for Burlington News",
+      "published": "2026-12-27",
+      "activeFrom": "2026-12-27",
+      "activeUntil": "2027-02-28",
+      "publishedAt": "2026-12-27T17:52:00-05:00",
+      "datePublished": "2026-12-27T17:52:00-05:00",
+      "storyGoal": "Who rides for free, when youth fares apply and how to set up a PRESTO card for children, teens and seniors on Burlington Transit.",
+      "editorialStandard": "docs/EDITORIAL_OPERATING_SYSTEM.md",
+      "editorialWorkflow": "ready",
+      "verificationTier": "primary",
+      "sources": [
+        "https://www.burlington.ca/transit/fares/",
+        "https://www.burlington.ca/media/qwxklcgc/burlington-transit-accessibility-plan-2025-2026.pdf#page=5",
+        "https://www.burlington.ca/transit/news/posts/burlington-transit-fare-change-starts-jan-1-2026/",
+        "https://www.halton.ca/for-residents/employment-and-financial-assistance/subsidized-passes-for-low-income-transit-(split)"
+      ],
+      "signals": {
+        "relevance": 5,
+        "breadth": 4,
+        "novelty": 3,
+        "familiarity": 5,
+        "consequence": 4,
+        "interest": 4,
+        "originality": 4,
+        "visualStrength": 5
+      },
+      "topic": "roads",
+      "subjects": [
+        "bus fares",
+        "PRESTO",
+        "transit",
+        "seniors",
+        "youth",
+        "children",
+        "SPLIT"
+      ],
+      "gates": {
+        "evidence": "passed",
+        "burlington": "passed",
+        "imageRights": "passed",
+        "duplicate": "passed"
+      }
+    },
+    {
+      "id": "free-outdoor-skating-burlington",
+      "kind": "explainer",
+      "surfaces": [
+        "feature",
+        "latest",
+        "rail"
+      ],
+      "headline": "Where can you skate outdoors for free in Burlington?",
+      "deck": "Spencer Smith Park lends skates for free. You can borrow a pair at noon on a school break, but on a regular school day you’ll have to wait until 5 p.m.",
+      "label": "Winter recreation",
+      "labelEssential": true,
+      "url": "stories/free-outdoor-skating-burlington/",
+      "image": "assets/editorial/dec26/skating.webp",
+      "alt": "Skate blades carve fresh lines into the surface of an outdoor rink.",
+      "credit": "Burlington News illustration",
+      "imageRights": "Original AI-assisted editorial illustration for Burlington News",
+      "published": "2026-12-27",
+      "activeFrom": "2026-12-27",
+      "activeUntil": "2027-03-20",
+      "publishedAt": "2026-12-27T17:52:00-05:00",
+      "datePublished": "2026-12-27T17:52:00-05:00",
+      "storyGoal": "Find free outdoor skating at Spencer Smith Park in Burlington, including ice conditions, skate lending hours and when the rink closes for flooding.",
+      "editorialStandard": "docs/EDITORIAL_OPERATING_SYSTEM.md",
+      "editorialWorkflow": "ready",
+      "verificationTier": "primary",
+      "sources": [
+        "https://www.burlington.ca/recreation/skating/",
+        "https://www.burlington.ca/news-and-notices/posts/media-releases/city-services-and-closure-information-for-the-holiday-season/",
+        "https://www.burlington.ca/parks-and-facilities/details/?facilityId=TNT-COB-00000420-3C95AFE3-3B32-4937-8740-00E33B7159A4",
+        "https://www.burlington.ca/community-supports/neighbourhood-rink-program/"
+      ],
+      "signals": {
+        "relevance": 5,
+        "breadth": 4,
+        "novelty": 3,
+        "familiarity": 5,
+        "consequence": 4,
+        "interest": 5,
+        "originality": 4,
+        "visualStrength": 5
+      },
+      "topic": "sports",
+      "subjects": [
+        "skating",
+        "Spencer Smith Park",
+        "sports",
+        "skate lending",
+        "Centennial Pond",
+        "free skates"
+      ],
+      "gates": {
+        "evidence": "passed",
+        "burlington": "passed",
+        "imageRights": "passed",
+        "duplicate": "passed"
+      }
+    },
+    {
+      "id": "burlington-canal-lift-bridge-wait-times",
+      "kind": "feature",
+      "surfaces": [
+        "feature",
+        "latest",
+        "rail"
+      ],
+      "headline": "How long does the Burlington Canal Lift Bridge stay up?",
+      "deck": "A sailboat and a freighter can mean very different waits on Eastport Drive. Only one has to stick to the half-hour schedule.",
+      "label": "Roads & transit",
+      "labelEssential": true,
+      "url": "stories/burlington-canal-lift-bridge-wait-times/",
+      "image": "assets/editorial/dec26/canal.webp",
+      "alt": "The Burlington Canal Lift Bridge with the Skyway lit behind it at night.",
+      "credit": "Dennis G. Jarvis · CC BY-SA 2.0 · Resized and converted to WebP",
+      "imageRights": "Dennis G. Jarvis, CC BY-SA 2.0, via Wikimedia Commons. Resized and converted to WebP.",
+      "published": "2026-12-27",
+      "activeFrom": "2026-12-27",
+      "activeUntil": "2027-02-28",
+      "publishedAt": "2026-12-27T17:52:00-05:00",
+      "datePublished": "2026-12-27T17:52:00-05:00",
+      "storyGoal": "A Burlington Canal Lift Bridge opening typically lasts five to 10 minutes for pleasure boats and 30 to 60 for commercial vessels. Here’s how to check for ships.",
+      "editorialStandard": "docs/EDITORIAL_OPERATING_SYSTEM.md",
+      "editorialWorkflow": "ready",
+      "verificationTier": "reported",
+      "sources": [
+        "https://www.canada.ca/en/public-services-procurement/services/infrastructure-buildings/bridges-docks-dams/burlington-bridge.html",
+        "https://www.hopaports.ca/locations/port-of-hamilton/vessel-tracking/",
+        "https://www.bridgealert.info/"
+      ],
+      "signals": {
+        "relevance": 5,
+        "breadth": 4,
+        "novelty": 5,
+        "familiarity": 5,
+        "consequence": 3,
+        "interest": 5,
+        "originality": 4,
+        "visualStrength": 5
+      },
+      "topic": "roads",
+      "subjects": [
+        "ship",
+        "Eastport Drive",
+        "QEW",
+        "traffic",
+        "lift bridge",
+        "vessel tracker"
+      ],
+      "gates": {
+        "evidence": "passed",
+        "burlington": "passed",
+        "imageRights": "passed",
+        "duplicate": "passed"
+      }
+    },
+    {
+      "id": "burlington-transit-go-train-one-fare",
+      "kind": "explainer",
+      "surfaces": [
+        "feature",
+        "latest",
+        "rail"
+      ],
+      "headline": "Is the Burlington bus free if you take the GO train?",
+      "deck": "The bus reader can show a $2.85 fare on your way to Burlington GO and $0 on the way home. Both can be right.",
+      "label": "GO Transit",
+      "labelEssential": true,
+      "url": "stories/burlington-transit-go-train-one-fare/",
+      "image": "assets/editorial/dec26/go.webp",
+      "alt": "A green double-decker GO train and a city bus at a station.",
+      "credit": "Burlington News illustration",
+      "imageRights": "Original AI-assisted editorial illustration for Burlington News",
+      "published": "2026-12-27",
+      "activeFrom": "2026-12-27",
+      "activeUntil": "2027-02-28",
+      "publishedAt": "2026-12-27T17:52:00-05:00",
+      "datePublished": "2026-12-27T17:52:00-05:00",
+      "storyGoal": "Burlington Transit connections to GO are free with an eligible transfer. Which card to tap, when the clock starts and which tickets count.",
+      "editorialStandard": "docs/EDITORIAL_OPERATING_SYSTEM.md",
+      "editorialWorkflow": "ready",
+      "verificationTier": "primary",
+      "sources": [
+        "https://www.burlington.ca/transit/fares/",
+        "https://www.burlington.ca/media/4iugs2wt/ride-guide-2026-nov.pdf",
+        "https://www.gotransit.com/en/your-commute-to-go/go-transit-local-transit-partners",
+        "https://www.metrolinx.com/en/projects-and-programs/one-fare",
+        "https://prestocard.ca/en/help-centre/help-by-topic/faq?type=tappingTransferring",
+        "https://prestocard.ca/en/help-centre/help-by-topic/faq?type=prestoContactless"
+      ],
+      "signals": {
+        "relevance": 5,
+        "breadth": 4,
+        "novelty": 3,
+        "familiarity": 5,
+        "consequence": 4,
+        "interest": 4,
+        "originality": 4,
+        "visualStrength": 5
+      },
+      "topic": "roads",
+      "subjects": [
+        "PRESTO",
+        "commute",
+        "One Fare",
+        "GO Transit",
+        "transfers",
+        "bus"
+      ],
+      "gates": {
+        "evidence": "passed",
+        "burlington": "passed",
+        "imageRights": "passed",
+        "duplicate": "passed"
+      }
+    },
+    {
       "id": "burlington-recycling-pilot-1971",
       "kind": "feature",
       "surfaces": [
@@ -15,10 +366,10 @@
       "label": "Local history",
       "labelEssential": true,
       "url": "articles/burlington-recycling-pilot-1971.html",
-      "image": "assets/editorial/burlington-recycling-1971.webp",
-      "alt": "A 1970s kitchen counter with a glass jar, metal can, newspapers and sorting bags, with Burlington homes beyond the window.",
-      "credit": "Burlington News editorial reconstruction",
-      "imageRights": "Original Burlington News SVG and WebP rendering; source-anchored editorial reconstruction",
+      "image": "assets/editorial/dec26/recycling.webp",
+      "alt": "Tied newspapers and a paper bag of sorted glass bottles at a curb in the 1970s.",
+      "credit": "Burlington News illustration · Historical reconstruction",
+      "imageRights": "Original AI-assisted editorial illustration for Burlington News",
       "published": "2026-08-31",
       "activeFrom": "2026-08-31",
       "activeUntil": "2027-08-31",
@@ -73,9 +424,9 @@
       "label": "Local mysteries",
       "labelEssential": true,
       "url": "articles/king-road-magnetic-hill.html",
-      "image": "assets/editorial/king-road-magnetic-hill.jpg",
-      "alt": "Illustrative view of a rural road rising toward a wooded hill, representing Burlington's King Road magnetic hill effect.",
-      "credit": "Burlington News illustration",
+      "image": "assets/king-road.png",
+      "alt": "A car travelling along the wooded section of King Road in Burlington near the area known for its magnetic hill.",
+      "credit": "User-supplied image",
       "imageRights": "Original Burlington News illustration",
       "published": "2026-08-30",
       "activeFrom": "2026-08-30",
@@ -129,10 +480,10 @@
       "label": "Local mysteries",
       "labelEssential": true,
       "url": "articles/five-creepiest-burlington-mysteries.html",
-      "image": "assets/editorial/burlington-mysteries.jpg",
-      "alt": "A dark waterfront scene used as an illustration for Burlington mysteries.",
-      "credit": "Burlington News illustration",
-      "imageRights": "Original Burlington News illustration",
+      "image": "assets/editorial/dec26/mysteries.webp",
+      "alt": "A streetlight illuminates an empty country road at dusk.",
+      "credit": "Burlington News illustration · Illustrative scene",
+      "imageRights": "Original AI-assisted editorial illustration for Burlington News",
       "published": "2026-08-29",
       "activeFrom": "2026-08-29",
       "activeUntil": "2027-02-28",
@@ -187,10 +538,10 @@
       "label": "Food & drink",
       "labelEssential": true,
       "url": "articles/least-expensive-complete-lunches-burlington.html",
-      "image": "assets/editorial/burlington-cheap-lunches.jpg",
-      "alt": "A sandwich, soup and drink arranged as an inexpensive lunch.",
+      "image": "assets/editorial/dec26/lunch.webp",
+      "alt": "A vegetable stir-fry with steamed rice, a spring roll and a bowl of soup.",
       "credit": "Burlington News illustration",
-      "imageRights": "Original Burlington News illustration",
+      "imageRights": "Original AI-assisted editorial illustration for Burlington News",
       "published": "2026-08-29",
       "activeFrom": "2026-08-29",
       "activeUntil": "2026-11-30",
@@ -246,10 +597,10 @@
       "label": "Local history",
       "labelEssential": true,
       "url": "articles/burlington-strangest-street-names.html",
-      "image": "assets/editorial/burlington-strangest-street-names.svg",
-      "alt": "Illustration of Burlington street signs for Powder Magazine Road, Locust Street, Putter Place and Tweedsmuir Court.",
-      "credit": "Burlington News illustration",
-      "imageRights": "Original Burlington News illustration",
+      "image": "assets/editorial/dec26/powder.webp",
+      "alt": "An imagined nineteenth-century powder store by the water, with barrels in the foreground.",
+      "credit": "Burlington News illustration · Imagined scene",
+      "imageRights": "Original AI-assisted editorial illustration for Burlington News",
       "published": "2026-08-29",
       "activeFrom": "2026-08-29",
       "activeUntil": "2027-02-28",
@@ -302,10 +653,10 @@
       "label": "Local history",
       "labelEssential": true,
       "url": "articles/why-is-snake-road-so-winding.html",
-      "image": "assets/editorial/snake-road-burlington.svg",
-      "alt": "Illustration of Snake Road winding up the Niagara Escarpment.",
+      "image": "assets/editorial/dec26/snake-road.webp",
+      "alt": "A car follows the tight bends of a wooded road in autumn.",
       "credit": "Burlington News illustration",
-      "imageRights": "Original Burlington News illustration",
+      "imageRights": "Original AI-assisted editorial illustration for Burlington News",
       "published": "2026-08-29",
       "activeFrom": "2026-08-29",
       "activeUntil": "2026-11-30",
@@ -358,10 +709,10 @@
       "label": "Parks",
       "labelEssential": true,
       "url": "articles/best-small-park-burlington.html",
-      "image": "assets/editorial/bolus-gardens-parkette.svg",
-      "alt": "Illustration of a compact park with a playground, splash pad, court and bike path.",
+      "image": "assets/editorial/dec26/park.webp",
+      "alt": "A player takes a shot on a neighbourhood basketball court beside a playground.",
       "credit": "Burlington News illustration",
-      "imageRights": "Original Burlington News illustration",
+      "imageRights": "Original AI-assisted editorial illustration for Burlington News",
       "published": "2026-08-29",
       "activeFrom": "2026-08-29",
       "activeUntil": "2026-10-31",
@@ -416,10 +767,10 @@
       "label": "Made in Burlington",
       "labelEssential": true,
       "url": "articles/burlington-technologies-used-around-world.html",
-      "image": "assets/editorial/burlington-global-technologies.svg",
-      "alt": "Illustration linking Burlington to water, laboratory, broadcast and bio-based technologies around the world.",
+      "image": "assets/editorial/dec26/robotics.webp",
+      "alt": "A robotic gripper moves a sample plate between laboratory instruments.",
       "credit": "Burlington News illustration",
-      "imageRights": "Original Burlington News illustration",
+      "imageRights": "Original AI-assisted editorial illustration for Burlington News",
       "published": "2026-08-29",
       "activeFrom": "2026-08-29",
       "activeUntil": "2026-11-30",
@@ -473,10 +824,10 @@
       "label": "Parking",
       "labelEssential": true,
       "url": "articles/can-you-park-overnight-burlington.html",
-      "image": "assets/editorial/burlington-overnight-parking.svg",
-      "alt": "Illustration of a car parked on a Burlington residential street at night beside a clock.",
+      "image": "assets/editorial/dec26/overnight.webp",
+      "alt": "A lone car parked under a streetlight on a residential street at night.",
       "credit": "Burlington News illustration",
-      "imageRights": "Original Burlington News illustration",
+      "imageRights": "Original AI-assisted editorial illustration for Burlington News",
       "published": "2026-08-29",
       "activeFrom": "2026-08-29",
       "activeUntil": "2027-08-29",
@@ -527,10 +878,10 @@
       "label": "Home rules",
       "labelEssential": true,
       "url": "articles/can-you-have-backyard-fire-pit-burlington.html",
-      "image": "assets/editorial/burlington-backyard-fire-rules.svg",
-      "alt": "Illustration comparing a wood fire pit with a propane fire table in a Burlington backyard.",
+      "image": "assets/editorial/dec26/backyard-fire.webp",
+      "alt": "Flames rise from a fire pit between red chairs in a fenced backyard.",
       "credit": "Burlington News illustration",
-      "imageRights": "Original Burlington News illustration",
+      "imageRights": "Original AI-assisted editorial illustration for Burlington News",
       "published": "2026-08-29",
       "activeFrom": "2026-08-29",
       "activeUntil": "2027-08-29",
@@ -581,10 +932,10 @@
       "label": "Road safety",
       "labelEssential": true,
       "url": "articles/where-are-burlington-red-light-cameras.html",
-      "image": "assets/editorial/burlington-red-light-cameras.svg",
-      "alt": "Illustration of a red traffic light and roadside camera at a Burlington intersection.",
+      "image": "assets/editorial/dec26/red-light.webp",
+      "alt": "A roadside camera faces a signalized intersection.",
       "credit": "Burlington News illustration",
-      "imageRights": "Original Burlington News illustration",
+      "imageRights": "Burlington News visual library",
       "published": "2026-08-29",
       "activeFrom": "2026-08-29",
       "activeUntil": "2027-08-29",
@@ -634,10 +985,10 @@
       "label": "Home rules",
       "labelEssential": true,
       "url": "articles/do-you-need-permit-shed-burlington.html",
-      "image": "assets/editorial/burlington-shed-permit.svg",
-      "alt": "Illustration of a backyard shed with measurement lines and a 15-square-metre permit threshold.",
+      "image": "assets/editorial/dec26/shed.webp",
+      "alt": "A small wooden garden shed with a pitched roof and a green door.",
       "credit": "Burlington News illustration",
-      "imageRights": "Original Burlington News illustration",
+      "imageRights": "Original AI-assisted editorial illustration for Burlington News",
       "published": "2026-08-29",
       "activeFrom": "2026-08-29",
       "activeUntil": "2027-08-29",
@@ -807,9 +1158,9 @@
       "label": "Infrastructure",
       "labelEssential": true,
       "url": "articles/burlington-flood-protection-90-million.html",
-      "image": "assets/editorial/burlington-flood-investment-timeline.svg",
-      "alt": "Timeline showing Burlington flood protection work from the 2014 storm through 2028.",
-      "credit": "Burlington News graphic",
+      "image": "assets/editorial/dec26/storm-drain.webp",
+      "alt": "Water rushes into a curbside storm drain during heavy rain.",
+      "credit": "Burlington News illustration",
       "published": "2026-08-26",
       "activeFrom": "2026-08-26",
       "activeUntil": "2026-10-31",
@@ -840,7 +1191,8 @@
         "tuck-creek",
         "infrastructure"
       ],
-      "lastHomepageLead": "2026-08-28"
+      "lastHomepageLead": "2026-08-28",
+      "imageRights": "Original AI-assisted editorial illustration for Burlington News"
     },
     {
       "id": "burlington-road-closures-september-2026",
@@ -854,9 +1206,9 @@
       "label": "Roads",
       "labelEssential": true,
       "url": "articles/burlington-road-closures-september-2026.html",
-      "image": "assets/editorial/burlington-road-closures-aug-sept-2026.svg",
-      "alt": "Orientation graphic showing the Spruce Avenue and Britannia Road closure segments in Burlington.",
-      "credit": "Burlington News graphic",
+      "image": "assets/road-closure.png",
+      "alt": "Road construction and lane restrictions on a Burlington arterial road.",
+      "credit": "Burlington News visual",
       "published": "2026-08-26",
       "activeFrom": "2026-08-26",
       "activeUntil": "2026-09-30",
@@ -901,9 +1253,9 @@
       "label": "Development",
       "labelEssential": true,
       "url": "articles/costco-burloak-wyecroft.html",
-      "image": "assets/editorial/costco-burloak-access.svg",
-      "alt": "Simplified diagram showing the proposed Costco site and its four access points.",
-      "credit": "Burlington News schematic",
+      "image": "assets/costco.png",
+      "alt": "Costco storefront and entrance in a suburban shopping area.",
+      "credit": "Burlington News visual",
       "published": "2026-08-26",
       "activeFrom": "2026-08-26",
       "activeUntil": "2026-10-31",
@@ -950,9 +1302,9 @@
       "label": "Made in Burlington",
       "labelEssential": true,
       "url": "articles/sekisui-burlington-modular-factory.html",
-      "image": "assets/editorial/sekisui-modular-burlington.svg",
-      "alt": "Diagram showing building modules made in a factory and assembled into a mid-rise building.",
-      "credit": "Burlington News diagram",
+      "image": "assets/editorial/dec26/prefabrication.webp",
+      "alt": "A prefabricated building module under a gantry crane inside a factory.",
+      "credit": "Burlington News illustration · Illustrative factory interior",
       "published": "2026-08-26",
       "activeFrom": "2026-08-26",
       "activeUntil": "2026-10-31",
@@ -983,7 +1335,8 @@
         "modular-construction",
         "housing"
       ],
-      "lastHomepageLead": "2026-08-27"
+      "lastHomepageLead": "2026-08-27",
+      "imageRights": "Original AI-assisted editorial illustration for Burlington News"
     },
     {
       "id": "e-scooter-burlington-rules",
@@ -997,9 +1350,9 @@
       "label": "Transportation",
       "labelEssential": true,
       "url": "articles/e-scooter-burlington-rules.html",
-      "image": "assets/editorial/centennial-trail-e-scooter.webp",
-      "alt": "Diagram showing e-scooters are allowed only on Centennial Trail between Brant Street and Burloak Drive.",
-      "credit": "Burlington News diagram",
+      "image": "assets/e-scooter.png",
+      "alt": "A person riding an e-scooter along the right side of a suburban street.",
+      "credit": "Burlington News visual",
       "published": "2026-08-26",
       "activeFrom": "2026-08-26",
       "activeUntil": "2026-09-30",
@@ -1200,8 +1553,8 @@
       "label": "Election",
       "labelEssential": true,
       "url": "https://myvote.burlington.ca/news/posts/new-ward-boundaries-in-effect-for-the-2026-municipal-election-has-your-ward-changed/",
-      "image": "assets/editorial/burlington-wards-2026.svg",
-      "alt": "Simplified orientation diagram of Burlington's six 2026 voting wards",
+      "image": "assets/editorial/dec26/wards.webp",
+      "alt": "Sun and shade divide a street of homes and apartment buildings.",
       "activeFrom": "2026-08-21",
       "activeUntil": "2026-10-26",
       "signals": {
@@ -1221,7 +1574,9 @@
       "subjects": [
         "election",
         "wards"
-      ]
+      ],
+      "credit": "Burlington News illustration",
+      "imageRights": "Original AI-assisted editorial illustration for Burlington News"
     },
     {
       "id": "election-field-2026",
@@ -1255,7 +1610,11 @@
       "subjects": [
         "election",
         "mayor"
-      ]
+      ],
+      "image": "assets/editorial/dec26/vote.webp",
+      "alt": "A folded ballot goes into a ballot box.",
+      "credit": "Burlington News illustration",
+      "imageRights": "Original AI-assisted editorial illustration for Burlington News"
     },
     {
       "id": "back-to-school-2026",
@@ -1268,8 +1627,8 @@
       "label": "Schools",
       "labelEssential": true,
       "url": "articles/back-to-school-2026.html",
-      "image": "assets/home/school-rights.webp",
-      "alt": "A yellow Ontario school bus",
+      "image": "assets/back-to-school.png",
+      "alt": "Students walking toward a school entrance beside a yellow school bus.",
       "activeFrom": "2026-08-17",
       "activeUntil": "2026-09-08",
       "signals": {
@@ -1288,7 +1647,8 @@
       "topic": "schools",
       "subjects": [
         "school-calendar"
-      ]
+      ],
+      "credit": "Burlington News visual"
     },
     {
       "id": "ontario-student-rights-school",
@@ -1301,8 +1661,8 @@
       "label": "Schools",
       "labelEssential": true,
       "url": "articles/ontario-student-rights-school.html",
-      "image": "assets/home/school-rights.webp",
-      "alt": "A yellow Ontario school bus",
+      "image": "assets/editorial/dec26/phone.webp",
+      "alt": "A student puts a phone into a backpack in a classroom.",
       "published": "2026-08-24",
       "activeFrom": "2026-08-24",
       "activeUntil": "2026-09-30",
@@ -1322,7 +1682,9 @@
       "topic": "schools",
       "subjects": [
         "school-policy"
-      ]
+      ],
+      "credit": "Burlington News illustration",
+      "imageRights": "Original AI-assisted editorial illustration for Burlington News"
     },
     {
       "id": "730-brant-vacant-building",
@@ -1335,7 +1697,7 @@
       "labelEssential": true,
       "url": "articles/730-brant-vacant-building.html",
       "image": "assets/editorial/730-brant-vacant-building.webp",
-      "alt": "Editorial visual of a vacant four-storey commercial building, grounded in the 730 Brant Street site. Not a fire-scene photograph.",
+      "alt": "A vacant four-storey commercial building on Brant Street.",
       "published": "2026-08-24",
       "evergreen": true,
       "signals": {
@@ -1355,7 +1717,9 @@
       "subjects": [
         "730-brant",
         "vacant-building"
-      ]
+      ],
+      "credit": "Burlington News illustration of 730 Brant St.",
+      "imageRights": "Burlington News visual library"
     },
     {
       "id": "millcroft-phase-2-138-homes",
@@ -1367,8 +1731,8 @@
       "label": "Development",
       "labelEssential": true,
       "url": "articles/millcroft-phase-2-138-homes.html",
-      "image": "assets/explore/burlington-orientation-map.svg",
-      "alt": "Orientation map of Burlington",
+      "image": "assets/editorial/dec26/fairway.webp",
+      "alt": "A line of homes borders a golf green in the early morning.",
       "published": "2026-08-24",
       "activeFrom": "2026-08-24",
       "activeUntil": "2026-09-30",
@@ -1389,7 +1753,9 @@
       "subjects": [
         "millcroft",
         "housing"
-      ]
+      ],
+      "credit": "Burlington News illustration · Illustrative view",
+      "imageRights": "Original AI-assisted editorial illustration for Burlington News"
     },
     {
       "id": "ribfest-2026",
@@ -1403,8 +1769,8 @@
       "label": "Events",
       "labelEssential": true,
       "url": "articles/ribfest-2026.html",
-      "image": "assets/home/ribs.webp",
-      "alt": "Barbecue ribs smoking over a pit",
+      "image": "assets/rib-fest.png",
+      "alt": "Ribs cooking on a grill at Burlington Ribfest.",
       "activeFrom": "2026-08-18",
       "activeUntil": "2026-09-07",
       "signals": {
@@ -1424,7 +1790,8 @@
       "subjects": [
         "events",
         "ribfest"
-      ]
+      ],
+      "credit": "Burlington News visual"
     },
     {
       "id": "sports-lockers",

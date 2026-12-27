@@ -81,44 +81,6 @@ body:not(.bn-story-page) .article-post-hero-meta .article-byline{
   font:600 .7rem/1.4 var(--font-sans,Inter,ui-sans-serif,Arial,sans-serif);
 }
 
-/* Article recommendation cards use the approved raster/photo presentation
-   images. Keep maps, timelines and schematics inside the stories where they
-   add context instead of using them as small thumbnails. */
-.bn-story-page .article-related-card[href="/stories/burlington-flood-protection-90-million/"] img{
-  content:url('/assets/D141A9BF-BA83-4191-BD57-C2051798D457.png');
-}
-.bn-story-page .article-related-card[href="/stories/burlington-road-closures-september-2026/"] img{
-  content:url('/assets/road-closure.png');
-}
-.bn-story-page .article-related-card[href="/stories/costco-burloak-wyecroft/"] img{
-  content:url('/assets/costco.png');
-}
-.bn-story-page .article-related-card[href="/stories/sekisui-burlington-modular-factory/"] img{
-  content:url('/assets/0B3CAFA4-0C73-4954-8FEE-842AC0C5CC98.png');
-}
-.bn-story-page .article-related-card[href="/stories/e-scooter-burlington-rules/"] img{
-  content:url('/assets/e-scooter.png');
-}
-.bn-story-page .article-related-card[href="/stories/burlington-rabies-bat-2026/"] img{
-  content:url('/assets/bat.png');
-}
-.bn-story-page .article-related-card[href="/stories/upper-middle-road-construction-2026/"] img{
-  content:url('/assets/upper-middle-construction.png');
-}
-.bn-story-page .article-related-card[href="/stories/ribfest-2026/"] img{
-  content:url('/assets/rib-fest.png');
-}
-.bn-story-page .article-related-card[href="/stories/back-to-school-2026/"] img,
-.bn-story-page .article-related-card[href="/stories/ontario-student-rights-school/"] img{
-  content:url('/assets/back-to-school.png');
-}
-.bn-story-page .article-related-card[href="/stories/millcroft-phase-2-138-homes/"] img{
-  content:url('/assets/condo-construction.png');
-}
-.bn-story-page .article-related-card[href="/stories/nelson-quarry-tribunal-decision/"] img{
-  content:url('/assets/nelson-quarry.png');
-}
-
 @media(max-width:720px){
   .bn-story-page .article-post-hero-meta{
     width:100%;

@@ -9,13 +9,15 @@
       "topic": "weather",
       "url": "/stories/tornado-watch/",
       "sourceUrl": "https://weather.gc.ca/warnings/report_e.html?onrm70=undefined",
-      "image": "/assets/editorial/home-share.webp",
-      "alt": "Burlington News.",
+      "image": "/assets/editorial/dec26/storm-clouds.webp",
+      "alt": "A dark shelf cloud hangs over residential rooftops.",
       "publishedAt": "2026-09-02T19:36:33.193114-04:00",
       "datePublished": "2026-09-02T19:36:33.193114-04:00",
       "status": "breaking",
       "lifecycleStatus": "developing",
-      "generatedBrief": true
+      "generatedBrief": true,
+      "credit": "Burlington News illustration",
+      "imageRights": "Original AI-assisted editorial illustration for Burlington News"
     },
     {
       "id": "domcon-2026-burlington-atrium",
@@ -58,11 +60,13 @@
       "topic": "traffic",
       "url": "/stories/hamilton-qew-closed-near-centennial-parkway/",
       "sourceUrl": "/traffic/",
-      "image": "/assets/editorial/home-share.webp",
-      "alt": "Burlington News.",
+      "image": "/assets/editorial/dec26/freeway.webp",
+      "alt": "Traffic barrels block lanes on a divided highway.",
       "publishedAt": "2026-08-29T11:17:01.993245-04:00",
       "datePublished": "2026-08-29T11:17:01.993245-04:00",
-      "status": "breaking"
+      "status": "breaking",
+      "credit": "Burlington News illustration",
+      "imageRights": "Original AI-assisted editorial illustration for Burlington News"
     },
     {
       "id": "57a3ede36411e1b6",
@@ -72,12 +76,14 @@
       "topic": "public-safety",
       "url": "/stories/police-seize-five-firearms-mud-street/",
       "sourceUrl": "https://hamiltonpolice.on.ca/news/police-seize-five-firearms-following-shooting-call-on-mud-street/",
-      "image": "/assets/cops-2.png",
-      "alt": "Police vehicles and emergency lights at a nighttime police scene.",
+      "image": "/assets/editorial/dec26/police-lights.webp",
+      "alt": "Red and blue lights reflected in rain on a police car.",
       "publishedAt": "2026-08-28T10:52:00-04:00",
       "datePublished": "2026-08-28T10:52:00-04:00",
       "sourcePublishedAt": "2026-08-25T07:13:00-04:00",
-      "status": "normal"
+      "status": "normal",
+      "credit": "Burlington News illustration",
+      "imageRights": "Original AI-assisted editorial illustration for Burlington News"
     },
     {
       "id": "burlington-maple-richmond-fatal-hit-and-run",
@@ -87,12 +93,14 @@
       "topic": "public-safety",
       "url": "/stories/burlington-maple-richmond-fatal-hit-and-run/",
       "sourceUrl": "https://x.com/HaltonPolice",
-      "image": "/assets/IMG_4780.jpeg",
-      "alt": "Image related to the fatal hit-and-run investigation near Maple Avenue and Richmond Road in Burlington.",
+      "image": "/assets/editorial/dec26/crosswalk.webp",
+      "alt": "An amber pedestrian stop signal at an intersection.",
       "publishedAt": "2026-08-27T19:16:00-04:00",
       "datePublished": "2026-08-27T19:16:00-04:00",
       "sourcePublishedAt": "2026-08-27T19:16:00-04:00",
-      "status": "normal"
+      "status": "normal",
+      "credit": "Burlington News illustration · No reconstruction of the collision",
+      "imageRights": "Original AI-assisted editorial illustration for Burlington News"
     }
   ]
 }

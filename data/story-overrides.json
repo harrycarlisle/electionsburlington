@@ -2,9 +2,10 @@
   "burlington-flood-protection-90-million": {
     "headline": "Burlington spent more than $90 million on stormwater upgrades. Did it work?",
     "deck": "Tuck Creek is one place to see what changed after 2014, and what remains unfinished.",
-    "image": "assets/D141A9BF-BA83-4191-BD57-C2051798D457.png",
-    "alt": "Flooding in Burlington during a major rain event.",
-    "credit": "Burlington News visual"
+    "image": "assets/editorial/dec26/storm-drain.webp",
+    "alt": "Water rushes into a curbside storm drain during heavy rain.",
+    "credit": "Burlington News illustration",
+    "imageRights": "Original AI-assisted editorial illustration for Burlington News"
   },
   "burlington-road-closures-september-2026": {
     "headline": "Two Burlington roads will stay fully closed into September.",
@@ -23,9 +24,10 @@
   "sekisui-burlington-modular-factory": {
     "headline": "Up to 90% of a building can now be made inside this Burlington factory.",
     "deck": "A $15-million Canadian hub is changing how some schools, homes and care buildings could be assembled.",
-    "image": "assets/0B3CAFA4-0C73-4954-8FEE-842AC0C5CC98.png",
-    "alt": "A building under construction in an industrial factory setting.",
-    "credit": "Burlington News visual"
+    "image": "assets/editorial/dec26/prefabrication.webp",
+    "alt": "A prefabricated building module under a gantry crane inside a factory.",
+    "credit": "Burlington News illustration · Illustrative factory interior",
+    "imageRights": "Original AI-assisted editorial illustration for Burlington News"
   },
   "e-scooter-burlington-rules": {
     "headline": "Burlington only allows e-scooters on part of one trail",
@@ -35,15 +37,17 @@
     "credit": "Burlington News visual"
   },
   "burlington-rabies-bat-2026": {
-    "image": "assets/bat.png",
-    "alt": "A bat hanging beneath the eaves of a suburban home at dusk.",
-    "credit": "Burlington News visual"
+    "image": "assets/editorial/dec26/bat.webp",
+    "alt": "A bat hangs under the eaves of a house at dusk.",
+    "credit": "Burlington News illustration",
+    "imageRights": "Burlington News visual library"
   },
   "upper-middle-road-construction-2026": {
     "headline": "Upper Middle Road construction: what changes next?",
-    "image": "assets/upper-middle-construction.png",
-    "alt": "Road construction on a wide Burlington arterial road.",
-    "credit": "Burlington News visual"
+    "image": "assets/editorial/dec26/construction.webp",
+    "alt": "A multi-lane road narrows near an orange construction barrier.",
+    "credit": "Burlington News visual",
+    "imageRights": "Burlington News visual library"
   },
   "ribfest-2026": {
     "headline": "Ribfest turns 30. Where does the money actually go?",
@@ -60,23 +64,26 @@
   "ontario-student-rights-school": {
     "headline": "Can a teacher take your phone? Seven Ontario school rules students should know.",
     "deck": "Ontario schools have broad authority in some situations, but there are limits students and parents should know.",
-    "image": "assets/back-to-school.png",
-    "alt": "Students walking toward a school entrance beside a yellow school bus.",
-    "credit": "Burlington News visual"
+    "image": "assets/editorial/dec26/phone.webp",
+    "alt": "A student puts a phone into a backpack in a classroom.",
+    "credit": "Burlington News illustration",
+    "imageRights": "Original AI-assisted editorial illustration for Burlington News"
   },
   "millcroft-phase-2-138-homes": {
     "headline": "Millcroft Phase 2 proposes 138 homes. What happens next?",
     "deck": "The proposal is still moving through the process, with several decisions still standing between the plan and construction.",
-    "image": "assets/condo-construction.png",
-    "alt": "A mid-rise residential building under construction with a tower crane.",
-    "credit": "Burlington News visual"
+    "image": "assets/editorial/dec26/fairway.webp",
+    "alt": "A line of homes borders a golf green in the early morning.",
+    "credit": "Burlington News illustration · Illustrative view",
+    "imageRights": "Original AI-assisted editorial illustration for Burlington News"
   },
   "nelson-quarry-tribunal-decision": {
     "headline": "Nelson Quarry won at the tribunal. What happens now?",
     "deck": "The ruling answered one major question about the Mount Nemo expansion, but it did not end every dispute around the site.",
-    "image": "assets/nelson-quarry.png",
-    "alt": "Nelson Quarry and the Mount Nemo area in north Burlington.",
-    "credit": "Burlington News visual"
+    "image": "assets/editorial/dec26/quarry.webp",
+    "alt": "An open quarry with exposed rock and a tree line in the distance.",
+    "credit": "Burlington News visual",
+    "imageRights": "Burlington News visual library"
   },
   "burlington-ultimate-team-0-24": {
     "headline": "This Burlington team is 0–24. Why do they keep coming back?",

@@ -22,6 +22,13 @@
     'Search “Things to do”'
   ];
   const index = [
+    {"title":"Why does Burlington’s Brant Street Pier turn red?","url":"/stories/why-brant-street-pier-turns-red/","section":"On the waterfront","keywords":"pier lights Spencer Smith Park waterfront fog beacon"},
+    {"title":"When will Burlington plow your sidewalk?","url":"/stories/burlington-sidewalk-snow-clearing/","section":"Winter maintenance","keywords":"snow removal sidewalks plow tracker winter windrow"},
+    {"title":"Who rides Burlington Transit for free?","url":"/stories/who-rides-free-burlington-transit/","section":"Burlington Transit","keywords":"bus fares PRESTO transit seniors youth children SPLIT"},
+    {"title":"Where can you skate outdoors for free in Burlington?","url":"/stories/free-outdoor-skating-burlington/","section":"Winter recreation","keywords":"skating Spencer Smith Park sports skate lending Centennial Pond free skates"},
+    {"title":"How long does the Burlington Canal Lift Bridge stay up?","url":"/stories/burlington-canal-lift-bridge-wait-times/","section":"Roads & transit","keywords":"ship Eastport Drive QEW traffic lift bridge vessel tracker"},
+    {"title":"Is the Burlington bus free if you take the GO train?","url":"/stories/burlington-transit-go-train-one-fare/","section":"GO Transit","keywords":"PRESTO commute One Fare GO Transit transfers bus"},
+    {"title":"How Flight Risk won a title from out of bounds","url":"/stories/flight-risk-burlington-ultimate/","section":"Sports fiction","keywords":"ultimate frisbee sports fiction Flight Risk H. Carlisle championship"},
     {title:'Burlington tested curbside recycling before the blue box. The result looked like a failure.',url:'/stories/burlington-recycling-pilot-1971/',section:'Local history',keywords:'1971 recycling curbside blue box paper glass metal cans pilot study citizens committee pollution control first recycling centre'},
     {title:'Burlington has spent more than $90 million on stormwater since 2015. What changed?',url:'/stories/burlington-flood-protection-90-million/',section:'Infrastructure',keywords:'flood flooding stormwater tuck creek new street spruce regal lower rambo basement flood protection 2014'},
     {title:'Two Burlington roads will stay fully closed into September. Here is where',url:'/stories/burlington-road-closures-september-2026/',section:'Roads',keywords:'road closures spruce avenue shoreacres goodram britannia walkers guelph line detour construction september'},

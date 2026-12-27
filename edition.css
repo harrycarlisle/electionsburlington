@@ -1,0 +1,10 @@
+/* The art credit follows the image, outside any crop. */
+main.article figure.article-hero.edition-art{overflow:visible}
+main.article figure.article-hero.edition-art img{display:block;width:100%;height:auto;max-height:none;aspect-ratio:auto;border-radius:10px}
+main.article figure.article-hero.edition-art figcaption{display:block;position:static;white-space:normal;text-shadow:none;background:none;color:var(--muted,#596576);opacity:1;margin:7px 0 0;padding:0;max-width:100%;font:400 .8125rem/1.45 Arial,sans-serif;text-align:left}
+main.article .edition-art figcaption a{color:inherit;text-decoration:underline}
+.article-body .reporting-links,.article-body p.fiction-note{margin:2rem 0 0;padding:1.1rem 0;border-block:1px solid var(--line,#d1d8df);font:400 1rem/1.5 Arial,sans-serif}
+.article-body .reporting-links summary{cursor:pointer;font-weight:700}
+.article-body .reporting-links ul{padding-inline-start:1.3rem;margin-bottom:.2rem}
+.article-body .reporting-links li{margin:.6rem 0;font:400 1rem/1.5 Arial,sans-serif}
+@media(min-width:780px){main.article figure.article-hero.edition-art img{max-height:610px;object-fit:cover}}
