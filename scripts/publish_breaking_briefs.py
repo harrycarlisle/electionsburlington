@@ -17,6 +17,8 @@ import re
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from news_freshness import breaking_current
+from sources.score import source_age_hours
 from story_lifecycle import has_newer_update, is_resolved, lifecycle_status, update_time
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -231,6 +233,9 @@ def main() -> int:
     public_items = list(breaking.get("items") or [])
     lifecycle_updates = list(breaking.get("lifecycleUpdates") or [])
     for item in public_items + lifecycle_updates:
+        age = source_age_hours(item, now)
+        if age is None or age > 36:
+            continue
         source_url = clean(item.get("sourceUrl"))
         existing = (
             by_source.get(source_url)
@@ -245,7 +250,7 @@ def main() -> int:
                 updated += 1
             continue
 
-        if breaking.get("mode") != "breaking" or is_resolved(item):
+        if breaking.get("mode") != "breaking" or is_resolved(item) or not breaking_current(item, now):
             continue
 
         slug = slugify(item.get("headline") or item.get("id") or "breaking-update")
@@ -274,6 +279,7 @@ def main() -> int:
             "status": "breaking",
             "lifecycleStatus": lifecycle_status(item),
             "generatedBrief": True,
+            "expiresAt": item.get("expiresAt"),
         }
         rows.insert(0, archive_row)
         if source_url:

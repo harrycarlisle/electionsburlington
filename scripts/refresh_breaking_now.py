@@ -16,8 +16,9 @@ from zoneinfo import ZoneInfo
 
 import build_breaking_now as base
 from editorial_policy import load_policy
+from news_freshness import expired, instant
 from sources.hamilton_police import collect as hps_collect
-from sources.score import breaking_score, passes_breaking_threshold, source_age_hours
+from sources.score import breaking_score, effective_source_time, passes_breaking_threshold, source_age_hours
 from sources.verify import similar
 from story_lifecycle import is_resolved, lifecycle_status
 
@@ -231,7 +232,7 @@ def contextual_story_candidates(home: dict, catalog: dict, combined: list[dict],
     events = fresh_verified_events(combined, now)
     rows = []
     for story in pool:
-        if clean(story.get("status")).lower() == "expired":
+        if expired(story, now) or story.get("localUpdateEligible") is False:
             continue
         evidence = clean((story.get("gates") or {}).get("evidence")).lower()
         if evidence and evidence != "passed":
@@ -241,7 +242,7 @@ def contextual_story_candidates(home: dict, catalog: dict, combined: list[dict],
             continue
 
         explicit_reason = clean(story.get("localUpdateReason"))
-        anniversary = bool(story.get("anniversaryMatch")) or is_anniversary(story, now)
+        anniversary = is_anniversary(story, now)
         relation, relation_score = related_event(story, events)
         if not explicit_reason and not anniversary and not relation:
             continue
@@ -254,6 +255,15 @@ def contextual_story_candidates(home: dict, catalog: dict, combined: list[dict],
             or story.get("published")
             or story.get("activeFrom")
         )
+        # Re-running a build must never reset the clock on a stale editorial note.
+        if anniversary:
+            context = now
+        elif relation:
+            context = effective_source_time(relation)
+        else:
+            context = instant(story.get("contextTimestamp") or story.get("lastMeaningfulUpdate") or published)
+        if not context or not dt.timedelta() <= now - context <= dt.timedelta(hours=LOCAL_MAX_HOURS):
+            continue
         item = {
             **story,
             "headline": story.get("headline") or story.get("title"),
@@ -264,7 +274,7 @@ def contextual_story_candidates(home: dict, catalog: dict, combined: list[dict],
             "confidenceScore": 4.5,
             "localRelevance": 5.0,
             "publishedAt": published,
-            "contextTimestamp": now.isoformat(),
+            "contextTimestamp": context.isoformat(),
         }
         base.breaking_score(item, now)
         base.local_update_score(item)

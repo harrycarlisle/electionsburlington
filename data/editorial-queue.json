@@ -1,30 +1,7 @@
 {
   "generatedAt": "2026-12-27T17:56:39.428584-05:00",
   "method": "Interest + relevance + novelty + familiarity + consequence + source confidence + originality. Social leads cannot auto-publish without corroboration.",
-  "publishReady": [
-    {
-      "date": "2026-09-04",
-      "tag": "Burlington",
-      "headline": "Rivers & Streams Water Safety Water Safety Water Safety Water Safety",
-      "summary": "Current Rivers & Streams Flood Status: Watershed Conditions Statement – Water Safety September 2, 2026 at 1:30 P.M. Conservation Halton advises that Environment Canada has issued an Orange Watch –...",
-      "why": "",
-      "importance": 3,
-      "radarClass": "Watch",
-      "followUpTo": [],
-      "beatMatches": [],
-      "source": "Conservation Halton",
-      "sourceType": "official",
-      "verificationTier": "primary",
-      "url": "https://www.conservationhalton.ca/flood-status/",
-      "image": "https://www.conservationhalton.ca/wp-content/uploads/2022/05/Genericbanner2_1920x240.jpg",
-      "imageSource": "Conservation Halton",
-      "imageSourceUrl": "https://www.conservationhalton.ca/flood-status/",
-      "origin": "daily-brief",
-      "editorialScore": 66,
-      "autoPublishReady": true,
-      "storyGoal": "Current Rivers & Streams Flood Status: Watershed Conditions Statement – Water Safety September 2, 2026 at 1:30 P.M. Conservation Halton advises that Environment Canada has issued an Orange Watch –..."
-    }
-  ],
+  "publishReady": [],
   "reportingLeads": [
     {
       "id": "john-moodie-cymric-whisky",
@@ -213,28 +190,6 @@
       "summary": "A restaurant named after one sandwich has survived in a city with hundreds of places to eat. What did it understand that larger menus miss?",
       "storyGoal": "Report an original Burlington story that another publisher is not already defining.",
       "editorialScore": 84
-    },
-    {
-      "date": "2026-09-04",
-      "tag": "Burlington",
-      "headline": "Rivers & Streams Water Safety Water Safety Water Safety Water Safety",
-      "summary": "Current Rivers & Streams Flood Status: Watershed Conditions Statement – Water Safety September 2, 2026 at 1:30 P.M. Conservation Halton advises that Environment Canada has issued an Orange Watch –...",
-      "why": "",
-      "importance": 3,
-      "radarClass": "Watch",
-      "followUpTo": [],
-      "beatMatches": [],
-      "source": "Conservation Halton",
-      "sourceType": "official",
-      "verificationTier": "primary",
-      "url": "https://www.conservationhalton.ca/flood-status/",
-      "image": "https://www.conservationhalton.ca/wp-content/uploads/2022/05/Genericbanner2_1920x240.jpg",
-      "imageSource": "Conservation Halton",
-      "imageSourceUrl": "https://www.conservationhalton.ca/flood-status/",
-      "origin": "daily-brief",
-      "editorialScore": 66,
-      "autoPublishReady": true,
-      "storyGoal": "Current Rivers & Streams Flood Status: Watershed Conditions Statement – Water Safety September 2, 2026 at 1:30 P.M. Conservation Halton advises that Environment Canada has issued an Orange Watch –..."
     }
   ]
 }

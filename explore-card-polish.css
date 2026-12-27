@@ -52,7 +52,7 @@
   width:30px!important;
   height:30px!important;
   flex:0 0 30px!important;
-  background:url('/assets/brand/bn-logo-transparent.png?v=20260830logo1') center/contain no-repeat!important;
+  background:url('/assets/optimized/bn-logo-transparent.webp') center/contain no-repeat!important;
 }
 .home-page .footer-news-brand>div>strong{
   color:var(--navy,#071b35)!important;

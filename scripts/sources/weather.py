@@ -39,7 +39,7 @@ def collect(now_iso: str, *, live: bool = False, cached: list[dict] | None = Non
             sourceType="official",
             sourceName="Environment Canada",
             sourceUrl="https://weather.gc.ca/warnings/report_e.html?onrm70=undefined",
-            publishedAt=props.get("issuance_datetime") or now_iso,
+            publishedAt=props.get("issuance_datetime") or "",
             expiresAt=props.get("expiration_datetime") or "",
             discoveredAt=now_iso,
             verificationStatus="verified",

@@ -11,6 +11,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from editorial_policy import is_low_risk, signal_weights
+from news_freshness import current_scan, fresh_brief
 
 ROOT = Path(__file__).resolve().parents[1]
 TZ = ZoneInfo("America/Toronto")
@@ -49,8 +50,13 @@ def low_risk(item: dict) -> bool:
 def main() -> int:
     brief = load(ROOT / "data" / "daily-brief.json", {"items":[]})
     community = load(ROOT / "data" / "community-pulse.json", {})
+    monitor = load(ROOT / "data" / "source-monitor.json", {})
+    now = dt.datetime.now(TZ)
+    valid_scan = current_scan(brief, monitor, now)
     items = []
-    for raw in brief.get("items", []):
+    for raw in (brief.get("items", []) if valid_scan else []):
+        if not fresh_brief(raw, now):
+            continue
         item = dict(raw)
         item["origin"] = "daily-brief"
         item["editorialScore"] = score(item)
@@ -90,7 +96,8 @@ def main() -> int:
         items.append(item)
     items.sort(key=lambda x: x["editorialScore"], reverse=True)
     payload = {
-        "generatedAt": dt.datetime.now(TZ).isoformat(),
+        "generatedAt": now.isoformat(),
+        "sourcesCheckedAt": brief["sourcesCheckedAt"] if valid_scan else None,
         "method": "Interest + relevance + novelty + familiarity + consequence + source confidence + originality. Social leads cannot auto-publish without corroboration.",
         "publishReady": [item for item in items if item.get("autoPublishReady")][:5],
         "reportingLeads": [item for item in items if not item.get("autoPublishReady")][:8],

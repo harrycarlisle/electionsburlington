@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Regression checks for unattended Burlington News publishing gates."""
+import datetime as dt
 import json
 import tempfile
 from pathlib import Path
@@ -38,8 +39,11 @@ def main():
         publisher.QUEUE = root / "editorial-queue.json"
         publisher.LEDGER = root / "auto-published.json"
         publisher.ARTICLES = root / "articles" / "auto"
-        first = candidate(date="2026-08-31", source="City of Burlington")
-        publisher.QUEUE.write_text(json.dumps({"publishReady": [first]}), encoding="utf-8")
+        stamp = dt.datetime.now(dt.timezone.utc)
+        (root / 'data').mkdir()
+        (root / 'data' / 'source-monitor.json').write_text(json.dumps({"checkedAt": stamp.isoformat()}))
+        first = candidate(date=stamp.date().isoformat(), sourcePublishedAt=stamp.isoformat(), source="City of Burlington")
+        publisher.QUEUE.write_text(json.dumps({"sourcesCheckedAt": stamp.isoformat(), "publishReady": [first]}), encoding="utf-8")
         publisher.main()
         ledger = json.loads(publisher.LEDGER.read_text(encoding="utf-8"))
         assert len(ledger["items"]) == 1
@@ -48,7 +52,7 @@ def main():
         original_path = ledger["items"][0]["path"]
 
         changed = {**first, "summary": "The City changed the confirmed opening time to 11 a.m."}
-        publisher.QUEUE.write_text(json.dumps({"publishReady": [changed]}), encoding="utf-8")
+        publisher.QUEUE.write_text(json.dumps({"sourcesCheckedAt": stamp.isoformat(), "publishReady": [changed]}), encoding="utf-8")
         publisher.main()
         ledger = json.loads(publisher.LEDGER.read_text(encoding="utf-8"))
         assert len(ledger["items"]) == 1
@@ -59,6 +63,17 @@ def main():
         publisher.main()
         ledger = json.loads(publisher.LEDGER.read_text(encoding="utf-8"))
         assert ledger["items"][0]["updateCount"] == 1
+        for invalid in [
+            {**first, "sourcePublishedAt": (stamp - dt.timedelta(days=2)).isoformat()},
+            {**first, "expiresAt": stamp.isoformat()},
+            {**first, "headline": "Rivers & Streams Water Safety Water Safety Water Safety"},
+        ]:
+            publisher.QUEUE.write_text(json.dumps({"sourcesCheckedAt": stamp.isoformat(), "publishReady": [invalid]}))
+            publisher.main()
+            assert "11 a.m." in path.read_text(encoding="utf-8")
+        publisher.QUEUE.write_text(json.dumps({"publishReady": [first]}))
+        publisher.main()
+        assert "11 a.m." in path.read_text(encoding="utf-8")
     print("automatic publishing policy checks passed")
 
 

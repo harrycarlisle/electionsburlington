@@ -1,0 +1,51 @@
+// Run from the repository root with node scripts/test-site-search.js.
+import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
+import {runInNewContext} from 'node:vm';
+
+const source = readFileSync('site-search.js', 'utf8');
+const stories = JSON.parse(readFileSync('stories/search-index.json', 'utf8'));
+const canonical = [...readFileSync('sitemap.xml', 'utf8')
+  .matchAll(/<loc>https:\/\/burlingtonnews\.ca(\/stories\/[^/]+\/)</g)].map(match => match[1]);
+const urls = stories.map(item => item.url);
+assert.ok(canonical.length);
+assert.deepEqual([...urls].sort(), canonical.sort(), 'Every canonical story indexed exactly once');
+for (const url of urls) readFileSync('.' + url + 'index.html');
+
+const window = {setTimeout, clearTimeout};
+let calls = 0;
+let response;
+const fetch = async path => {
+  calls++;
+  assert.equal(path, '/stories/search-index.json');
+  return {ok:true, json:async () => response};
+};
+runInNewContext(source, {window, fetch, AbortController});
+const search = window.BurlingtonSearch;
+assert.equal(calls, 0, 'No archive transfer before first use');
+response = [{url:'https://untrusted.example/stories/', title:'Invalid path'}];
+assert.equal(await search.loadStories(), false);
+assert.equal(search.intentHref('This weekend'), '/explore/weekend/');
+assert.equal(search.ranked('traffic cameras')[0].url, '/traffic/');
+response = stories;
+await Promise.all([search.loadStories(), search.loadStories()]);
+assert.equal(calls, 2, 'A failed fetch can retry and concurrent calls share a request');
+assert.equal(new Set(search.index.map(item => item.url)).size, search.index.length);
+for (const story of stories) {
+  assert.equal(search.ranked(story.title)[0].url, story.url, story.title);
+}
+for (const [query, slug] of [
+  ['Can I have a backyard fire pit?', 'can-you-have-backyard-fire-pit-burlington'],
+  ['firepit', 'can-you-have-backyard-fire-pit-burlington'],
+  ['shed permit', 'do-you-need-permit-shed-burlington'],
+  ['cheap lunch', 'least-expensive-complete-lunches-burlington'],
+  ['red light cameras', 'where-are-burlington-red-light-cameras'],
+  ['SalamANder', 'salamander-road-closure'],
+  ['Carlisle', 'flight-risk-burlington-ultimate'],
+  ['Nostalgia café', 'nostalgia-games-cafe-closure'],
+  ['Shoreacres', 'burlington-road-closures-september-2026']
+]) assert.equal(search.ranked(query)[0]?.url, '/stories/' + slug + '/', query);
+assert.equal(search.ranked('Flight Risk')[0].section, 'Sports fiction');
+assert.equal(search.ranked('PRESTO').length >= 2, true);
+assert.equal(search.ranked('zzzzzzzzzz').length, 0);
+console.log('PASS site search', stories.length, 'canonical stories, title and alias ranking, retries and utility links');

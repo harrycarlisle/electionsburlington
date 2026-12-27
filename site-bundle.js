@@ -3,7 +3,7 @@
   const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
   const fetchJson=async url=>{const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw new Error(url);return r.json()};
   const home=()=>location.pathname==='/'||location.pathname==='/index.html';
-  const brandMarkup='<img class="news-brand-logo" src="/assets/brand/bn-logo-transparent.png?v=20260831transparent1" alt="">';
+  const brandMarkup='<img class="news-brand-logo" src="/assets/optimized/bn-logo-transparent.webp" alt="">';
 
   function restoreBrand(){
     document.querySelectorAll('.header .brand').forEach(b=>{if(!b.classList.contains('brand-mark-only')||!b.querySelector('.news-brand-logo')){b.className='brand news-brand brand-mark-only';b.href='/';b.innerHTML=brandMarkup;b.setAttribute('aria-label','Burlington News home')}});

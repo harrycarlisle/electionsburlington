@@ -128,7 +128,7 @@ def is_editorial_story(item: dict) -> bool:
 
 def selected_breaking_visible(live: dict, archive: dict, now: dt.datetime) -> list[dict]:
     current = [
-        row for row in (live.get("items") or [])
+        row for row in (live.get("lifecycleUpdates") or []) + (live.get("items") or [])
         if isinstance(row, dict)
         and row.get("headline")
         and base.public_url(row)
@@ -139,7 +139,7 @@ def selected_breaking_visible(live: dict, archive: dict, now: dt.datetime) -> li
         breaking = [
             item for item in current
             if not is_resolved(item)
-            and base.age(item, now) <= base.BREAKING_MAX_AGE
+            and base.breaking_current(item, now)
         ]
         breaking.sort(
             key=lambda row: base.timestamp(row) or dt.datetime.min.replace(tzinfo=base.TZ),
@@ -161,7 +161,7 @@ def selected_breaking_visible(live: dict, archive: dict, now: dt.datetime) -> li
         key=lambda row: base.timestamp(row) or dt.datetime.min.replace(tzinfo=base.TZ),
         reverse=True,
     )
-    fresh = [row for row in local if base.age(row, now) <= FRESH_LOCAL_MAX_AGE]
+    fresh = [row for row in local if row.get("localUpdateEligible") is not False and base.age(row, now) <= FRESH_LOCAL_MAX_AGE]
     return fresh[:1]
 
 
@@ -171,7 +171,7 @@ def editorial_hero(home: dict, live: dict, archive: dict, now: dt.datetime):
             if (
                 is_editorial_story(item)
                 and not is_resolved(item)
-                and base.age(item, now) <= base.BREAKING_MAX_AGE
+                and base.breaking_current(item, now)
             ):
                 return display_item(item)
 

@@ -57,7 +57,7 @@
   function ensureStyle(href, key) {
     const existing = document.querySelector(`link[data-style="${key}"]`);
     if (existing) {
-      existing.href = href;
+      if (existing.getAttribute('href') !== href) existing.href = href;
       return;
     }
     const link = document.createElement('link');
@@ -78,11 +78,11 @@
   }
 
   function ensureStyles() {
-    ensureStyle('/site-bundle.css?v=20260830logo1', 'site-bundle');
-    ensureStyle('/site-shell.css?v=20260830dark1', 'site-shell');
+    ensureStyle('/site-bundle.css?v=20261227p1', 'site-bundle');
+    ensureStyle('/site-shell.css?v=20261227p1', 'site-shell');
     ensureStyle('/publication-polish.css?v=20260826hu', 'publication-polish');
     ensureStyle('/product-pass.css?v=20260826hu', 'product-pass');
-    if (isArticle()) ensureStyle('/article-modern.css?v=20260826tb', 'article-modern');
+    if (isArticle()) ensureStyle('/article-modern.css?v=20261227p1', 'article-modern');
     if (isElectionGuide()) ensureStyle('/elections-guide.css?v=20260826f', 'elections-guide');
     ensureStyle('/type-system.css?v=20260826a', 'type-system');
     ensureStyle('/site-header.css?v=20261227b', 'site-header');
@@ -95,7 +95,7 @@
 
   const BRAND_ICON = '/assets/brand/favicon-32x32.png?v=20260830logo1';
   const BRAND_TOUCH = '/assets/brand/apple-touch-icon.png?v=20260830logo1';
-  const BRAND_MARK = isHome() ? '/assets/brand/bn-logo-transparent.png?v=20260830logo1' : '/assets/brand/bn-logo-transparent.png?v=20260831transparent1';
+  const BRAND_MARK = '/assets/optimized/bn-logo-transparent.webp';
   const MOBILE_HEADER = matchMedia('(max-width:720px)');
 
   function brandMarkup() {
@@ -666,12 +666,12 @@
     if (electionHeading) electionHeading.textContent = 'Meet the mayoral candidates';
     ensureFooter();
     applyBrand();
-    ensureScript('/site-search.js?v=20261227b', 'site-search');
+    ensureScript('/site-search.js?v=20261227p1', 'site-search');
     if (!isHome() && !isElectionPage() && !isArticle() && !document.body.classList.contains('authority-page') && !document.body.classList.contains('food-passport-page')) {
-      ensureScript('/site-bundle.js?v=20261227b', 'site-bundle');
+      ensureScript('/site-bundle.js?v=20261227p1', 'site-bundle');
     }
     ensureScript('/weather-alert.js?v=20260826f', 'weather-alert');
-    if (isArticle()) ensureScript('/article-modern.js?v=20261227a', 'article-modern');
+    if (isArticle()) ensureScript('/article-modern.js?v=20261227p1', 'article-modern');
     setTheme(root.dataset.theme || preferredTheme(), false);
     const search = document.querySelector('.header-controls .header-search');
     const ready = () => {

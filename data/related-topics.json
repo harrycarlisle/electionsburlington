@@ -1,0 +1,257 @@
+{
+  "themes": {
+    "roads": [
+      "burlington-canal-lift-bridge-wait-times",
+      "skyway-bridge-story",
+      "why-is-snake-road-so-winding",
+      "king-road-magnetic-hill",
+      "upper-middle-road-construction-2026",
+      "where-are-burlington-red-light-cameras",
+      "which-burlington-intersection-is-worst",
+      "hamilton-qew-closed-near-centennial-parkway",
+      "burlington-road-closures-september-2026",
+      "salamander-road-closure",
+      "can-you-park-overnight-burlington"
+    ],
+    "transit": [
+      "burlington-transit-go-train-one-fare",
+      "who-rides-free-burlington-transit",
+      "burlington-canal-lift-bridge-wait-times",
+      "e-scooter-burlington-rules",
+      "can-you-park-overnight-burlington",
+      "upper-middle-road-construction-2026"
+    ],
+    "history": [
+      "burlington-strangest-street-names",
+      "king-road-magnetic-hill",
+      "skyway-bridge-story",
+      "why-brant-street-pier-turns-red",
+      "why-is-snake-road-so-winding",
+      "burlington-recycling-pilot-1971",
+      "five-creepiest-burlington-mysteries",
+      "730-brant-vacant-building",
+      "burlington-canal-lift-bridge-wait-times"
+    ],
+    "outdoors": [
+      "best-small-park-burlington",
+      "free-outdoor-skating-burlington",
+      "fishway-26000-fish",
+      "salamander-road-closure",
+      "king-road-magnetic-hill",
+      "why-brant-street-pier-turns-red",
+      "burlington-rabies-bat-2026",
+      "burlington-sidewalk-snow-clearing",
+      "five-creepiest-burlington-mysteries",
+      "e-scooter-burlington-rules"
+    ],
+    "wildlife": [
+      "fishway-26000-fish",
+      "salamander-road-closure",
+      "burlington-rabies-bat-2026",
+      "nelson-quarry-tribunal-decision",
+      "burlington-flood-protection-90-million",
+      "best-small-park-burlington"
+    ],
+    "winter": [
+      "burlington-sidewalk-snow-clearing",
+      "free-outdoor-skating-burlington",
+      "can-you-park-overnight-burlington",
+      "burlington-flood-protection-90-million",
+      "tornado-watch"
+    ],
+    "city": [
+      "2026-08-24-burlington-s-ward-map-changed-check-yours-before-voting",
+      "2026-08-24-candidate-nominations-have-closed-here-is-the-registered-field",
+      "burlington-data-centre-not-ai",
+      "millcroft-phase-2-138-homes",
+      "nelson-quarry-tribunal-decision",
+      "730-brant-vacant-building",
+      "costco-burloak-wyecroft"
+    ],
+    "housing": [
+      "millcroft-phase-2-138-homes",
+      "730-brant-vacant-building",
+      "burlington-data-centre-not-ai",
+      "sekisui-burlington-modular-factory",
+      "costco-burloak-wyecroft",
+      "do-you-need-permit-shed-burlington",
+      "nelson-quarry-tribunal-decision",
+      "burlington-flood-protection-90-million"
+    ],
+    "neighbourhood": [
+      "do-you-need-permit-shed-burlington",
+      "can-you-have-backyard-fire-pit-burlington",
+      "can-you-park-overnight-burlington",
+      "burlington-flood-protection-90-million",
+      "burlington-sidewalk-snow-clearing",
+      "best-small-park-burlington",
+      "tornado-watch",
+      "e-scooter-burlington-rules"
+    ],
+    "school": [
+      "ontario-student-rights-school",
+      "back-to-school-2026",
+      "evan-budz-isef-2026",
+      "burlington-technologies-used-around-world",
+      "e-scooter-burlington-rules",
+      "burlington-rabies-bat-2026"
+    ],
+    "community": [
+      "burlington-ultimate-team-0-24",
+      "free-outdoor-skating-burlington",
+      "best-small-park-burlington",
+      "domcon-2026-burlington-atrium",
+      "flight-risk-burlington-ultimate",
+      "nostalgia-games-cafe-closure",
+      "ribfest-2026"
+    ],
+    "business": [
+      "nostalgia-games-cafe-closure",
+      "least-expensive-complete-lunches-burlington",
+      "costco-burloak-wyecroft",
+      "sekisui-burlington-modular-factory",
+      "burlington-data-centre-not-ai",
+      "domcon-2026-burlington-atrium",
+      "ribfest-2026",
+      "burlington-technologies-used-around-world"
+    ],
+    "innovation": [
+      "burlington-technologies-used-around-world",
+      "evan-budz-isef-2026",
+      "burlington-recycling-pilot-1971",
+      "sekisui-burlington-modular-factory",
+      "burlington-data-centre-not-ai",
+      "fishway-26000-fish"
+    ],
+    "safety": [
+      "how-bad-is-burlington-crime",
+      "which-burlington-intersection-is-worst",
+      "where-are-burlington-red-light-cameras",
+      "burlington-maple-richmond-fatal-hit-and-run",
+      "ghent-avenue-barricaded-man",
+      "hamilton-police-3d-printed-firearm",
+      "police-seize-five-firearms-mud-street",
+      "hamilton-qew-closed-near-centennial-parkway",
+      "burlington-rabies-bat-2026",
+      "tornado-watch"
+    ],
+    "food": [
+      "least-expensive-complete-lunches-burlington",
+      "nostalgia-games-cafe-closure",
+      "ribfest-2026",
+      "costco-burloak-wyecroft"
+    ],
+    "sports": [
+      "burlington-ultimate-team-0-24",
+      "flight-risk-burlington-ultimate",
+      "free-outdoor-skating-burlington",
+      "best-small-park-burlington"
+    ],
+    "traffic": [
+      "where-are-burlington-red-light-cameras",
+      "which-burlington-intersection-is-worst",
+      "upper-middle-road-construction-2026",
+      "can-you-park-overnight-burlington",
+      "e-scooter-burlington-rules",
+      "burlington-road-closures-september-2026",
+      "hamilton-qew-closed-near-centennial-parkway",
+      "burlington-maple-richmond-fatal-hit-and-run"
+    ]
+  },
+  "excludeAsSuggestions": [
+    "2026-08-24-burlington-s-ward-map-changed-check-yours-before-voting",
+    "2026-08-24-candidate-nominations-have-closed-here-is-the-registered-field",
+    "back-to-school-2026",
+    "burlington-maple-richmond-fatal-hit-and-run",
+    "burlington-rabies-bat-2026",
+    "burlington-road-closures-september-2026",
+    "domcon-2026-burlington-atrium",
+    "flight-risk-burlington-ultimate",
+    "ghent-avenue-barricaded-man",
+    "hamilton-police-3d-printed-firearm",
+    "hamilton-qew-closed-near-centennial-parkway",
+    "police-seize-five-firearms-mud-street",
+    "ribfest-2026",
+    "tornado-watch"
+  ],
+  "fallback": [
+    "why-brant-street-pier-turns-red",
+    "burlington-strangest-street-names",
+    "skyway-bridge-story",
+    "best-small-park-burlington",
+    "burlington-canal-lift-bridge-wait-times",
+    "fishway-26000-fish"
+  ],
+  "preferred": {
+    "burlington-canal-lift-bridge-wait-times": [
+      "skyway-bridge-story",
+      "why-brant-street-pier-turns-red",
+      "burlington-transit-go-train-one-fare"
+    ],
+    "burlington-transit-go-train-one-fare": [
+      "who-rides-free-burlington-transit",
+      "burlington-canal-lift-bridge-wait-times",
+      "can-you-park-overnight-burlington"
+    ],
+    "who-rides-free-burlington-transit": [
+      "burlington-transit-go-train-one-fare",
+      "e-scooter-burlington-rules",
+      "burlington-canal-lift-bridge-wait-times"
+    ],
+    "flight-risk-burlington-ultimate": [
+      "burlington-ultimate-team-0-24",
+      "free-outdoor-skating-burlington",
+      "best-small-park-burlington"
+    ],
+    "burlington-sidewalk-snow-clearing": [
+      "can-you-park-overnight-burlington",
+      "free-outdoor-skating-burlington",
+      "burlington-flood-protection-90-million"
+    ],
+    "can-you-have-backyard-fire-pit-burlington": [
+      "do-you-need-permit-shed-burlington",
+      "can-you-park-overnight-burlington",
+      "best-small-park-burlington"
+    ],
+    "burlington-ultimate-team-0-24": [
+      "free-outdoor-skating-burlington",
+      "best-small-park-burlington",
+      "nostalgia-games-cafe-closure"
+    ],
+    "why-brant-street-pier-turns-red": [
+      "burlington-canal-lift-bridge-wait-times",
+      "skyway-bridge-story",
+      "burlington-strangest-street-names"
+    ],
+    "skyway-bridge-story": [
+      "burlington-canal-lift-bridge-wait-times",
+      "why-brant-street-pier-turns-red",
+      "why-is-snake-road-so-winding"
+    ],
+    "2026-08-24-burlington-s-ward-map-changed-check-yours-before-voting": [
+      "millcroft-phase-2-138-homes",
+      "730-brant-vacant-building",
+      "burlington-data-centre-not-ai"
+    ],
+    "2026-08-24-candidate-nominations-have-closed-here-is-the-registered-field": [
+      "millcroft-phase-2-138-homes",
+      "nelson-quarry-tribunal-decision",
+      "burlington-data-centre-not-ai"
+    ],
+    "least-expensive-complete-lunches-burlington": [
+      "nostalgia-games-cafe-closure",
+      "costco-burloak-wyecroft",
+      "best-small-park-burlington"
+    ],
+    "how-bad-is-burlington-crime": [
+      "which-burlington-intersection-is-worst",
+      "where-are-burlington-red-light-cameras",
+      "ontario-student-rights-school"
+    ],
+    "tornado-watch": [
+      "burlington-flood-protection-90-million",
+      "burlington-sidewalk-snow-clearing",
+      "can-you-park-overnight-burlington"
+    ]
+  }
+}

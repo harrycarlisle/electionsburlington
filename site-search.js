@@ -21,37 +21,12 @@
     'Search “Crime”',
     'Search “Things to do”'
   ];
+  // Utility destinations stay instant. Story records come from the sitemap build.
   const index = [
-    {"title":"Why does Burlington’s Brant Street Pier turn red?","url":"/stories/why-brant-street-pier-turns-red/","section":"On the waterfront","keywords":"pier lights Spencer Smith Park waterfront fog beacon"},
-    {"title":"When will Burlington plow your sidewalk?","url":"/stories/burlington-sidewalk-snow-clearing/","section":"Winter maintenance","keywords":"snow removal sidewalks plow tracker winter windrow"},
-    {"title":"Who rides Burlington Transit for free?","url":"/stories/who-rides-free-burlington-transit/","section":"Burlington Transit","keywords":"bus fares PRESTO transit seniors youth children SPLIT"},
-    {"title":"Where can you skate outdoors for free in Burlington?","url":"/stories/free-outdoor-skating-burlington/","section":"Winter recreation","keywords":"skating Spencer Smith Park sports skate lending Centennial Pond free skates"},
-    {"title":"How long does the Burlington Canal Lift Bridge stay up?","url":"/stories/burlington-canal-lift-bridge-wait-times/","section":"Roads & transit","keywords":"ship Eastport Drive QEW traffic lift bridge vessel tracker"},
-    {"title":"Is the Burlington bus free if you take the GO train?","url":"/stories/burlington-transit-go-train-one-fare/","section":"GO Transit","keywords":"PRESTO commute One Fare GO Transit transfers bus"},
-    {"title":"How Flight Risk won a title from out of bounds","url":"/stories/flight-risk-burlington-ultimate/","section":"Sports fiction","keywords":"ultimate frisbee sports fiction Flight Risk Carlisle championship"},
-    {title:'Burlington tested curbside recycling before the blue box. The result looked like a failure.',url:'/stories/burlington-recycling-pilot-1971/',section:'Local history',keywords:'1971 recycling curbside blue box paper glass metal cans pilot study citizens committee pollution control first recycling centre'},
-    {title:'Burlington has spent more than $90 million on stormwater since 2015. What changed?',url:'/stories/burlington-flood-protection-90-million/',section:'Infrastructure',keywords:'flood flooding stormwater tuck creek new street spruce regal lower rambo basement flood protection 2014'},
-    {title:'Two Burlington roads will stay fully closed into September. Here is where',url:'/stories/burlington-road-closures-september-2026/',section:'Roads',keywords:'road closures spruce avenue shoreacres goodram britannia walkers guelph line detour construction september'},
-    {title:'Oakville approved a 1,000-space Costco near Burloak. Here is how drivers will get in',url:'/stories/costco-burloak-wyecroft/',section:'Development',keywords:'costco oakville burloak wyecroft riocan parking gas bar traffic warehouse'},
-    {title:'Up to 90% of a building can now be made inside this Burlington factory',url:'/stories/sekisui-burlington-modular-factory/',section:'Made in Burlington',keywords:'sekisui modular factory manufacturing housing schools maple avenue building construction'},
-    {title:'How bad is crime in Burlington, really?',url:'/stories/how-bad-is-burlington-crime/',section:'Public safety',keywords:'crime police safety statistics canada halton'},
-    {title:'E-scooter injuries are rising. Burlington’s rules are stricter than you might think.',url:'/stories/e-scooter-burlington-rules/',section:'Transportation',keywords:'e-scooter scooter centennial trail scooty safety helmet'},
-    {title:'A Burlington gathering place closed. The problem wasn’t demand.',url:'/stories/nostalgia-games-cafe-closure/',section:'Local business',keywords:'nostalgia games cafe board game occupancy candy'},
-    {title:'Ontario nearly replaced the Skyway with three tunnels',url:'/stories/skyway-bridge-story/',section:'Feature',keywords:'skyway bridge canal qew tunnels'},
-    {title:'Burlington’s proposed data centre is not what many people think',url:'/stories/burlington-data-centre-not-ai/',section:'Development',keywords:'data centre ai south service road'},
-    {title:'Millcroft Phase 2 proposes 138 homes',url:'/stories/millcroft-phase-2-138-homes/',section:'Development',keywords:'millcroft golf course homes development ward 6'},
-    {title:'What the Nelson Quarry decision means for Burlington',url:'/stories/nelson-quarry-tribunal-decision/',section:'Development',keywords:'nelson quarry mount nemo escarpment olt'},
-    {title:'Upper Middle Road construction: what changes next',url:'/stories/upper-middle-road-construction-2026/',section:'Roads',keywords:'upper middle road watermain construction guelph line'},
-    {title:'A bat in Burlington tested positive for rabies',url:'/stories/burlington-rabies-bat-2026/',section:'Public health',keywords:'rabies bat halton public health'},
-    {title:'Ribfest turns 30',url:'/stories/ribfest-2026/',section:'Events',keywords:'ribfest ribs labour day food festival'},
-    {title:'The school dates Burlington families need',url:'/stories/back-to-school-2026/',section:'Schools',keywords:'school calendar hdsb September'},
-    {title:'What Ontario students can actually be searched for',url:'/stories/ontario-student-rights-school/',section:'Schools',keywords:'teacher phone detention bag locker search student rights school'},
-    {title:'730 Brant sat empty for more than a decade, then caught fire',url:'/stories/730-brant-vacant-building/',section:'Development',keywords:'abandoned vacant building fire Brant Street owner redevelopment'},
     {title:'Explore Burlington',url:'/explore/',section:'Explore',keywords:'this weekend bored passport calendar places free farmers market date night things to do'},
     {title:'Burlington Farmers Market',url:'/events/burlington-farmers-market/',section:'Events',keywords:'farmers market lions club wednesday friday saturday evening burlington centre'},
     {title:'Burlington food passport',url:'/food-passport/',section:'Food',keywords:'best food tacos burger sandwich banh mi coffee restaurants passport'},
     {title:'Burlington 2026 Election Guide',url:'/elections/',section:'Election',keywords:'vote mayor candidates ward ballot'},
-    {title:'This Burlington team is 0–24. Why do they keep coming back?',url:'/stories/burlington-ultimate-team-0-24/',section:'Sports',keywords:'toss bosses panic at the disco ultimate 0-24 burlington ultimate club'},
     {title:'Burlington sports',url:'/sports/',section:'Sports',keywords:'soccer hockey lacrosse ultimate ringette golf'},
     {title:'Puzzles about Burlington',url:'/games/',section:'Puzzles',keywords:'quiz puzzle trivia swipe games'},
     {title:'Give feedback',url:'/feedback/',section:'About',keywords:'correction error accessibility feedback'},
@@ -96,19 +71,73 @@
     return '';
   }
 
-  function queryFromPrompt(prompt) {
-    return String(prompt || '').replace(/^Search\s+[“"]?|[”"]$/g, '').trim();
+  let storiesReady = false;
+  let loading = null;
+  function loadStories() {
+    if (storiesReady) return Promise.resolve(true);
+    if (loading) return loading;
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 4500);
+    loading = fetch('/stories/search-index.json', {signal:controller.signal, cache:'no-cache'})
+      .then(response => {
+        if (!response.ok) throw new Error('Archive unavailable');
+        return response.json();
+      })
+      .then(rows => {
+        const seen = new Set();
+        if (!Array.isArray(rows) || !rows.length) throw new Error('Missing stories');
+        for (const item of rows) {
+          if (!/^\/stories\/[a-z0-9_-]+\/$/i.test(item?.url) || !item.title || seen.has(item.url)
+            || (item.date && !Number.isFinite(Date.parse(item.date + 'T00:00:00Z')))) {
+            throw new Error('Invalid story index');
+          }
+          seen.add(item.url);
+        }
+        index.push(...rows);
+        storiesReady = true;
+        return true;
+      })
+      .catch(() => false)
+      .finally(() => {
+        window.clearTimeout(timer);
+        loading = null;
+      });
+    return loading;
+  }
+
+  const stopWords = new Set('a an the in is it to for do can what why how at s of i you and burlington have are where when'.split(' '));
+  const labels = new Intl.DateTimeFormat('en-CA', {year:'numeric',month:'short',day:'numeric',timeZone:'UTC'});
+  function resultLabel(item) {
+    if (!item.date) return item.section;
+    return item.section + ' · ' + labels.format(new Date(item.date + 'T00:00:00Z'));
   }
 
   function ranked(query) {
-    const terms = normalize(query).split(/\s+/).filter(Boolean);
-    if (!terms.length) return [];
-    return index.map(item => {
+    const phrase = normalize(query);
+    if (!phrase) return [];
+    const words = [...new Set(phrase.split(' '))];
+    const keywords = words.filter(word => !stopWords.has(word));
+    const terms = keywords.length ? keywords : words;
+    const scores = index.map(item => {
       const title = normalize(item.title);
-      const text = normalize(`${item.section} ${item.keywords}`);
-      const score = terms.reduce((sum,term) => sum + (title.includes(term) ? 30 : 0) + (text.includes(term) ? 10 : 0),0);
-      return {item,score};
-    }).filter(result => result.score).sort((a,b) => b.score - a.score).map(result => result.item);
+      const context = normalize(item.section + ' ' + item.keywords);
+      // Match complete words or prefixes, so “shed” won't match “finished”.
+      let hits = 0;
+      let score = 0;
+      for (const term of terms) {
+        if ((' ' + title).includes(' ' + term)) score += 30;
+        else if ((' ' + context).includes(' ' + term)) score += 10;
+        else continue;
+        hits++;
+      }
+      if (hits === terms.length) score += 100;
+      if (title === phrase) score += 1000;
+      else if ((' ' + title).includes(' ' + phrase)) score += 50;
+      return {item,score,hits};
+    });
+    const complete = scores.some(result => result.hits === terms.length);
+    return scores.filter(result => complete ? result.hits === terms.length : result.hits > 0)
+      .sort((a,b) => b.score - a.score).map(result => result.item);
   }
 
   function install(form, options={}) {
@@ -218,45 +247,43 @@
       timer = 0;
     }
 
+    let revision = 0;
     function hideResults() {
+      revision++;
       results.innerHTML = '';
       popover.hidden = true;
       input.setAttribute('aria-expanded', 'false');
     }
 
-    function render(query) {
+    async function render(query, submit = false) {
       const q = String(query || '').trim();
       if (q.length < MIN_CHARS) {
         hideResults();
         return;
       }
-      const matches = ranked(q);
+      const current = ++revision;
       const intent = intentHref(q);
-      const extra = intent && !matches.some(item => item.url === intent.replace(/#.*$/, ''))
-        ? [{title:'Open this search',url:intent,section:'Go'}]
-        : [];
-      const list = extra.concat(matches);
-      results.innerHTML = list.length
-        ? list.slice(0,7).map(item => `<a role="option" href="${esc(item.url)}"><span>${esc(item.section)}</span><strong>${esc(item.title)}</strong></a>`).join('')
-        : '<p>No exact match. Try “Skyway,” “events” or “food.”</p>';
+      if (submit && intent) {
+        location.href = intent;
+        return;
+      }
       popover.hidden = false;
       input.setAttribute('aria-expanded','true');
-    }
-
-    function goIntentOrFirst(query) {
-      const q = String(query || '').trim();
-      if (q.length < MIN_CHARS) return false;
-      const href = intentHref(q);
-      if (href) {
-        location.href = href;
-        return true;
+      if (!storiesReady) {
+        results.innerHTML = '<p role="status">Searching stories…</p>';
+        await loadStories();
+        // Ignore a superseded query, a cleared input or a dismissed menu.
+        if (current !== revision || input.value.trim() !== q || popover.hidden) return;
       }
-      const first = results.querySelector('a');
-      if (first) {
-        location.href = first.href;
-        return true;
-      }
-      return false;
+      const matches = ranked(q);
+      // Tapping the first result and pressing Enter should agree.
+      const direct = matches.find(item => item.url === intent);
+      const list = intent ? [direct || {title:'Open this search',url:intent,section:'Go'},
+        ...matches.filter(item => item !== direct)] : matches;
+      const fallback = '<a href="/news/"><span>Story search unavailable</span><strong>Browse the news archive</strong></a>';
+      results.innerHTML = list.slice(0,7).map(item => `<a role="option" href="${esc(item.url)}"><span>${esc(resultLabel(item))}</span><strong>${esc(item.title)}</strong></a>`).join('')
+        + (!storiesReady ? fallback : !list.length ? '<p>No exact match. Try “Skyway,” “events” or “food.”</p>' : '');
+      if (submit && storiesReady && list.length) location.href = list[0].url;
     }
 
     suggestions?.addEventListener('click', event => {
@@ -271,13 +298,15 @@
       hideOverlay();
       render(input.value);
     });
-    input.addEventListener('focus', () => {
+    function onFocus() {
+      loadStories();
       stopRotation();
       hideOverlay();
       if (!input.value) input.placeholder = rotating ? currentPrompt() : INNER_PLACEHOLDER;
       if (input.value.trim().length >= MIN_CHARS) render(input.value);
       else hideResults();
-    });
+    }
+    input.addEventListener('focus', onFocus);
     input.addEventListener('input', () => {
       stopRotation();
       hideOverlay();
@@ -302,21 +331,18 @@
         hideResults();
         return;
       }
-      render(query);
-      if (goIntentOrFirst(query)) return;
+      render(query, true);
     });
     document.addEventListener('click', event => {
-      if (!form.contains(event.target)) {
-        popover.hidden = true;
-        input.setAttribute('aria-expanded','false');
-      }
+      if (!form.contains(event.target)) hideResults();
     });
 
-    if (rotating) startRotation();
+    if (document.activeElement === input) onFocus();
+    else if (rotating) startRotation();
     if (new URLSearchParams(location.search).get('search') === '1') {
       requestAnimationFrame(() => { input.focus(); });
     }
   }
 
-  window.BurlingtonSearch = { install, ranked, index, intentHref, HOME_PROMPTS, DRAWER_PROMPTS, INNER_PLACEHOLDER, MIN_CHARS };
+  window.BurlingtonSearch = { install, ranked, index, loadStories, intentHref, HOME_PROMPTS, DRAWER_PROMPTS, INNER_PLACEHOLDER, MIN_CHARS };
 })();

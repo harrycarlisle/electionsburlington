@@ -20,9 +20,16 @@
     return 0;
   }
 
-  function ageMs(item) {
-    const stamp = timestamp(item);
-    return stamp ? Math.max(0, Date.now() - stamp) : Infinity;
+  function ageMs(item, breaking = false) {
+    const now = Date.now();
+    if ([item?.status, item?.eventStatus, item?.incidentStatus, item?.lifecycleStatus]
+      .some(value => /^(expired|cancell?ed|withdrawn)$/i.test(String(value)))) return Infinity;
+    if (item?.expiresAt && !(Date.parse(item.expiresAt) > now)) return Infinity;
+    // A new context date can explain a related story, never renew an emergency.
+    const source = item?.lastMeaningfulUpdate || item?.meaningfulUpdatedAt || item?.updatedAt || item?.publishedAt || item?.datePublished;
+    if (breaking && !/[T ]\d\d:\d\d/.test(String(source))) return Infinity;
+    const stamp = breaking ? Date.parse(source) : timestamp(item);
+    return stamp && stamp <= now ? now - stamp : Infinity;
   }
 
   function hasMeaningfulUpdate(item) {
@@ -109,8 +116,10 @@
   }
 
   function isResolved(item) {
-    const lifecycle = String(item?.lifecycleStatus || item?.status || '').toLowerCase();
-    return lifecycle === 'resolved' || item?.resolved === true || item?.isResolved === true;
+    return item?.resolved === true || item?.isResolved === true || item?.active === false || item?.isActive === false ||
+      [item?.lifecycleStatus, item?.status, item?.incidentStatus, item?.eventStatus].some(value =>
+        /^(resolved|complete|completed|ended|inactive|reopened|restored)$/i.test(String(value))
+      );
   }
 
   function unique(items) {
@@ -132,21 +141,21 @@
 
   function render(doc, archive) {
     const liveItems = unique([
-      ...(Array.isArray(doc?.items) ? doc.items : []),
-      ...(Array.isArray(doc?.lifecycleUpdates) ? doc.lifecycleUpdates : [])
+      ...(Array.isArray(doc?.lifecycleUpdates) ? doc.lifecycleUpdates : []),
+      ...(Array.isArray(doc?.items) ? doc.items : [])
     ]).filter(item => item?.headline && storyUrl(item));
 
     const breaking = doc?.mode === 'breaking'
       ? liveItems
           .filter(item => !isResolved(item))
-          .filter(item => ageMs(item) <= BREAKING_MAX_AGE_MS)
+          .filter(item => ageMs(item, true) <= BREAKING_MAX_AGE_MS)
           .sort((a, b) => timestamp(b) - timestamp(a))
       : [];
 
     const isBreaking = breaking.length > 0;
     const archiveItems = Array.isArray(archive?.items) ? archive.items : [];
     const local = unique([...liveItems, ...archiveItems])
-      .filter(item => item?.headline && storyUrl(item) && String(item?.status || '').toLowerCase() !== 'expired')
+      .filter(item => item?.headline && storyUrl(item) && item.localUpdateEligible !== false)
       .sort((a, b) => timestamp(b) - timestamp(a));
     const freshLocal = local.filter(item => ageMs(item) <= LOCAL_UPDATE_MAX_AGE_MS);
     const visible = isBreaking

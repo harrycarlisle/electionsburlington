@@ -1,23 +1,11 @@
 name: Burlington news watch
 
 on:
-  # Scheduled automation paused while the site is under construction.
+  # Editorial drafts stay in the private pilot. This manual monitor only checks public leads.
   workflow_dispatch:
-  push:
-    paths:
-      - 'data/beat-watchlist.json'
-      - 'data/editorial-policy.json'
-      - 'data/story-catalog.json'
-      - 'scripts/auto_publish_briefs.py'
-      - 'scripts/build_editorial_queue.py'
-      - 'scripts/editorial_policy.py'
-      - 'scripts/test_auto_publish_policy.py'
-      - 'scripts/test_civic_watch_memory.py'
-      - 'scripts/update_civic_watch.py'
-      - 'scripts/update_civic_watch_local.py'
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: burlington-news-main-writers
@@ -45,16 +33,10 @@ jobs:
         run: python scripts/build_editorial_queue.py
       - name: Verify automatic-publishing gates
         run: python scripts/test_auto_publish_policy.py
-      - name: Publish confirmed low-risk stories and follow-ups
+      - name: Check fresh-source requirements
+        run: python scripts/test_news_freshness.py
+      - name: Confirm review mode
         run: python scripts/auto_publish_briefs.py
-      - name: Commit confirmed updates and stories
-        run: >-
-          python scripts/safe_bot_commit.py
-          --name "burlington-news-watch"
-          --message "Update Burlington news watch"
-          data/source-monitor.json data/archive data/daily-brief.json
-          data/image-history.json data/editorial-queue.json data/auto-published.json
-          data/original-candidates.json data/lead-history.json articles/auto
       - name: Upload leads for editorial review
         if: always()
         uses: actions/upload-artifact@v4

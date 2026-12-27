@@ -17,6 +17,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 from story_lifecycle import is_resolved
+from news_freshness import breaking_current, expired
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
@@ -122,9 +123,9 @@ def timestamp(item: dict) -> dt.datetime | None:
 
 def age(item: dict, now: dt.datetime) -> dt.timedelta:
     stamp = timestamp(item)
-    if not stamp:
+    if not stamp or stamp > now or expired(item, now):
         return dt.timedelta.max
-    return max(dt.timedelta(0), now - stamp)
+    return now.astimezone(dt.timezone.utc) - stamp.astimezone(dt.timezone.utc)
 
 
 def story_key(item: dict) -> str:
@@ -215,7 +216,8 @@ def render_breaking_section(live: dict, archive: dict, now: dt.datetime) -> str:
     is_breaking = (
         live.get("mode") == "breaking"
         and clean(freshest.get("id")) in current_ids
-        and age(freshest, now) <= BREAKING_MAX_AGE
+        and not is_resolved(freshest)
+        and breaking_current(freshest, now)
     )
     state = "breaking" if is_breaking else "local-update"
     label = "Breaking News" if is_breaking else "Local Update"
@@ -263,7 +265,7 @@ def choose_hero(home: dict, live: dict, archive: dict, now: dt.datetime) -> dict
                 and public_url(item)
                 and image_url(item)
                 and not is_resolved(item)
-                and age(item, now) <= BREAKING_MAX_AGE
+                and breaking_current(item, now)
             ):
                 return item
 

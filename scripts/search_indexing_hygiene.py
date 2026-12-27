@@ -7,6 +7,7 @@ noindex and immediately redirect in the browser to the canonical story URL.
 """
 from __future__ import annotations
 
+import argparse
 import datetime as dt
 import html as html_lib
 import json
@@ -437,6 +438,40 @@ def story_records(hints: dict[str, str]) -> list[dict]:
     return records
 
 
+def build_site_search(stories: list[dict]) -> None:
+    """Index the same canonical stories as the sitemap, including labelled fiction.
+
+    Run with --site-search-only to refresh this file without rewriting any pages.
+    Editorial synonyms in data/search-keywords.json are optional per slug.
+    """
+    synonyms = json.loads((ROOT / "data/search-keywords.json").read_text(encoding="utf-8"))
+    catalog = read_json(ROOT / "data/story-catalog.json", {})
+    by_slug = {Path(item["url"]).stem: item for item in catalog.get("items", []) if item.get("url")}
+    rows = []
+    for row in sorted(stories, key=lambda s: s["published"], reverse=True):
+        slug = Path(row["path"]).name
+        doc = (STORIES / slug / "index.html").read_text(encoding="utf-8")
+        item = by_slug.get(slug, {})
+        kicker = re.search(r"""<[^>]+class=["'][^"']*\barticle-kicker\b[^"']*["'][^>]*>(.*?)</""", doc, re.I | re.S)
+        section = (strip_tags(kicker.group(1)) if kicker else "") or item.get("label") or "News"
+        if row["type"] == "ShortStory":
+            section = "Sports fiction" if section.lower() == "sports fiction" else "Fiction"
+        elif section.lower().startswith("breaking"):
+            section = "News"
+        keywords = " ".join([synonyms.get(slug, ""), slug, *(item.get("subjects") or []), story_description(doc)])
+        terms = dict.fromkeys(re.findall(r"[^\W_]+", keywords.casefold()))
+        rows.append({
+            "url": row["path"], "title": row["title"], "section": section,
+            "date": row["published"][:10], "keywords": " ".join(terms),
+        })
+    if not rows or any(not row["title"] for row in rows):
+        raise ValueError("Refusing to write an empty search index or an untitled story")
+    (STORIES / "search-index.json").write_text(
+        "[\n" + ",\n".join(json.dumps(row, ensure_ascii=False, separators=(",", ":")) for row in rows) + "\n]\n",
+        encoding="utf-8",
+    )
+
+
 def xml_urlset(records: list[dict]) -> str:
     lines = ['<?xml version="1.0" encoding="UTF-8"?>', '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for row in records:
@@ -558,8 +593,13 @@ def validate(stories: list[dict]) -> list[str]:
     return errors
 
 
-def main() -> int:
+def main(site_search_only: bool = False) -> int:
     hints = load_date_hints()
+    if site_search_only:
+        records = story_records(hints)
+        build_site_search(records)
+        print(f"Built site search for {len(records)} canonical stories")
+        return 0
     normalized = 0
     skipped = 0
     for path in sorted(STORIES.glob("*/index.html")):
@@ -576,6 +616,9 @@ def main() -> int:
     records = story_records(hints)
     build_sitemap(records)
     build_news_sitemap(records)
+    build_site_search(records)
+    from story_navigation import build_navigation
+    build_navigation(ROOT, existing_news_schema, replace_news_schema)
     errors = validate(records)
     if errors:
         print("Search indexing hygiene failed:")
@@ -587,4 +630,6 @@ def main() -> int:
 
 
 if __name__ == "__main__":
-    raise SystemExit(main())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--site-search-only", action="store_true", help="Just refresh the on-site story index")
+    raise SystemExit(main(parser.parse_args().site_search_only))

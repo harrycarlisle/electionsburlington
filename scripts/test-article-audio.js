@@ -21,6 +21,7 @@ function assert(cond, message) {
 
 const html = `<header class="article-head"><h1>This Burlington team is 0–24.</h1><p class="article-deck">After an 0–12 season, they changed the name.</p></header><article class="article-body"><p>They play near the QEW and Guelph Line.</p><h2>So why do they keep coming back?</h2><p>Toss Bosses still show up.</p><figure><figcaption>Photo credit should vanish</figcaption></figure><section class="sources"><h2>Sources</h2><ul><li>https://example.com</li></ul></section></article>`;
 const narration = extractNarration(html);
+assert(extractNarration(html.replace('</article>', '<details class="reporting-links"><summary>Sources</summary>Notes</details></article>')) === narration, 'excludes collapsible reporting notes');
 assert(narration.includes('This Burlington team is 0 to 24'), `keeps headline: ${narration.slice(0, 80)}`);
 assert(narration.includes('Q E W'), 'pronounces QEW as letters');
 assert(narration.includes('Gwelf'), 'pronounces Guelph');

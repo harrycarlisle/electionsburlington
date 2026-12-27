@@ -27,6 +27,7 @@ DATA = ROOT / "data"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from editorial_policy import load_policy
+from news_freshness import fresh_brief
 from sources.burlington import collect as city_collect
 from sources.facebook import collect as facebook_collect
 from sources.halton_police import collect as hrps_collect
@@ -230,6 +231,8 @@ def hero_url(home: dict) -> str:
 
 def collect_all(now_iso: str, live: bool) -> tuple[list[dict], list[dict]]:
     monitor = load("source-monitor.json", {"items": []})
+    checked = dt.datetime.fromisoformat(now_iso.replace("Z", "+00:00"))
+    monitor = {"items": [row for row in monitor.get("items", []) if fresh_brief(row, checked)]}
     pulse = load("community-pulse.json", {})
     go = load("go-status.json", {})
     traffic = load("traffic-surface.json", {})
@@ -258,7 +261,7 @@ def collect_all(now_iso: str, live: bool) -> tuple[list[dict], list[dict]]:
                 "sourceUrl": row.get("url"),
                 "sourceType": row.get("sourceType") or "reporting",
                 "confidenceScore": (row.get("signals") or {}).get("sourceConfidence"),
-                "publishedAt": row.get("published") or row.get("checkedAt") or now_iso,
+                "publishedAt": row.get("published") or row.get("publishedAt") or "",
             })
 
     leads = reddit_collect(now_iso, pulse=pulse)

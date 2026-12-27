@@ -157,22 +157,22 @@
   function heroForPath() {
     const map = {
       '730-brant-vacant-building': ["/assets/editorial/730-brant-vacant-building.webp","A vacant four-storey commercial building on Brant Street.","Burlington News illustration of 730 Brant St."],
-      'back-to-school-2026': ["/assets/back-to-school.png","Students walking toward a school entrance beside a yellow school bus.","Burlington News visual"],
+      'back-to-school-2026': ["/assets/optimized/back-to-school.webp","Students walking toward a school entrance beside a yellow school bus.","Burlington News visual"],
       'burlington-rabies-bat-2026': ["/assets/editorial/dec26/bat.webp","A bat hangs under the eaves of a house at dusk.","Burlington News illustration"],
       'fishway-26000-fish': ['/assets/home/fishway.webp', 'Cootes Paradise Fishway', 'Photo credit in source story'],
       'millcroft-phase-2-138-homes': ["/assets/editorial/dec26/fairway.webp","A line of homes borders a golf green in the early morning.","Burlington News illustration · Illustrative view"],
       'nelson-quarry-tribunal-decision': ["/assets/editorial/dec26/quarry.webp","An open quarry with exposed rock and a tree line in the distance.","Burlington News visual"],
       'ontario-student-rights-school': ["/assets/editorial/dec26/phone.webp","A student puts a phone into a backpack in a classroom.","Burlington News illustration"],
-      'ribfest-2026': ["/assets/rib-fest.png","Ribs cooking on a grill at Burlington Ribfest.","Burlington News visual"],
+      'ribfest-2026': ["/assets/optimized/rib-fest.webp","Ribs cooking on a grill at Burlington Ribfest.","Burlington News visual"],
       'salamander-road-closure': ['/assets/home/salamander.webp', 'Jefferson salamander', 'Photo credit in source story'],
       'skyway-bridge-story': ['/assets/home/skyway-reader.webp', 'Burlington Bay James N. Allan Skyway', 'Photo credit in source story'],
       'upper-middle-road-construction-2026': ["/assets/editorial/dec26/construction.webp","A multi-lane road narrows near an orange construction barrier.","Burlington News visual"],
       'burlington-data-centre-not-ai': ['/assets/stories/data-centre/proposed-data-centre-3110-south-service-road.webp', 'Illustrative concept and site context for the proposed data centre at 3110 South Service Road, Burlington. This is not a rendering of the final building.', 'Illustrative site concept for 3110 South Service Road. This is not a rendering of the final building.'],
-      'burlington-hotspots-0-24': ['/assets/ultimate-frisbee-burlington.png', 'Burlington ultimate players on a grass field during a recreational game.', ''],
-      'burlington-ultimate-team-0-24': ['/assets/ultimate-frisbee-burlington.png', 'Burlington ultimate players on a grass field during a recreational game.', ''],
+      'burlington-hotspots-0-24': ['/assets/optimized/ultimate-frisbee-burlington.webp', 'Burlington ultimate players on a grass field during a recreational game.', ''],
+      'burlington-ultimate-team-0-24': ['/assets/optimized/ultimate-frisbee-burlington.webp', 'Burlington ultimate players on a grass field during a recreational game.', ''],
       'how-bad-is-burlington-crime': ['/assets/stories/public-safety/halton-police-crime-burlington.webp', 'Illustrative Burlington News visual of a Halton Regional Police vehicle behind crime-scene tape.', 'Burlington News visual'],
       'nostalgia-games-cafe-closure': ['/assets/local-business/nostalgia-games-cafe.webp', 'The interior of Nostalgia Candy Café, with a blue counter, wooden tables and a wall logo.', ''],
-      'e-scooter-burlington-rules': ["/assets/e-scooter.png","A person riding an e-scooter along the right side of a suburban street.","Burlington News visual"]
+      'e-scooter-burlington-rules': ["/assets/optimized/e-scooter.webp","A person riding an e-scooter along the right side of a suburban street.","Burlington News visual"]
     };
     return map[currentSlug] || ['/assets/editorial/home-share.webp', 'Burlington News', 'Burlington News'];
   }
@@ -240,7 +240,7 @@
     const source = document.querySelector('.article-body');
     if (!source) return '';
     const clone = source.cloneNode(true);
-    clone.querySelectorAll('.sources, .article-share-tools, .article-tip-box, .article-glance, button, script, style').forEach(node => node.remove());
+    clone.querySelectorAll('.sources, .reporting-links, .article-share-tools, .article-tip-box, .article-glance, button, script, style').forEach(node => node.remove());
     return clone.textContent.replace(/\s+/g, ' ').trim();
   }
 
@@ -353,57 +353,10 @@
       .catch(() => {});
   }
 
-  function storyTokens(item) {
-    return `${item.label || ''} ${item.kind || ''} ${item.headline || ''}`.toLowerCase().split(/[^a-z0-9]+/).filter(word => word.length > 3);
-  }
-
-  async function addRelated() {
-    if (document.querySelector('.article-related')) return;
-    let payload;
-    try {
-      const response = await fetch('/data/story-catalog.json', {cache: 'no-store'});
-      if (!response.ok) return;
-      payload = await response.json();
-    } catch (_) { return; }
-    const currentTitle = (document.querySelector('.article-head h1')?.textContent || '').toLowerCase();
-    const currentKicker = (document.querySelector('.article-kicker, .eyebrow, .article-head .kicker')?.textContent || '').toLowerCase();
-    const currentWords = new Set(`${currentKicker} ${currentTitle}`.split(/[^a-z0-9]+/).filter(word => word.length > 3));
-    const items = (payload.items || []).filter(item => {
-      const url = String(item.url || '');
-      if (!url || url.startsWith('http')) return false;
-      const slug = url.replace(/\/$/, '').split('/').pop().replace(/\.html$/, '');
-      return slug && slug !== currentSlug;
-    });
-    items.forEach(item => {
-      const overlap = storyTokens(item).filter(word => currentWords.has(word)).length;
-      const published = Date.parse(item.published || item.activeFrom || '') || 0;
-      item.__related = overlap * 20 + (Number(item.signals?.interest || item.signals?.novelty || 3) * 5) + (published ? published / 1e13 : 0) + (item.image ? 8 : 0);
-    });
-    items.sort((a, b) => b.__related - a.__related);
-    const picks = items.slice(0, 3);
-    if (!picks.length) return;
-    const section = document.createElement('section');
-    section.className = 'article-related';
-    const storyUrl = item => String(item.url || '').replace(/^articles\/(.+)\.html$/, '/stories/$1/').replace(/^(?!https?:|\/)/, '/');
-    const relatedImage = item => {
-      const raw = item.image || 'assets/editorial/home-share.webp';
-      if (/crime/i.test(`${item.id || ''} ${item.headline || ''}`) && /\.svg$|chart|comparison|halton-police-dusk/i.test(raw)) {
-        return 'assets/stories/public-safety/halton-police-crime-burlington.webp';
-      }
-      return raw;
-    };
-    section.innerHTML = `<div class="article-related-head"><h2>You might also like</h2><a href="/news/">All stories →</a></div><div class="article-related-grid">${picks.map(item => `<a class="article-related-card" href="${esc(storyUrl(item))}"><img src="/${esc(relatedImage(item))}" alt="${esc(item.alt || item.headline || 'Burlington News')}" loading="lazy"><span>${esc(item.label || 'Burlington')}</span><strong>${esc(item.headline)}</strong></a>`).join('')}</div>`;
-    section.addEventListener('click', event => {
+  function trackRelated() {
+    document.querySelector('.article-related')?.addEventListener('click', event => {
       const card = event.target.closest('.article-related-card');
       if (card) track('related_click', {href: card.getAttribute('href') || ''});
-    });
-    document.querySelector('main.article')?.appendChild(section);
-  }
-
-  function hideSources() {
-    document.querySelectorAll('.article-body .sources, main.article section.sources').forEach(node => {
-      node.hidden = true;
-      node.setAttribute('aria-hidden', 'true');
     });
   }
 
@@ -564,7 +517,6 @@
     normalizeHead();
     ensureHero();
     ensureLayout();
-    hideSources();
     cleanArticleCopy();
     addReadTime();
     addListen();
@@ -573,7 +525,7 @@
     normalizeArticleMeta();
     addSchema();
     document.querySelectorAll('.article-aside, .article-detail-rail, .article-tip-box, .article-share-tools:not(.article-share-end)').forEach(node => node.classList.add('article-aside-legacy'));
-    addRelated();
+    trackRelated();
     addScrollTracking();
     track('page_view');
   }

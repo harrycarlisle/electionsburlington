@@ -24,6 +24,8 @@ import urllib.request
 from html.parser import HTMLParser
 from pathlib import Path
 
+from news_freshness import TZ, fresh_brief, instant, valid_headline
+
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / 'data'
 ARCHIVE = DATA / 'archive'
@@ -209,6 +211,8 @@ def enrich(item):
     if image and image.startswith('http') and not any(x in image.lower() for x in ('logo','favicon','icon','sprite')):
         item['image']=image; item['imageSource']=item['source']; item['imageSourceUrl']=item['url']
     if published: item['published']=published
+    expiry = meta_value(body,'article:expiration_time')
+    if expiry: item['expiresAt']=expiry
     if 'video' in og_type or 'youtube' in item['url'].lower() or 'video' in item['title'].lower(): item['mediaType']='video'
     item['verified']=True
     item['verificationTier']='primary' if item['sourceType']=='official' else ('reported' if item['sourceType']=='reporting' else 'community')
@@ -292,8 +296,7 @@ def editorial_worthy(item):
     words=title.split()
     if blocked.fullmatch(title) or not 6 <= len(words) <= 20: return False
     if len(description)<45 or description.lower()==title.lower(): return False
-    if re.search(r'\b(\w+)\b(?:\s+\1){2,}',title,re.I): return False
-    return True
+    return valid_headline(title)
 
 
 def recent_image_conflict(image,url,now,history):
@@ -335,7 +338,7 @@ def main():
     enriched.sort(key=lambda x:(x['importance'],date_key(x),-x.get('pageRank',9999)),reverse=True)
     top=[]; used_sources={}; current_images=set()
     for item in enriched:
-        if not editorial_worthy(item): continue
+        if not editorial_worthy(item) or not fresh_brief(item, now): continue
         if used_sources.get(item['source'],0)>=2: continue
         image=item.get('image')
         if image and (image in current_images or recent_image_conflict(image,item['url'],now,history)):
@@ -349,12 +352,15 @@ def main():
     (DATA/'source-monitor.json').write_text(json.dumps(monitor,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
     (ARCHIVE/f'{now.date().isoformat()}.json').write_text(json.dumps(monitor,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
 
-    if top:
-        brief_items=[]
-        for item in top:
-            brief_items.append({'date':item.get('published','')[:10] or now.date().isoformat(),'tag':item['tag'],'headline':item['title'],'summary':item.get('description') or item['title'],'why':item['why'],'importance':item['importance'],'radarClass':item.get('radarClass'),'followUpTo':item.get('followUpTo') or [],'beatMatches':item.get('beatMatches') or [],'source':item['source'],'sourceType':item['sourceType'],'verificationTier':item.get('verificationTier'),'url':item['url'],**({'image':item['image'],'imageSource':item.get('imageSource'),'imageSourceUrl':item.get('imageSourceUrl')} if item.get('image') else {}),**({'mediaType':item['mediaType']} if item.get('mediaType') else {})})
-        brief={'updated':now.isoformat().replace('+00:00','Z'),'scope':'Burlington news, local life and civic affairs','items':brief_items,'sourcesCheckedAt':now.isoformat().replace('+00:00','Z')}
-        (DATA/'daily-brief.json').write_text(json.dumps(brief,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+    # Always replace the last brief, including on days when every source fails.
+    brief_items=[]
+    for item in top:
+        stamp = instant(item['published'], date_ok=True)
+        brief_items.append({'date':stamp.astimezone(TZ).date().isoformat(),
+                            'sourcePublishedAt':item['published'],'expiresAt':item.get('expiresAt'),'tag':item['tag'],'headline':item['title'],'summary':item.get('description') or item['title'],'why':item['why'],'importance':item['importance'],'radarClass':item.get('radarClass'),'followUpTo':item.get('followUpTo') or [],'beatMatches':item.get('beatMatches') or [],'source':item['source'],'sourceType':item['sourceType'],'verificationTier':item.get('verificationTier'),'url':item['url'],**({'image':item['image'],'imageSource':item.get('imageSource'),'imageSourceUrl':item.get('imageSourceUrl')} if item.get('image') else {}),**({'mediaType':item['mediaType']} if item.get('mediaType') else {})})
+    brief={'updated':monitor['checkedAt'],'scope':'Burlington news, local life and civic affairs','items':brief_items,'sourcesCheckedAt':monitor['checkedAt']}
+    (DATA/'daily-brief.json').write_text(json.dumps(brief,indent=2,ensure_ascii=False)+'\n',encoding='utf-8')
+    if brief_items:
         for item in brief_items:
             if item.get('image'): history.append({'image':item['image'],'url':item['url'],'usedAt':now.isoformat().replace('+00:00','Z')})
         cutoff=now-dt.timedelta(hours=24)

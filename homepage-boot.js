@@ -78,7 +78,7 @@
     const load = () => {
       if (loaded || window.BurlingtonSearch || document.querySelector('script[data-feature="site-search"]')) return;
       loaded = true;
-      loadScript('/site-search.js?v=20261227b');
+      loadScript('/site-search.js?v=20261227p1');
     };
     input.addEventListener('focus', load, { once: true });
     input.addEventListener('pointerdown', load, { once: true });
@@ -98,7 +98,7 @@
     // in the browser after first paint.
     loadScript('/mobile-top-panel.js?v=20260828fresh4');
     loadScript('/local-now.js?v=20261227a', { module: true });
-    loadScript('/breaking-now.js?v=20261227a');
+    loadScript('/breaking-now.js?v=20261227p1');
   };
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });

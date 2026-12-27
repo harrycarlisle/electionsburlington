@@ -7,6 +7,7 @@ from typing import Any
 from zoneinfo import ZoneInfo
 
 from editorial_policy import load_policy
+from news_freshness import expired, instant, valid_headline
 
 from .relevance import burlington_relevance, hay
 
@@ -60,7 +61,7 @@ def effective_source_time(item: dict[str, Any]) -> dt.datetime | None:
     Discovery/build timestamps are deliberately excluded. A collector that does
     not know the source time must leave the item undated rather than make it look new.
     """
-    return parse_time(item.get("lastMeaningfulUpdate") or item.get("updatedAt") or item.get("publishedAt"))
+    return instant(item.get("lastMeaningfulUpdate") or item.get("meaningfulUpdatedAt") or item.get("updatedAt") or item.get("publishedAt"))
 
 
 def source_age_hours(item: dict[str, Any], now: dt.datetime | None = None) -> float | None:
@@ -69,7 +70,9 @@ def source_age_hours(item: dict[str, Any], now: dt.datetime | None = None) -> fl
     if not parsed:
         return None
     local_now = now if now.tzinfo else now.replace(tzinfo=TZ)
-    return max(0.0, (local_now - parsed.astimezone(local_now.tzinfo or TZ)).total_seconds() / 3600)
+    if expired(item, local_now) or parsed > local_now:
+        return None
+    return (local_now.astimezone(dt.timezone.utc) - parsed).total_seconds() / 3600
 
 
 def recency_score(published_at: Any, now: dt.datetime | None = None, ongoing: bool = False) -> float:
@@ -197,6 +200,8 @@ def passes_breaking_threshold(item: dict[str, Any], now: dt.datetime | None = No
     label = str(scored.get("label") or "").upper()
     age = source_age_hours(scored, now)
 
+    if not valid_headline(item.get("headline")):
+        return False, "invalid-headline"
     if age is None:
         return False, "source-time-unknown"
     if age > max_breaking_age:

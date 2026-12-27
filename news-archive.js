@@ -14,7 +14,7 @@
 
   const esc = value => String(value || '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const normalizeImage = value => {
-    const raw = String(value || '').trim();
+    const raw = String(value || '').trim().replace(/^(\/?)assets\/(ultimate-frisbee-burlington|e-scooter|road-closure|king-road|back-to-school|rib-fest|costco|cops-2|burling-car-crash)\.png$/, '$1assets/optimized/$2.webp');
     if (!raw) return '';
     if (/^https?:\/\//.test(raw) || raw.startsWith('/')) return raw;
     return `/${raw}`;
@@ -104,11 +104,11 @@
   const mergedItem = (item, overrides) => ({...item,...(overrides?.[String(item?.id || '')] || {})});
 
   const TOPIC_MEDIA = {
-    'public-safety': ['/assets/editorial/halton-police-dusk.webp','/assets/stories/public-safety/halton-police-crime-burlington.webp','/assets/cops-2.png'],
-    roads: ['/assets/road-closure.png','/assets/upper-middle-construction.png','/assets/e-scooter.png'],
-    schools: ['/assets/back-to-school.png','/assets/home/school-rights.webp'],
-    food: ['/assets/local-business/nostalgia-games-cafe.webp','/assets/rib-fest.png','/assets/home/ribs.webp'],
-    sports: ['/assets/ultimate-frisbee-burlington.png','/assets/sports/burlington-ultimate-toss-bosses.webp','/assets/editorial/sports-collage.webp'],
+    'public-safety': ['/assets/editorial/halton-police-dusk.webp','/assets/stories/public-safety/halton-police-crime-burlington.webp','/assets/optimized/cops-2.webp'],
+    roads: ['/assets/optimized/road-closure.webp','/assets/upper-middle-construction.png','/assets/optimized/e-scooter.webp'],
+    schools: ['/assets/optimized/back-to-school.webp','/assets/home/school-rights.webp'],
+    food: ['/assets/local-business/nostalgia-games-cafe.webp','/assets/optimized/rib-fest.webp','/assets/home/ribs.webp'],
+    sports: ['/assets/optimized/ultimate-frisbee-burlington.webp','/assets/sports/burlington-ultimate-toss-bosses.webp','/assets/editorial/sports-collage.webp'],
     history: ['/assets/home/skyway-reader.webp','/assets/editorial/skyway-then-now.webp','/assets/editorial/skyway-alternatives-v2.webp'],
     election: ['/assets/editorial/dec26/wards.webp'],
     city: ['/assets/condo-construction.png','/assets/editorial/dec26/prefabrication.webp','/assets/stories/data-centre/proposed-data-centre-3110-south-service-road.webp'],

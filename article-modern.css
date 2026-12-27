@@ -412,8 +412,7 @@
 .bn-story-page .article-detail-rail,
 .bn-story-page .article-detail-card,
 .bn-story-page .article-tip-box,
-.bn-story-page .article-aside-legacy,
-.bn-story-page .sources{
+.bn-story-page .article-aside-legacy{
   display:none!important;
 }
 
@@ -514,3 +513,9 @@ html[data-theme="dark"] .bn-story-page .csi-bars i{
 html[data-theme="dark"] .bn-story-page .csi-bars .is-home i{
   background:#6cb4f0;
 }
+
+.bn-story-page .reporting-links{margin:2rem 0 0;padding:1rem 0;border-block:1px solid var(--line,#d1d8df);font:400 1rem/1.5 Arial,sans-serif;overflow-wrap:anywhere}
+.bn-story-page .reporting-links summary{cursor:pointer;font-weight:700}
+.bn-story-page .reporting-links li{margin:.6rem 0;font:400 1rem/1.5 Arial,sans-serif}
+.bn-story-page .reporting-links ul{padding-inline-start:1.3rem;margin-bottom:.2rem}
+.bn-story-page .reporting-links a{text-decoration:underline;text-underline-offset:.16em}
