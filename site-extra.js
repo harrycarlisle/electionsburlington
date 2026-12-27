@@ -85,7 +85,7 @@
     if (isArticle()) ensureStyle('/article-modern.css?v=20260826tb', 'article-modern');
     if (isElectionGuide()) ensureStyle('/elections-guide.css?v=20260826f', 'elections-guide');
     ensureStyle('/type-system.css?v=20260826a', 'type-system');
-    ensureStyle('/site-header.css?v=20260831design1', 'site-header');
+    ensureStyle('/site-header.css?v=20261227b', 'site-header');
     ensureStyle('/desktop-system.css?v=20260826hu', 'desktop-system');
   }
 
@@ -93,25 +93,9 @@
     document.querySelector('.publication-utility')?.remove();
   }
 
-  function ensureBanner() {
-    let banner = document.querySelector('.banner');
-    const header = document.querySelector('.header, .site-header');
-    root.style.setProperty('--news-banner-h', '34px');
-    if (!banner && header) {
-      banner = document.createElement('div');
-      header.before(banner);
-    }
-    if (banner) {
-      banner.className = 'banner construction-banner';
-      banner.setAttribute('role', 'status');
-      banner.setAttribute('aria-label', 'Site status');
-      banner.innerHTML = '<div class="wrap"><strong>Site under construction</strong></div>';
-    }
-  }
-
   const BRAND_ICON = '/assets/brand/favicon-32x32.png?v=20260830logo1';
   const BRAND_TOUCH = '/assets/brand/apple-touch-icon.png?v=20260830logo1';
-  const BRAND_MARK = '/assets/brand/bn-logo-transparent.png?v=20260831transparent2';
+  const BRAND_MARK = isHome() ? '/assets/brand/bn-logo-transparent.png?v=20260830logo1' : '/assets/brand/bn-logo-transparent.png?v=20260831transparent1';
   const MOBILE_HEADER = matchMedia('(max-width:720px)');
 
   function brandMarkup() {
@@ -145,7 +129,9 @@
   function applyBrand() {
     document.querySelectorAll('.header .brand, .site-header .brand').forEach(brand => {
       brand.className = 'brand news-brand brand-mark-only';
-      brand.innerHTML = brandMarkup();
+      if (brand.querySelector('img.news-brand-logo')?.getAttribute('src') !== BRAND_MARK) {
+        brand.innerHTML = brandMarkup();
+      }
       syncBrandHomeLink(brand);
     });
     ensureHeadLink('icon', BRAND_ICON, { type: 'image/png', sizes: '32x32' });
@@ -663,14 +649,11 @@
     if (!isHome()) ensureStyles();
     else {
       ensureStyle('/type-system.css?v=20260826a', 'type-system');
-      ensureStyle('/site-header.css?v=20260830logo1', 'site-header');
+      ensureStyle('/site-header.css?v=20261227b', 'site-header');
       ensureStyle('/desktop-system.css?v=20260826hu', 'desktop-system');
     }
     ensureScript('/theme-boot.js?v=20260830logo1', 'theme-boot');
     ensureUtilityBar();
-    ensureBanner();
-    setTimeout(ensureBanner, 400);
-    setTimeout(ensureBanner, 1200);
     addSeo();
     prepareHeader();
     installDesktopNav();
@@ -683,9 +666,9 @@
     if (electionHeading) electionHeading.textContent = 'Meet the mayoral candidates';
     ensureFooter();
     applyBrand();
-    ensureScript('/site-search.js?v=20261227a', 'site-search');
+    ensureScript('/site-search.js?v=20261227b', 'site-search');
     if (!isHome() && !isElectionPage() && !isArticle() && !document.body.classList.contains('authority-page') && !document.body.classList.contains('food-passport-page')) {
-      ensureScript('/site-bundle.js?v=20260830logo1', 'site-bundle');
+      ensureScript('/site-bundle.js?v=20261227b', 'site-bundle');
     }
     ensureScript('/weather-alert.js?v=20260826f', 'weather-alert');
     if (isArticle()) ensureScript('/article-modern.js?v=20261227a', 'article-modern');

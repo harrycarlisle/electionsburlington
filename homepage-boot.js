@@ -76,9 +76,9 @@
     if (!input) return;
     let loaded = false;
     const load = () => {
-      if (loaded) return;
+      if (loaded || window.BurlingtonSearch || document.querySelector('script[data-feature="site-search"]')) return;
       loaded = true;
-      loadScript('/site-search.js?v=20261227a');
+      loadScript('/site-search.js?v=20261227b');
     };
     input.addEventListener('focus', load, { once: true });
     input.addEventListener('pointerdown', load, { once: true });
