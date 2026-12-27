@@ -1,12 +1,12 @@
 {
-  "checkedAt": "2026-09-18T11:45:11Z",
+  "checkedAt": "2026-12-27T22:56:04Z",
   "method": "Verified, rule-based Burlington civic monitor with published-story memory and advance-event detection. Destination pages are checked before publication; no sentiment score, endorsement or inferred political conclusion is generated.",
-  "activeBeatCount": 32,
+  "activeBeatCount": 38,
   "sources": [
     {
       "source": "City of Burlington News",
-      "ok": true,
-      "found": 35
+      "ok": false,
+      "error": "HTTP Error 404: Not Found"
     },
     {
       "source": "City of Burlington Public Engagement",
@@ -15,8 +15,8 @@
     },
     {
       "source": "City mayoral decisions",
-      "ok": true,
-      "found": 35
+      "ok": false,
+      "error": "HTTP Error 404: Not Found"
     },
     {
       "source": "City development applications",
@@ -26,7 +26,7 @@
     {
       "source": "City of Burlington Election",
       "ok": true,
-      "found": 23
+      "found": 22
     },
     {
       "source": "Halton Region",
@@ -55,8 +55,8 @@
     },
     {
       "source": "Ontario 511",
-      "ok": true,
-      "found": 0
+      "ok": false,
+      "error": "HTTP Error 403: Forbidden"
     },
     {
       "source": "Hamilton Harbour Lift Bridge",
@@ -81,17 +81,17 @@
     {
       "source": "Focus Burlington",
       "ok": true,
-      "found": 24
+      "found": 13
     },
     {
       "source": "Tourism Burlington",
       "ok": true,
-      "found": 31
+      "found": 32
     },
     {
       "source": "Tourism Burlington Food",
       "ok": true,
-      "found": 11
+      "found": 12
     },
     {
       "source": "Royal Botanical Gardens",
@@ -111,37 +111,8 @@
   ],
   "items": [
     {
-      "title": "Has your ward changed? New ward boundaries are in effect for the 2026 municipal election. View the online map to confirm your ward.",
-      "url": "https://myvote.burlington.ca/for-voters/new-voting-wards/",
-      "source": "City of Burlington Election",
-      "sourceType": "official",
-      "scope": "election",
-      "allowImage": true,
-      "pageRank": 1,
-      "verified": true,
-      "verificationTier": "primary",
-      "importance": 5,
-      "why": "Your ward determines which councillor race and Election Day locations apply to you.",
-      "tag": "Your ward",
-      "followUpTo": [
-        "burlington-election-2026"
-      ],
-      "beatMatches": [
-        {
-          "id": "burlington-election-2026",
-          "headline": "Burlington election",
-          "terms": [
-            "municipal election",
-            "ward boundaries"
-          ],
-          "origin": "configured-beat"
-        }
-      ],
-      "radarClass": "Publish Today"
-    },
-    {
       "title": "Property Tax eBilling",
-      "url": "https://www.hamilton.ca/index%2ephp/home-neighbourhood/property-taxes/property-tax-billing",
+      "url": "https://www.hamilton.ca/home-neighbourhood/property-taxes/property-tax-billing",
       "source": "City of Hamilton News Releases",
       "sourceType": "official",
       "scope": "hamilton",
@@ -174,7 +145,7 @@
       "sourceType": "official",
       "scope": "election",
       "allowImage": true,
-      "pageRank": 13,
+      "pageRank": 12,
       "verified": true,
       "verificationTier": "primary",
       "importance": 4,
@@ -227,7 +198,7 @@
     },
     {
       "title": "Vacant Unit Declaration",
-      "url": "https://www.hamilton.ca/index%2ephp/home-neighbourhood/property-taxes/vacant-unit-tax",
+      "url": "https://www.hamilton.ca/home-neighbourhood/property-taxes/vacant-unit-tax",
       "source": "City of Hamilton News Releases",
       "sourceType": "official",
       "scope": "hamilton",
@@ -255,7 +226,7 @@
     },
     {
       "title": "Building Permit",
-      "url": "https://www.hamilton.ca/index%2ephp/build-invest-grow/construction-renovation/residential-building-renovation",
+      "url": "https://www.hamilton.ca/build-invest-grow/construction-renovation/residential-building-renovation",
       "source": "City of Hamilton News Releases",
       "sourceType": "official",
       "scope": "hamilton",
@@ -292,7 +263,7 @@
     },
     {
       "title": "Business Licence",
-      "url": "https://www.hamilton.ca/index%2ephp/build-invest-grow/starting-small-business/business-licences",
+      "url": "https://www.hamilton.ca/build-invest-grow/starting-small-business/business-licences",
       "source": "City of Hamilton News Releases",
       "sourceType": "official",
       "scope": "hamilton",
@@ -319,8 +290,37 @@
       "radarClass": "Watch"
     },
     {
+      "title": "Children and Youth Programs",
+      "url": "https://www.burlington.ca/recreation/children-and-youth-programs/",
+      "source": "City of Burlington Public Engagement",
+      "sourceType": "official",
+      "scope": "city",
+      "allowImage": false,
+      "pageRank": 7,
+      "description": "Explore Burlington’s preschool, school-age and teen recreation programs for children and youth, including camps, music, theatre, drop-ins and leadership.",
+      "verified": true,
+      "verificationTier": "primary",
+      "importance": 3,
+      "why": "",
+      "tag": "Burlington",
+      "followUpTo": [
+        "who-rides-free-burlington-transit"
+      ],
+      "beatMatches": [
+        {
+          "id": "who-rides-free-burlington-transit",
+          "headline": "Who rides Burlington Transit for free?",
+          "terms": [
+            "children"
+          ],
+          "origin": "published-story"
+        }
+      ],
+      "radarClass": "Watch"
+    },
+    {
       "title": "Jobs at the City",
-      "url": "https://www.hamilton.ca/index%2ephp/city-council/jobs-city",
+      "url": "https://www.hamilton.ca/city-council/jobs-city",
       "source": "City of Hamilton News Releases",
       "sourceType": "official",
       "scope": "hamilton",
@@ -348,7 +348,7 @@
     },
     {
       "title": "Recreation Programs",
-      "url": "https://www.hamilton.ca/index%2ephp/things-do/recreation/programs",
+      "url": "https://www.hamilton.ca/things-do/recreation/programs",
       "source": "City of Hamilton News Releases",
       "sourceType": "official",
       "scope": "hamilton",
@@ -397,7 +397,7 @@
       "scope": "schools",
       "allowImage": true,
       "pageRank": 2,
-      "description": "The Halton District School Board serves public school students across Halton Region, including Burlington, Halton Hills, Milton, and Oakville.",
+      "description": "The Halton District School Board serves public school students across Halton Region, including Burlington, Halton Hills, Milton and Oakville.",
       "verified": true,
       "verificationTier": "primary",
       "importance": 2,
@@ -451,6 +451,22 @@
       "radarClass": "Probably Ignore"
     },
     {
+      "title": "Accessible Recreation",
+      "url": "https://www.burlington.ca/recreation/accessible-recreation/",
+      "source": "City of Burlington Public Engagement",
+      "sourceType": "official",
+      "scope": "city",
+      "allowImage": false,
+      "pageRank": 5,
+      "description": "Discover accessible recreation programs in Burlington, including assistive devices, support persons, disability-inclusive activities and fee assistance.",
+      "verified": true,
+      "verificationTier": "primary",
+      "importance": 2,
+      "why": "",
+      "tag": "Burlington",
+      "radarClass": "Probably Ignore"
+    },
+    {
       "title": "Community & Events",
       "url": "https://www.oakville.ca/community-events/",
       "source": "Town of Oakville News and Notices",
@@ -481,6 +497,22 @@
       "radarClass": "Probably Ignore"
     },
     {
+      "title": "Adult and Adult 55+ Programs",
+      "url": "https://www.burlington.ca/recreation/adult-and-adult-55plus-programs/",
+      "source": "City of Burlington Public Engagement",
+      "sourceType": "official",
+      "scope": "city",
+      "allowImage": false,
+      "pageRank": 6,
+      "description": "Discover adult and 55+ recreation programs in the City of Burlington. Explore fitness, arts, social activities, drop-in programs and more.",
+      "verified": true,
+      "verificationTier": "primary",
+      "importance": 2,
+      "why": "",
+      "tag": "Burlington",
+      "radarClass": "Probably Ignore"
+    },
+    {
       "title": "Before & After School Care",
       "url": "https://www.hdsb.ca/students-families/before-after-school-care/",
       "source": "Halton District School Board",
@@ -493,6 +525,21 @@
       "importance": 2,
       "why": "",
       "tag": "Burlington",
+      "radarClass": "Probably Ignore"
+    },
+    {
+      "title": "New Voting Wards",
+      "url": "https://myvote.burlington.ca/for-voters/new-voting-wards/",
+      "source": "City of Burlington Election",
+      "sourceType": "official",
+      "scope": "election",
+      "allowImage": true,
+      "pageRank": 7,
+      "verified": true,
+      "verificationTier": "primary",
+      "importance": 2,
+      "why": "",
+      "tag": "Your ward",
       "radarClass": "Probably Ignore"
     },
     {
@@ -526,51 +573,14 @@
       "radarClass": "Probably Ignore"
     },
     {
-      "title": "Public Engagement",
-      "url": "https://www.burlington.ca/en/council-and-city-administration/public-engagement.aspx",
-      "source": "City of Burlington News",
+      "title": "Drop-in Programs",
+      "url": "https://www.burlington.ca/recreation/drop-in-programs/",
+      "source": "City of Burlington Public Engagement",
       "sourceType": "official",
       "scope": "city",
-      "allowImage": true,
+      "allowImage": false,
       "pageRank": 8,
-      "description": "As a resident of Burlington, there are many ways for you to get involved with your local government and share your voice on municipal issues.",
-      "image": "https://www.burlington.ca/en/images/structure/news_avatar.jpg",
-      "imageSource": "City of Burlington News",
-      "imageSourceUrl": "https://www.burlington.ca/en/council-and-city-administration/public-engagement.aspx",
-      "verified": true,
-      "verificationTier": "primary",
-      "importance": 2,
-      "why": "",
-      "tag": "Burlington",
-      "radarClass": "Probably Ignore"
-    },
-    {
-      "title": "Get Involved",
-      "url": "https://www.hdsb.ca/students-families/get-involved/",
-      "source": "Halton District School Board",
-      "sourceType": "official",
-      "scope": "schools",
-      "allowImage": true,
-      "pageRank": 8,
-      "verified": true,
-      "verificationTier": "primary",
-      "importance": 2,
-      "why": "",
-      "tag": "Burlington",
-      "radarClass": "Probably Ignore"
-    },
-    {
-      "title": "Service Burlington",
-      "url": "https://www.burlington.ca/en/council-and-city-administration/service-burlington.aspx",
-      "source": "City of Burlington News",
-      "sourceType": "official",
-      "scope": "city",
-      "allowImage": true,
-      "pageRank": 9,
-      "description": "Find a variety of online and in-person services in the City of Burlington, including what services are offered at the Service Burlington counter, requests for information and services, and share feedback.",
-      "image": "https://www.burlington.ca/en/images/structure/news_avatar.jpg",
-      "imageSource": "City of Burlington News",
-      "imageSourceUrl": "https://www.burlington.ca/en/council-and-city-administration/service-burlington.aspx",
+      "description": "Explore drop-in recreation programs in Burlington, including swimming, skating, fitness, sports and family activities. View schedules and reserve your spot online.",
       "verified": true,
       "verificationTier": "primary",
       "importance": 2,
@@ -584,6 +594,67 @@
       "source": "City of Burlington Election",
       "sourceType": "official",
       "scope": "election",
+      "allowImage": true,
+      "pageRank": 8,
+      "verified": true,
+      "verificationTier": "primary",
+      "importance": 2,
+      "why": "",
+      "tag": "Burlington",
+      "radarClass": "Probably Ignore"
+    },
+    {
+      "title": "Creed (Religious) Accommodation",
+      "url": "https://www.hdsb.ca/students-families/creed-religious-accommodation/",
+      "source": "Halton District School Board",
+      "sourceType": "official",
+      "scope": "schools",
+      "allowImage": true,
+      "pageRank": 8,
+      "verified": true,
+      "verificationTier": "primary",
+      "importance": 2,
+      "why": "",
+      "tag": "Burlington",
+      "radarClass": "Probably Ignore"
+    },
+    {
+      "title": "Family Programs",
+      "url": "https://www.burlington.ca/recreation/family-programs/",
+      "source": "City of Burlington Public Engagement",
+      "sourceType": "official",
+      "scope": "city",
+      "allowImage": false,
+      "pageRank": 9,
+      "description": "Explore the variety of family recreation programs available in the City of Burlington to get your family active together.",
+      "verified": true,
+      "verificationTier": "primary",
+      "importance": 2,
+      "why": "",
+      "tag": "Burlington",
+      "radarClass": "Probably Ignore"
+    },
+    {
+      "title": "Voting Locations",
+      "url": "https://myvote.burlington.ca/for-voters/voting-locations/",
+      "source": "City of Burlington Election",
+      "sourceType": "official",
+      "scope": "election",
+      "allowImage": true,
+      "pageRank": 9,
+      "verified": true,
+      "verificationTier": "primary",
+      "importance": 2,
+      "why": "",
+      "tag": "Burlington",
+      "radarClass": "Probably Ignore"
+    },
+    {
+      "title": "Get Involved",
+      "url": "https://www.hdsb.ca/students-families/get-involved/",
+      "source": "Halton District School Board",
+      "sourceType": "official",
+      "scope": "schools",
       "allowImage": true,
       "pageRank": 9,
       "verified": true,
@@ -600,7 +671,7 @@
       "sourceType": "official",
       "scope": "schools",
       "allowImage": true,
-      "pageRank": 9,
+      "pageRank": 10,
       "verified": true,
       "verificationTier": "primary",
       "importance": 2,
@@ -609,13 +680,14 @@
       "radarClass": "Probably Ignore"
     },
     {
-      "title": "Voting Locations",
-      "url": "https://myvote.burlington.ca/for-voters/voting-locations/",
-      "source": "City of Burlington Election",
+      "title": "Burlington Teen Tour Band",
+      "url": "https://www.burlington.ca/recreation/music/burlington-teen-tour-band/",
+      "source": "City of Burlington Public Engagement",
       "sourceType": "official",
-      "scope": "election",
-      "allowImage": true,
-      "pageRank": 10,
+      "scope": "city",
+      "allowImage": false,
+      "pageRank": 11,
+      "description": "Learn how to join the City of Burlington’s Teen Tour Band and check out our frequently asked questions.",
       "verified": true,
       "verificationTier": "primary",
       "importance": 2,
@@ -630,40 +702,6 @@
       "sourceType": "official",
       "scope": "schools",
       "allowImage": true,
-      "pageRank": 10,
-      "verified": true,
-      "verificationTier": "primary",
-      "importance": 2,
-      "why": "",
-      "tag": "Burlington",
-      "radarClass": "Probably Ignore"
-    },
-    {
-      "title": "Accessible Recreation",
-      "url": "https://www.burlington.ca/en/recreation/accessible-recreation.aspx",
-      "source": "City of Burlington News",
-      "sourceType": "official",
-      "scope": "city",
-      "allowImage": true,
-      "pageRank": 11,
-      "description": "The City of Burlington offers accessible recreation programs with assistive devices, personal support persons and recreation fee assistance.",
-      "image": "https://www.burlington.ca/en/images/structure/news_avatar.jpg",
-      "imageSource": "City of Burlington News",
-      "imageSourceUrl": "https://www.burlington.ca/en/recreation/accessible-recreation.aspx",
-      "verified": true,
-      "verificationTier": "primary",
-      "importance": 2,
-      "why": "",
-      "tag": "Burlington",
-      "radarClass": "Probably Ignore"
-    },
-    {
-      "title": "New to Canada & Halton Region",
-      "url": "https://www.hdsb.ca/students-families/new-to-canada-halton-region/",
-      "source": "Halton District School Board",
-      "sourceType": "official",
-      "scope": "schools",
-      "allowImage": true,
       "pageRank": 11,
       "verified": true,
       "verificationTier": "primary",
@@ -673,71 +711,19 @@
       "radarClass": "Probably Ignore"
     },
     {
-      "title": "Adult and Adult 55+ Programs",
-      "url": "https://www.burlington.ca/en/recreation/adult-19-and-55-programs.aspx",
-      "source": "City of Burlington News",
+      "title": "Outdoor Play",
+      "url": "https://www.burlington.ca/recreation/outdoor-play/",
+      "source": "City of Burlington Public Engagement",
       "sourceType": "official",
       "scope": "city",
-      "allowImage": true,
-      "pageRank": 12,
-      "description": "Learn more about the recreation options for adults and adults 55+ and additional programs and services including; The Bistro Lounge, Breakfast at the Bistro, Bistro Express, Pickleball and the Seniors’ Centre Bike Lending Program.",
-      "image": "https://www.burlington.ca/en/images/structure/news_avatar.jpg",
-      "imageSource": "City of Burlington News",
-      "imageSourceUrl": "https://www.burlington.ca/en/recreation/adult-19-and-55-programs.aspx",
-      "verified": true,
-      "verificationTier": "primary",
-      "importance": 2,
-      "why": "",
-      "tag": "Burlington",
-      "radarClass": "Probably Ignore"
-    },
-    {
-      "title": "Pay Online (School Cash Online)",
-      "url": "https://www.hdsb.ca/students-families/pay-online-school-cash-online/",
-      "source": "Halton District School Board",
-      "sourceType": "official",
-      "scope": "schools",
-      "allowImage": true,
-      "pageRank": 12,
-      "verified": true,
-      "verificationTier": "primary",
-      "importance": 2,
-      "why": "",
-      "tag": "Burlington",
-      "radarClass": "Probably Ignore"
-    },
-    {
-      "title": "Children’s Programs",
-      "url": "https://www.burlington.ca/en/recreation/childrens-programs.aspx",
-      "source": "City of Burlington News",
-      "sourceType": "official",
-      "scope": "city",
-      "allowImage": true,
-      "pageRank": 13,
-      "description": "Check out the variety of recreation programs available for children and teens in the City of Burlington.",
-      "image": "https://www.burlington.ca/en/images/structure/news_avatar.jpg",
-      "imageSource": "City of Burlington News",
-      "imageSourceUrl": "https://www.burlington.ca/en/recreation/childrens-programs.aspx",
-      "verified": true,
-      "verificationTier": "primary",
-      "importance": 2,
-      "why": "",
-      "tag": "Burlington",
-      "radarClass": "Probably Ignore"
-    },
-    {
-      "title": "Mayor, Council & Administration",
-      "url": "https://www.oakville.ca/town-hall/mayor-council-administration/",
-      "source": "Town of Oakville Agendas and Meetings",
-      "sourceType": "official",
-      "scope": "oakville",
       "allowImage": false,
-      "pageRank": 13,
+      "pageRank": 12,
+      "description": "Explore the many outdoor play options throughout the year in the City of Burlington.",
       "verified": true,
       "verificationTier": "primary",
       "importance": 2,
       "why": "",
-      "tag": "City Hall",
+      "tag": "Burlington",
       "radarClass": "Probably Ignore"
     }
   ]
