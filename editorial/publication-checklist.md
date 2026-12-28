@@ -22,6 +22,9 @@ The writer completes this list. A second pass—human or automated—must be abl
 
 ## Writing pass
 
+- [ ] Cover the headline and deck. The opening names the subject, the place and what happened without relying on the card above it.
+- [ ] The first few paragraphs deliver the promised answer or explain the apparent contradiction. Practical advice comes first when someone needs to act.
+- [ ] Read without subheadings. Each paragraph follows from the last. Cut repeated setup, side trips and endings that merely restate the question.
 - [ ] The opening contains a documented scene or fact and introduces the question quickly.
 - [ ] The chronology is clear.
 - [ ] Every paragraph adds evidence, scene, consequence or movement.

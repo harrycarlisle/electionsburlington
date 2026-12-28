@@ -20,6 +20,12 @@ This is a reporting standard, not a request to imitate another publication or wr
 5. A reveal or answer that changes how the opening is understood.
 6. Precise attribution at the moment a reader needs it.
 
+## Read the opening on its own
+
+Cover the headline and deck. Can you tell who did what, where, and why you would read another paragraph? Start a feature with the detail that made you pick up the story. If two facts appear to disagree, put them together and explain the difference early. A swimmer can miss a final and still score points. Tell readers who earned points and how the scoring worked before moving to the swimmer’s background.
+
+For a service story, give the answer, the main exception and the action first. For a decision, explain what changed and what still needs approval. If the promised answer is missing, narrow the question to what the evidence supports or hold the story until you can answer it.
+
 ## Natural-language rules
 
 - Write “The City bought 84 properties” instead of “Property acquisition was undertaken.”
