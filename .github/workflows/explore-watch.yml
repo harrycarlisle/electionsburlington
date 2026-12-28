@@ -1,40 +1,75 @@
-name: Explore Burlington event watch
-
+name: Burlington events and development
 on:
-  # Scheduled automation paused while the site is under construction.
+  schedule:
+    - cron: '17 0,12,18 * * *'
+      timezone: 'America/Toronto'
+    - cron: '17 6 * * *'
+      timezone: 'America/Toronto'
   workflow_dispatch:
   push:
+    branches: [main]
     paths:
-      - 'data/explore-sources.json'
-      - 'data/explore-events-nearby.json'
-      - 'scripts/update_explore_watch.py'
-      - 'scripts/prune_explore_events.py'
-      - 'scripts/safe_bot_commit.py'
-
+      - '.github/workflows/explore-watch.yml'
+      - 'scripts/refresh_events.py'
+      - 'scripts/refresh_developments.py'
+      - 'scripts/render_developments.py'
+      - 'scripts/build-event-pages.py'
+      - 'scripts/directory_desk.py'
 permissions:
   contents: write
-
+  pages: write
 concurrency:
   group: burlington-news-main-writers
   cancel-in-progress: false
-
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 14
+    env:
+      TZ: America/Toronto
+      DAILY: ${{ github.event_name != 'schedule' || github.event.schedule == '17 6 * * *' }}
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: main
           fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Remove finished events from the live feed
-        run: python scripts/prune_explore_events.py
-      - name: Check Burlington, Oakville and Hamilton event sources
-        run: python scripts/update_explore_watch.py
-      - name: Commit Explore freshness and review candidates
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate archive, outage, calendar and planning behaviour
+        run: |
+          python scripts/test_refresh_events.py
+          python scripts/test_developments.py
+          node scripts/test-explore-calendar.js
+      - name: Verify events and preserve the last good source on failure
+        run: python scripts/refresh_events.py
+      - name: Check City filings, council, appeals and supporting decisions
+        if: env.DAILY == 'true'
+        run: python scripts/refresh_developments.py
+      - name: Rebuild schedules, neighbourhoods, weekend picks and editorial leads
+        run: |
+          python scripts/build-event-pages.py
+          if [ "$DAILY" = "true" ]; then python scripts/directory_desk.py --daily; else python scripts/directory_desk.py; fi
+      - name: Check public data and assets before publishing
+        run: |
+          node scripts/test-explore-events.js
+          node scripts/test-authority.js
+          node scripts/test-weekend-planner.js
+          python scripts/check_public_pages.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: directory-report-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/burlington-desk.json
+          retention-days: 14
+      - name: Publish listings to main and request the Pages build
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: >-
-          python scripts/safe_bot_commit.py
-          --name "burlington-explore-watch"
-          --message "Refresh Explore Burlington events"
-          data/explore-events.json data/explore-events-archive.json data/explore-watch.json
+          bash scripts/publish_directory.sh
+          data/explore-events.json data/explore-events-archive.json data/explore-events-nearby.json
+          data/event-refresh.json data/developments.json data/development-watch.json
+          data/calendar-highlights.json data/weekend-picks.json
+          development/index.html explore/index.html events neighbourhoods sitemap.xml

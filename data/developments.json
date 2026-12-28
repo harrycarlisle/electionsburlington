@@ -1,156 +1,498 @@
 {
-  "updated": "2026-08-26",
   "title": "What is being built in Burlington?",
+  "updated": "2026-12-27",
   "projects": [
     {
-      "id": "data-centre-3110",
-      "name": "3110 South Service Road data centre",
-      "location": "3110 South Service Road",
-      "lat": 43.354,
-      "lng": -79.790,
-      "heightUnits": "About 55,000 sq. ft.; City describes a general-purpose data centre, not an AI hyperscale campus",
-      "status": "In review / proposed",
-      "approvals": "Active City development file",
-      "nextMilestone": "City process and community questions on power, noise and who pays for infrastructure",
-      "cluster": "QEW corridor",
-      "article": "/stories/burlington-data-centre-not-ai/",
-      "source": "https://www.burlington.ca/en/news/current-development-projects/3110_South_Service_Rd.aspx",
-      "sourceName": "City of Burlington"
-    },
-    {
-      "id": "1200-king",
-      "name": "1200 King Road",
-      "location": "1200 King Road, Aldershot",
-      "lat": 43.313,
-      "lng": -79.855,
-      "heightUnits": "About 8,800 residential units on 49 hectares; entertainment node can include an arena",
-      "status": "Planning framework / zoning amendments approved July 2026, with holding provisions",
-      "approvals": "Official Plan Amendment 9 and zoning by-law amendments; holding provisions remain",
-      "nextMilestone": "Further applications and holding-provision clearances before construction",
+      "id": "eagle-heights-south",
+      "name": "Eagle Heights South",
+      "location": "166, 206 and 230 Flatt Rd. and 1350 Waterdown Rd.",
+      "neighbourhood": "Aldershot",
       "cluster": "Aldershot",
+      "kind": "Project",
+      "status": "Under review",
+      "recordDate": "2026-12-22",
+      "verifiedAt": "2026-12-27",
+      "heightUnits": "Eagle Heights South and its co-applicant want Burlington to move its urban boundary to include two parcels south of Flatt Road. That would open the land to low-rise housing.",
+      "details": "Eagle Heights South and its co-applicant want Burlington to move its urban boundary to include two parcels south of Flatt Road. That would open the land to low-rise housing.",
+      "nextMilestone": "Watch for a decision on the boundary. The City’s summary gives no house count.",
+      "source": "https://www.burlington.ca/news-and-notices/posts/current-development-projects/eagle-heights-south-limited-and-1000889299-ontario-inc-166-206-230-flatt-rd-and-1350-waterdown-rd/",
+      "sourceName": "City file",
       "article": "",
-      "source": "https://burlingtonpublishing.escribemeetings.com/filestream.ashx?DocumentId=98106",
-      "sourceName": "City staff report on 1200 King Road"
-    },
-    {
-      "id": "aldershot-toc",
-      "name": "Aldershot GO Transit-Oriented Community",
-      "location": "119 Masonry Court, beside Aldershot GO",
-      "lat": 43.311,
-      "lng": -79.855,
-      "heightUnits": "About 2,713 units in buildings from 30 to 48 storeys; 2,086 sq. m. retail",
-      "status": "Provincial TOC proposal; City technical review not complete",
-      "approvals": "Infrastructure Ontario / Metrolinx provincial lands proposal",
-      "nextMilestone": "City review of transportation, services and fit with the Aldershot GO MTSA",
-      "cluster": "Aldershot GO MTSA",
-      "article": "",
-      "source": "https://www.burlington.ca/en/news/current-development-projects/Aldershot_GO_Transit_Oriented_Community.aspx",
-      "sourceName": "City of Burlington"
-    },
-    {
-      "id": "aldershot-mtsa",
-      "name": "Aldershot GO Major Transit Station Area",
-      "location": "Around Aldershot GO Station",
-      "lat": 43.312,
-      "lng": -79.854,
-      "heightUnits": "City MTSA planning area, not a single building",
-      "status": "Adopted MTSA planning; individual sites still go through applications",
-      "approvals": "City MTSA work for Aldershot GO",
-      "nextMilestone": "Site-by-site applications inside the planned growth area",
-      "cluster": "Aldershot GO MTSA",
-      "article": "",
-      "source": "https://www.burlington.ca/en/news/current-development-projects/Aldershot_GO_Transit_Oriented_Community.aspx",
-      "sourceName": "City of Burlington MTSA context"
-    },
-    {
-      "id": "burlington-go-mtsa",
-      "name": "Burlington GO Major Transit Station Area",
-      "location": "Around Burlington GO Station, Fairview Street",
-      "lat": 43.339,
-      "lng": -79.809,
-      "heightUnits": "City MTSA planning area around the central GO station",
-      "status": "Planned growth district; projects proceed through separate applications",
-      "approvals": "City MTSA planning for Burlington GO",
-      "nextMilestone": "Watch individual tower and mixed-use applications near Fairview",
-      "cluster": "Burlington GO MTSA",
-      "article": "",
-      "source": "https://www.burlington.ca/en/council-and-city-administration/official-plan.aspx",
-      "sourceName": "City of Burlington Official Plan"
-    },
-    {
-      "id": "appleby-go-mtsa",
-      "name": "Appleby GO Major Transit Station Area",
-      "location": "Around Appleby GO Station, Fairview Street",
-      "lat": 43.376,
-      "lng": -79.761,
-      "heightUnits": "City MTSA planning area around the eastern GO station",
-      "status": "Planned growth district; projects proceed through separate applications",
-      "approvals": "City MTSA planning for Appleby GO",
-      "nextMilestone": "Watch individual applications near Appleby Line and Fairview",
-      "cluster": "Appleby GO MTSA",
-      "article": "",
-      "source": "https://www.burlington.ca/en/council-and-city-administration/official-plan.aspx",
-      "sourceName": "City of Burlington Official Plan"
+      "lat": 43.313703,
+      "lng": -79.873144,
+      "support": [],
+      "evidence": {
+        "https://www.burlington.ca/news-and-notices/posts/current-development-projects/eagle-heights-south-limited-and-1000889299-ontario-inc-166-206-230-flatt-rd-and-1350-waterdown-rd/": "5047f65d1945fea0fa1c03aa0be5577478e66ebe5cde71517756dd87486d6451"
+      }
     },
     {
       "id": "millcroft-phase-2",
-      "name": "Millcroft Phase 2",
-      "location": "Former Millcroft Golf Course lands",
-      "lat": 43.387,
-      "lng": -79.811,
-      "heightUnits": "138 homes in the current Phase 2 proposal",
-      "status": "Active local development file",
-      "approvals": "See City file and Burlington News explainer",
-      "nextMilestone": "Next planning or construction step on the Phase 2 application",
+      "name": "Millcroft Greens, Phase 2",
+      "location": "2155 Country Club Dr., 4135 Millcroft Park Dr. and 4291 Couples Cres.",
+      "neighbourhood": "Millcroft",
       "cluster": "Millcroft",
+      "kind": "Project",
+      "status": "Appealed",
+      "recordDate": "2026-11-27",
+      "verifiedAt": "2026-12-27",
+      "heightUnits": "Millcroft Greens proposed 73 detached homes and 65 townhouses on the golf course. Council refused the applications on Sept. 29. Ontario then allowed residential zoning on the land.",
+      "details": "Millcroft Greens proposed 73 detached homes and 65 townhouses on the golf course. Council refused the applications on Sept. 29. Ontario then allowed residential zoning on the land.",
+      "nextMilestone": "The developer appealed the refusal. The tribunal must still address the Official Plan and subdivision applications.",
+      "source": "https://www.burlington.ca/news-and-notices/posts/current-development-projects/millcroft-greens-phase-2-2155-country-club-dr/",
+      "sourceName": "City file",
       "article": "/stories/millcroft-phase-2-138-homes/",
-      "source": "https://www.burlington.ca/en/news/current-development-projects/",
-      "sourceName": "City of Burlington current development projects"
+      "lat": 43.38912,
+      "lng": -79.803778,
+      "support": [
+        {
+          "name": "City appeal update",
+          "source": "https://www.burlington.ca/news-and-notices/posts/council-news-and-events/millcroft-greens-development-and-construction-updates/"
+        }
+      ],
+      "evidence": {
+        "https://www.burlington.ca/news-and-notices/posts/current-development-projects/millcroft-greens-phase-2-2155-country-club-dr/": "5d07442dd4e485313479ae36be119831d0359d7aa5d43616a1948dd214aa72d7",
+        "https://www.burlington.ca/news-and-notices/posts/council-news-and-events/millcroft-greens-development-and-construction-updates/": "e7c0da33dd971791c45c053d83a78da83a28e96930802c4314c59728979baa45"
+      }
     },
     {
-      "id": "old-lakeshore",
-      "name": "Old Lakeshore Road towers",
-      "location": "Old Lakeshore Road, downtown waterfront edge",
-      "lat": 43.323,
-      "lng": -79.799,
-      "heightUnits": "Approved downtown towers; exact built form still depends on remaining approvals and construction timing",
-      "status": "Approved towers, not all built",
-      "approvals": "Prior downtown/waterfront approvals; confirm current City files before treating any rendering as final",
-      "nextMilestone": "Construction timing remains project-by-project",
-      "cluster": "Old Lakeshore",
+      "id": "127-plains-west",
+      "name": "127 Plains Rd. W.",
+      "location": "127 Plains Rd. W.",
+      "neighbourhood": "Aldershot",
+      "cluster": "Aldershot",
+      "kind": "Project",
+      "status": "Approved",
+      "recordDate": "2026-11-24",
+      "verifiedAt": "2026-12-27",
+      "heightUnits": "Losani proposed 240 homes above street-level commercial space near Howard Road. The City lists this file as approved at the Ontario Land Tribunal.",
+      "details": "Losani proposed 240 homes above street-level commercial space near Howard Road. The City lists this file as approved at the Ontario Land Tribunal.",
+      "nextMilestone": "Check the tribunal decision linked in the City file for the terms of approval.",
+      "source": "https://www.burlington.ca/news-and-notices/posts/current-development-projects/losani-investment-corporation-127-plains-rd-w/",
+      "sourceName": "City file",
       "article": "",
-      "source": "https://www.burlington.ca/en/news/current-development-projects/",
-      "sourceName": "City of Burlington current development projects"
+      "lat": 43.303643,
+      "lng": -79.857458,
+      "support": [],
+      "evidence": {
+        "https://www.burlington.ca/news-and-notices/posts/current-development-projects/losani-investment-corporation-127-plains-rd-w/": "de5f51d68d8c5172118beac8fd4990ea17dded998522d4b195dc897854c55c33"
+      }
     },
     {
-      "id": "730-brant",
-      "name": "730 Brant Street",
-      "location": "730 Brant Street",
-      "lat": 43.328,
-      "lng": -79.799,
-      "heightUnits": "Long-vacant building on a site already approved for redevelopment",
-      "status": "Vacant after fire; redevelopment approval predates the fire",
-      "approvals": "Earlier redevelopment approval on file",
-      "nextMilestone": "What the owner actually builds, and when",
-      "cluster": "Downtown",
-      "article": "/stories/730-brant-vacant-building/",
-      "source": "https://www.burlington.ca/en/news/current-development-projects/",
-      "sourceName": "City of Burlington / Burlington News reporting"
+      "id": "235-plains-east",
+      "name": "Seniors’ apartments at Gallagher Road",
+      "location": "235 Plains Rd. E. and 1022 Gallagher Rd.",
+      "neighbourhood": "Aldershot",
+      "cluster": "Aldershot",
+      "kind": "Project",
+      "status": "Approved",
+      "recordDate": "2026-11-17",
+      "verifiedAt": "2026-12-27",
+      "heightUnits": "BryDec’s plan puts 140 apartments for seniors in an eight-storey building. The plans show 48 parking spaces below ground.",
+      "details": "BryDec’s plan puts 140 apartments for seniors in an eight-storey building. The plans show 48 parking spaces below ground.",
+      "nextMilestone": "The proposed vehicle entrance is on Gallagher Road. Check for any revisions at the site plan stage.",
+      "source": "https://www.burlington.ca/news-and-notices/posts/current-development-projects/brydec-developments-inc-235-plains-rd-e-and-1022-gallagher-rd/",
+      "sourceName": "City file",
+      "article": "",
+      "lat": 43.313054,
+      "lng": -79.845519,
+      "support": [],
+      "evidence": {
+        "https://www.burlington.ca/news-and-notices/posts/current-development-projects/brydec-developments-inc-235-plains-rd-e-and-1022-gallagher-rd/": "5a701201c72ae3310329ab15dcc2e55349db8f7130d4c92a6af1ffb43d919346"
+      }
+    },
+    {
+      "id": "517-plains-east",
+      "name": "517 Plains Rd. E.",
+      "location": "517 Plains Rd. E.",
+      "neighbourhood": "Aldershot",
+      "cluster": "Aldershot",
+      "kind": "Project",
+      "status": "Approved",
+      "recordDate": "2026-11-17",
+      "verifiedAt": "2026-12-27",
+      "heightUnits": "Council’s zoning bylaw allows up to 179 homes above ground-floor businesses. The bylaw counts 12 storeys including the rooftop facilities. The development summary counts 11.",
+      "details": "Council’s zoning bylaw allows up to 179 homes above ground-floor businesses. The bylaw counts 12 storeys including the rooftop facilities. The development summary counts 11.",
+      "nextMilestone": "BryDec proposed eight commercial units and vehicle access from Mary Street.",
+      "source": "https://www.burlington.ca/news-and-notices/posts/current-development-projects/brydec-developments-inc-517-plains-rd-e/",
+      "sourceName": "City file",
+      "article": "",
+      "lat": 43.319993,
+      "lng": -79.836124,
+      "support": [
+        {
+          "name": "Zoning bylaw",
+          "source": "https://www.burlington.ca/news-and-notices/posts/public-notices/notice-of-passing-of-zoning-bylaw-2020526/"
+        }
+      ],
+      "evidence": {
+        "https://www.burlington.ca/news-and-notices/posts/current-development-projects/brydec-developments-inc-517-plains-rd-e/": "63912e05129d17950a2be80d3cc820cdb5aa4e07beb7052e364e126e20e04622",
+        "https://www.burlington.ca/news-and-notices/posts/public-notices/notice-of-passing-of-zoning-bylaw-2020526/": "258f603d5a26018e35d01e148528f4aa466950ada02b635742b43a5deed521cc"
+      }
+    },
+    {
+      "id": "data-centre-3110",
+      "name": "The Tucker’s Marketplace site",
+      "location": "3110 South Service Rd.",
+      "neighbourhood": "Dynes",
+      "cluster": "Dynes",
+      "kind": "Project",
+      "status": "Conditional approval",
+      "recordDate": "2026-10-19",
+      "verifiedAt": "2026-12-27",
+      "heightUnits": "A two-storey data centre would replace the former Tucker’s Marketplace. The City granted conditional site plan approval on Oct. 19, despite the older “Under Review” tag on the file.",
+      "details": "A two-storey data centre would replace the former Tucker’s Marketplace. The City granted conditional site plan approval on Oct. 19, despite the older “Under Review” tag on the file.",
+      "nextMilestone": "The owner has three years to meet the conditions before applying for a building permit.",
+      "source": "https://www.burlington.ca/news-and-notices/posts/current-development-projects/3110-south-service-rd/",
+      "sourceName": "City file",
+      "article": "/stories/burlington-data-centre-not-ai/",
+      "lat": 43.354129,
+      "lng": -79.799704,
+      "support": [
+        {
+          "name": "City approval update",
+          "source": "https://www.burlington.ca/news-and-notices/posts/council-news-and-events/data-centres/"
+        }
+      ],
+      "editorCheck": "The portal still says Under Review. The dated site plan decision explicitly grants conditional approval. Check conditions before changing the status.",
+      "evidence": {
+        "https://www.burlington.ca/news-and-notices/posts/current-development-projects/3110-south-service-rd/": "26ee887ba7ee1d7cb8638bc448d602b5e328e8a78b82aefe9f345f96afe65618",
+        "https://www.burlington.ca/news-and-notices/posts/council-news-and-events/data-centres/": "37fe455104d21214849a3667b730ee32c502c727281dad7b99b79506caf91869"
+      },
+      "indexLabel": "Under Review"
+    },
+    {
+      "id": "1396-guelph-line",
+      "name": "1396 Guelph Line",
+      "location": "1396 Guelph Line",
+      "neighbourhood": "Mountainside",
+      "cluster": "Mountainside",
+      "kind": "Project",
+      "status": "Approved",
+      "recordDate": "2026-09-10",
+      "verifiedAt": "2026-12-27",
+      "heightUnits": "Infinity Development Group proposed 236 apartments over 11 storeys. The design places 228 of the 236 parking spaces underground.",
+      "details": "Infinity Development Group proposed 236 apartments over 11 storeys. The design places 228 of the 236 parking spaces underground.",
+      "nextMilestone": "The plan shows a driveway at the north end of the site on Guelph Line.",
+      "source": "https://www.burlington.ca/news-and-notices/posts/current-development-projects/infinity-development-group-1396-guelph-line/",
+      "sourceName": "City file",
+      "article": "",
+      "lat": 43.36113,
+      "lng": -79.817379,
+      "support": [],
+      "evidence": {
+        "https://www.burlington.ca/news-and-notices/posts/current-development-projects/infinity-development-group-1396-guelph-line/": "dffa8abbe74eeaa226f88d1eaf2e757d79ed71601c13dccb377f5f5413d1cf7f"
+      }
+    },
+    {
+      "id": "oval-court",
+      "name": "Branthaven’s Oval Court subdivision",
+      "location": "720, 735 and 740 Oval Ct. and 5135 and 5155 Fairview St.",
+      "neighbourhood": "Pinedale",
+      "cluster": "Pinedale",
+      "kind": "Project",
+      "status": "Approved",
+      "recordDate": "2026-09-10",
+      "verifiedAt": "2026-12-27",
+      "heightUnits": "The subdivision plan near Appleby GO divides the land into seven mixed-use blocks and a separate block for the creek.",
+      "details": "The subdivision plan near Appleby GO divides the land into seven mixed-use blocks and a separate block for the creek.",
+      "nextMilestone": "The subdivision file does not establish the final height or number of homes on each block.",
+      "source": "https://www.burlington.ca/news-and-notices/posts/current-development-projects/branthaven-oval-court-subdivision/",
+      "sourceName": "City file",
+      "article": "",
+      "lat": 43.380628,
+      "lng": -79.758348,
+      "support": [],
+      "evidence": {
+        "https://www.burlington.ca/news-and-notices/posts/current-development-projects/branthaven-oval-court-subdivision/": "736f43cc6411b002e68393a875e57176d3f468a948a8d93362ea13493659d570"
+      }
+    },
+    {
+      "id": "800-burloak",
+      "name": "800 Burloak Dr.",
+      "location": "800 Burloak Dr.",
+      "neighbourhood": "Pinedale",
+      "cluster": "Pinedale",
+      "kind": "Project",
+      "status": "Under review",
+      "recordDate": "2026-09-10",
+      "verifiedAt": "2026-12-27",
+      "heightUnits": "Emshih Developments wants to put 275 homes above about 967 square metres of non-residential space in an eight-storey building.",
+      "details": "Emshih Developments wants to put 275 homes above about 967 square metres of non-residential space in an eight-storey building.",
+      "nextMilestone": "The developer needs both an Official Plan amendment and a zoning change.",
+      "source": "https://www.burlington.ca/news-and-notices/posts/current-development-projects/800-burloak-dr/",
+      "sourceName": "City file",
+      "article": "",
+      "lat": 43.389071,
+      "lng": -79.74985,
+      "support": [],
+      "evidence": {
+        "https://www.burlington.ca/news-and-notices/posts/current-development-projects/800-burloak-dr/": "67284803e6646d62bb774f38c5d917660a1182c13f32b22a9ab3724925f82668"
+      }
+    },
+    {
+      "id": "4495-north-service",
+      "name": "4495 North Service Rd.",
+      "location": "4495 North Service Rd.",
+      "neighbourhood": "Tansley",
+      "cluster": "Tansley",
+      "kind": "Project",
+      "status": "Under review",
+      "recordDate": "2026-09-09",
+      "verifiedAt": "2026-12-27",
+      "heightUnits": "Dream Summit Industrial proposed two single-storey industrial buildings with offices. The plans put the driveways on North Service Road.",
+      "details": "Dream Summit Industrial proposed two single-storey industrial buildings with offices. The plans put the driveways on North Service Road.",
+      "nextMilestone": "The applicant has asked the City to change the zoning.",
+      "source": "https://www.burlington.ca/news-and-notices/posts/current-development-projects/4495-north-service-rd-dream-summit-industrial/",
+      "sourceName": "City file",
+      "article": "",
+      "lat": 43.382371,
+      "lng": -79.778376,
+      "support": [],
+      "evidence": {
+        "https://www.burlington.ca/news-and-notices/posts/current-development-projects/4495-north-service-rd-dream-summit-industrial/": "942d081dad64c6778a05c97b79e698bb10a2f1958a5a1e9987ea963838880d55"
+      }
     },
     {
       "id": "nelson-quarry",
-      "name": "Nelson Quarry",
-      "location": "Mount Nemo / Nelson Quarry lands",
-      "lat": 43.413,
-      "lng": -79.860,
-      "heightUnits": "Quarry expansion decision, not a housing project",
-      "status": "Ontario Land Tribunal decision issued",
-      "approvals": "Tribunal decision; see explainer",
-      "nextMilestone": "What the decision allows on the ground",
-      "cluster": "Rural north",
+      "name": "Nelson Quarry expansion",
+      "location": "5235 Cedar Springs Rd. and lands along No. 2 Side Rd.",
+      "neighbourhood": "Rural Burlington",
+      "cluster": "Rural Burlington",
+      "kind": "Project",
+      "status": "Approved",
+      "recordDate": "2026-09-15",
+      "verifiedAt": "2026-12-27",
+      "heightUnits": "The tribunal allowed Nelson Aggregate’s appeals on Aug. 18. The proposed extension reaches west onto golf course land and south onto farms and residential properties.",
+      "details": "The tribunal allowed Nelson Aggregate’s appeals on Aug. 18. The proposed extension reaches west onto golf course land and south onto farms and residential properties.",
+      "nextMilestone": "On Sept. 15 the City announced plans to seek a review. An outcome for that challenge has yet to be verified.",
+      "source": "https://www.burlington.ca/news-and-notices/posts/current-development-projects/burlington-nelson-quarry-extension/",
+      "sourceName": "City file",
       "article": "/stories/nelson-quarry-tribunal-decision/",
-      "source": "https://www.burlington.ca/en/news/current-development-projects/",
-      "sourceName": "Ontario Land Tribunal / Burlington News reporting"
+      "lat": 43.395826,
+      "lng": -79.898439,
+      "support": [
+        {
+          "name": "City legal update",
+          "source": "https://www.burlington.ca/news-and-notices/posts/media-releases/burlington-taking-further-legal-action-on-nelson-quarry-decision/"
+        }
+      ],
+      "evidence": {
+        "https://www.burlington.ca/news-and-notices/posts/current-development-projects/burlington-nelson-quarry-extension/": "294905d47c686d9a48ea3f072f8f0d984eff5e80766ea8d4c40cd471cac48db9",
+        "https://www.burlington.ca/news-and-notices/posts/media-releases/burlington-taking-further-legal-action-on-nelson-quarry-decision/": "ab3a3985e323976be6a6d82044daf2c266160017dcae7921bc2c992f8f775971"
+      }
+    },
+    {
+      "id": "1200-king",
+      "name": "1200 King Rd.",
+      "location": "1200 King Rd.",
+      "neighbourhood": "Aldershot",
+      "cluster": "Aldershot",
+      "kind": "Project",
+      "status": "Appealed",
+      "recordDate": "2026-08-28",
+      "verifiedAt": "2026-12-27",
+      "heightUnits": "The Alinea Group’s 26-block plan sets aside land for housing, a park, education and entertainment. Council approved an Official Plan amendment on July 21. The City subsequently listed the changes as appealed.",
+      "details": "The Alinea Group’s 26-block plan sets aside land for housing, a park, education and entertainment. Council approved an Official Plan amendment on July 21. The City subsequently listed the changes as appealed.",
+      "nextMilestone": "Follow the appeal separately from the earlier industrial subdivision application.",
+      "source": "https://www.burlington.ca/news-and-notices/posts/current-development-projects/1200-king-rd-changes/",
+      "sourceName": "City file",
+      "article": "",
+      "lat": 43.322142,
+      "lng": -79.846463,
+      "support": [
+        {
+          "name": "Council decision",
+          "source": "https://www.burlington.ca/news-and-notices/posts/public-notices/notice-of-decision-official-plan-amendment-no-9/"
+        }
+      ],
+      "evidence": {
+        "https://www.burlington.ca/news-and-notices/posts/current-development-projects/1200-king-rd-changes/": "020f9593ec9bb896ad3e9e9de8d1f5a23bcf2c55b63e0c4dc909d754e9664b56",
+        "https://www.burlington.ca/news-and-notices/posts/public-notices/notice-of-decision-official-plan-amendment-no-9/": "3215c1ea364d742ca4ff015c3b092979efd3fcc3328da4373a37763a667459e3"
+      }
+    },
+    {
+      "id": "aldershot-toc",
+      "name": "Aldershot GO station proposal",
+      "location": "119 Masonry Ct.",
+      "neighbourhood": "Aldershot",
+      "cluster": "Aldershot",
+      "kind": "Project",
+      "status": "Under review",
+      "recordDate": "2026-06-24",
+      "verifiedAt": "2026-12-27",
+      "heightUnits": "LIV Communities has proposed six towers on provincial land beside the GO station. The plan calls for about 2,713 homes, buildings of 30 to 48 storeys and 2,086 square metres of retail and commercial space.",
+      "details": "LIV Communities has proposed six towers on provincial land beside the GO station. The plan calls for about 2,713 homes, buildings of 30 to 48 storeys and 2,086 square metres of retail and commercial space.",
+      "nextMilestone": "Infrastructure Ontario leads the provincial process. The City file links to the provincial project page.",
+      "source": "https://www.burlington.ca/news-and-notices/posts/current-development-projects/aldershot-go-transit-oriented-community-toc/",
+      "sourceName": "City file",
+      "article": "",
+      "lat": 43.312261,
+      "lng": -79.854008,
+      "support": [],
+      "evidence": {
+        "https://www.burlington.ca/news-and-notices/posts/current-development-projects/aldershot-go-transit-oriented-community-toc/": "1c33cae364aff08c107787dbe18a39236cf6e0d6746668bb426d2a59c747f3e1"
+      }
+    },
+    {
+      "id": "old-lakeshore",
+      "name": "2076 Old Lakeshore Rd.",
+      "location": "2076 Old Lakeshore Rd.",
+      "neighbourhood": "Downtown",
+      "cluster": "Downtown",
+      "kind": "Project",
+      "status": "Approved",
+      "recordDate": "2026-06-22",
+      "verifiedAt": "2026-12-27",
+      "heightUnits": "The plan includes 50 homes and 154 hotel suites. The City lists 23 storeys. The tribunal counts 25 when it includes the mezzanine and mechanical penthouse.",
+      "details": "The plan includes 50 homes and 154 hotel suites. The City lists 23 storeys. The tribunal counts 25 when it includes the mezzanine and mechanical penthouse.",
+      "nextMilestone": "The June 22 tribunal order changed zoning conditions on the site. It gave no opening date.",
+      "source": "https://www.burlington.ca/news-and-notices/posts/current-development-projects/2076-old-lakeshore-rd/",
+      "sourceName": "City file",
+      "article": "",
+      "lat": 43.325483,
+      "lng": -79.79256,
+      "support": [
+        {
+          "name": "Tribunal order (PDF)",
+          "source": "https://www.burlington.ca/media/dwyowqmz/olt-26-000146-jun-22-2026-2076-old-lakeshore.pdf"
+        }
+      ],
+      "evidence": {
+        "https://www.burlington.ca/news-and-notices/posts/current-development-projects/2076-old-lakeshore-rd/": "1f2ed7f79c8b4de115ecbbd1fa2e5b82d89436a5c98c9ea54036161d898c0ef0",
+        "https://www.burlington.ca/media/dwyowqmz/olt-26-000146-jun-22-2026-2076-old-lakeshore.pdf": "a64f465b419cc723c8a451b39144b1aa2014c2912da762e0c7d3a4e5039b15cd"
+      }
+    },
+    {
+      "id": "1056-brant",
+      "name": "1056 and 1060 Brant St.",
+      "location": "1056 and 1060 Brant St.",
+      "neighbourhood": "Plains",
+      "cluster": "Plains",
+      "kind": "Project",
+      "status": "Appealed",
+      "recordDate": "2026-03-13",
+      "verifiedAt": "2026-12-27",
+      "heightUnits": "An 11-storey apartment building with about 93 units would bring one-, two- and three-bedroom homes to this stretch of Brant Street.",
+      "details": "An 11-storey apartment building with about 93 units would bring one-, two- and three-bedroom homes to this stretch of Brant Street.",
+      "nextMilestone": "The City lists the file as appealed. Check for a tribunal ruling before relying on the proposed unit count.",
+      "source": "https://www.burlington.ca/news-and-notices/posts/current-development-projects/1056-and-1060-brant-st/",
+      "sourceName": "City file",
+      "article": "",
+      "lat": 43.339448,
+      "lng": -79.819742,
+      "support": [],
+      "evidence": {
+        "https://www.burlington.ca/news-and-notices/posts/current-development-projects/1056-and-1060-brant-st/": "f102619bf7f0187c29797b67df756e072d398f4a5dce4875c4f1cad2e2831105"
+      }
+    },
+    {
+      "id": "730-brant",
+      "name": "730 and 760 Brant St.",
+      "location": "730 and 760 Brant St.",
+      "neighbourhood": "Downtown",
+      "cluster": "Downtown",
+      "kind": "History",
+      "status": "Historical record",
+      "recordDate": "2016-01-25",
+      "verifiedAt": "2026-12-27",
+      "heightUnits": "In January 2016, the Committee of Adjustment granted most of the zoning variances requested for a four-storey condo building with retail space.",
+      "details": "In January 2016, the Committee of Adjustment granted most of the zoning variances requested for a four-storey condo building with retail space.",
+      "nextMilestone": "The building at 730 Brant caught fire in February 2026. We could not verify a new construction schedule or a current approval.",
+      "source": "https://ward2news.ca/development/variances-approved-for-730-brant-street-redevelopment/",
+      "sourceName": "2016 ward report",
+      "article": "/stories/730-brant-vacant-building/",
+      "lat": 43.332048,
+      "lng": -79.807568,
+      "support": [],
+      "editorCheck": "Historic variances only. No recent City file or building permit confirmed.",
+      "evidence": {}
+    },
+    {
+      "id": "aldershot-mtsa",
+      "name": "Aldershot GO district",
+      "location": "1199 Waterdown Rd.",
+      "neighbourhood": "Aldershot",
+      "cluster": "Aldershot",
+      "kind": "District",
+      "status": "Area plan",
+      "recordDate": "2026-05-29",
+      "verifiedAt": "2026-12-27",
+      "heightUnits": "CN’s appeal raised concerns about housing near its freight yard.",
+      "details": "CN’s appeal raised concerns about housing near its freight yard.",
+      "nextMilestone": "Ontario approved a modified version of Official Plan Amendment 2 in October 2025. The provincial registry records appeals, including one posted May 29, 2026.",
+      "source": "https://ero.ontario.ca/notice/019-8978",
+      "sourceName": "Ontario registry",
+      "article": "",
+      "lat": 43.313399,
+      "lng": -79.855679,
+      "support": [
+        {
+          "name": "City area plan",
+          "source": "https://www.burlington.ca/news-and-notices/posts/public-notices/notice-of-adoption-official-plan-amendment-no-2/"
+        }
+      ],
+      "evidence": {
+        "https://ero.ontario.ca/notice/019-8978": "68509ce9fe67efa075ff619aacbb1b139f0cc341cc526c753bb71080286b2150",
+        "https://www.burlington.ca/news-and-notices/posts/public-notices/notice-of-adoption-official-plan-amendment-no-2/": "d1688979c0e9a7386047ce595614fd29e43f9942569b4d8da933e213a1617262"
+      }
+    },
+    {
+      "id": "burlington-go-mtsa",
+      "name": "Burlington GO district",
+      "location": "2101 Fairview St.",
+      "neighbourhood": "Plains",
+      "cluster": "Plains",
+      "kind": "District",
+      "status": "Area plan",
+      "recordDate": "2026-05-29",
+      "verifiedAt": "2026-12-27",
+      "heightUnits": "This area includes land around the Fairview Street station, away from the waterfront.",
+      "details": "This area includes land around the Fairview Street station, away from the waterfront.",
+      "nextMilestone": "Ontario approved a modified version of Official Plan Amendment 2 in October 2025. The provincial registry records appeals, including one posted May 29, 2026.",
+      "source": "https://ero.ontario.ca/notice/019-8978",
+      "sourceName": "Ontario registry",
+      "article": "",
+      "lat": 43.340406,
+      "lng": -79.809782,
+      "support": [
+        {
+          "name": "City area plan",
+          "source": "https://www.burlington.ca/news-and-notices/posts/public-notices/notice-of-adoption-official-plan-amendment-no-2/"
+        }
+      ],
+      "evidence": {
+        "https://ero.ontario.ca/notice/019-8978": "68509ce9fe67efa075ff619aacbb1b139f0cc341cc526c753bb71080286b2150",
+        "https://www.burlington.ca/news-and-notices/posts/public-notices/notice-of-adoption-official-plan-amendment-no-2/": "d1688979c0e9a7386047ce595614fd29e43f9942569b4d8da933e213a1617262"
+      }
+    },
+    {
+      "id": "appleby-go-mtsa",
+      "name": "Appleby GO district",
+      "location": "5111 Fairview St.",
+      "neighbourhood": "Pinedale",
+      "cluster": "Pinedale",
+      "kind": "District",
+      "status": "Area plan",
+      "recordDate": "2026-05-29",
+      "verifiedAt": "2026-12-27",
+      "heightUnits": "Look up the Oval Court subdivision for a specific proposal near the station.",
+      "details": "Look up the Oval Court subdivision for a specific proposal near the station.",
+      "nextMilestone": "Ontario approved a modified version of Official Plan Amendment 2 in October 2025. The provincial registry records appeals, including one posted May 29, 2026.",
+      "source": "https://ero.ontario.ca/notice/019-8978",
+      "sourceName": "Ontario registry",
+      "article": "",
+      "lat": 43.379045,
+      "lng": -79.760959,
+      "support": [
+        {
+          "name": "City area plan",
+          "source": "https://www.burlington.ca/news-and-notices/posts/public-notices/notice-of-adoption-official-plan-amendment-no-2/"
+        }
+      ],
+      "evidence": {
+        "https://ero.ontario.ca/notice/019-8978": "68509ce9fe67efa075ff619aacbb1b139f0cc341cc526c753bb71080286b2150",
+        "https://www.burlington.ca/news-and-notices/posts/public-notices/notice-of-adoption-official-plan-amendment-no-2/": "d1688979c0e9a7386047ce595614fd29e43f9942569b4d8da933e213a1617262"
+      }
     }
   ]
 }

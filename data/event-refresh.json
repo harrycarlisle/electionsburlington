@@ -1,0 +1,52 @@
+{
+  "updated": "2026-12-27T20:52:49-05:00",
+  "sources": {
+    "budget": {
+      "ok": true,
+      "count": 2,
+      "cancellationsSeen": 0
+    },
+    "bpl": {
+      "ok": true,
+      "count": 304,
+      "cancellationsSeen": 1
+    },
+    "downtown": {
+      "ok": true,
+      "count": 2,
+      "cancellationsSeen": 0
+    },
+    "skating": {
+      "ok": true,
+      "count": 12,
+      "cancellationsSeen": 0
+    },
+    "lights": {
+      "ok": true,
+      "count": 8,
+      "cancellationsSeen": 0
+    },
+    "winter": {
+      "ok": true,
+      "count": 6,
+      "cancellationsSeen": 0
+    }
+  },
+  "review": [
+    {
+      "source": "bpl",
+      "id": "bpl-17735057",
+      "reason": "Library reports changed time or venue"
+    },
+    {
+      "source": "downtown",
+      "id": "bia-60355",
+      "reason": "Conflicting BIA and performing arts centre dates. Confirm before listing."
+    }
+  ],
+  "expired": 0,
+  "merged": 0,
+  "added": 2,
+  "cancelled": 0,
+  "active": 334
+}

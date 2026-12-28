@@ -1,0 +1,31 @@
+{
+  "checkedAt": "2026-12-27",
+  "changes": [],
+  "review": [
+    {
+      "id": "data-centre-3110",
+      "name": "The Tucker’s Marketplace site",
+      "recordDate": "2026-10-19",
+      "source": "https://www.burlington.ca/news-and-notices/posts/current-development-projects/3110-south-service-rd/",
+      "status": "Conditional approval",
+      "reason": "The portal still says Under Review. The dated site plan decision explicitly grants conditional approval. Check conditions before changing the status."
+    },
+    {
+      "id": "730-brant",
+      "name": "730 and 760 Brant St.",
+      "recordDate": "2016-01-25",
+      "source": "https://ward2news.ca/development/variances-approved-for-730-brant-street-redevelopment/",
+      "status": "Historical record",
+      "reason": "Historic variances only. No recent City file or building permit confirmed."
+    }
+  ],
+  "discoveries": [
+    {
+      "name": "TRG New Guelph Inc 2421-2431 New St.",
+      "recordDate": "2026-09-10",
+      "source": "https://www.burlington.ca/news-and-notices/posts/current-development-projects/trg-new-guelph-inc-2421-2431-new-st/",
+      "status": "Approved"
+    }
+  ],
+  "indexCheckedAt": "2026-12-27"
+}

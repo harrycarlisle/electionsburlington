@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Explore Burlington | Burlington News</title>
-  <meta name="description" content="A verified Burlington events calendar, one idea for when you are bored, and a twelve-stop Burlington Passport saved on this device.">
+  <title>Things to do in Burlington, Ontario | Events calendar | Burlington News</title>
+  <meta name="description" content="Find Burlington events today, tomorrow and this weekend. Search by venue or activity, filter for free and family events, and save your picks.">
   <link rel="canonical" href="https://burlingtonnews.ca/explore/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Explore Burlington: events, one idea and your passport">
@@ -17,13 +17,13 @@
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/brand/favicon-32x32.png"><link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon-16x16.png"><link rel="apple-touch-icon" href="/assets/brand/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#071b35"><link rel="stylesheet" href="/site-extra.css?v=20260831explore1">
   <link rel="stylesheet" href="/site-bundle.css?v=20260831explore1" data-style="site-bundle">
   <link rel="stylesheet" href="/site-shell.css?v=20260831explore1" data-style="site-shell">
-  <link rel="stylesheet" href="/explore.css?v=20260831explore1">
+  <link rel="stylesheet" href="/explore.css?v=20261227e">
   <link rel="stylesheet" href="/release.css?v=20260831explore1">
   <link rel="stylesheet" href="/publication-polish.css?v=20260825f">
   <link rel="stylesheet" href="/product-pass.css?v=20260826t">
   <link rel="stylesheet" href="/type-system.css?v=20260826a">
-  <script type="module" src="/explore-recurrence.js?v=20260831explore1"></script>
-  <script type="module" src="/explore-ideas.js?v=20260831explore1"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"Explore Burlington","url":"https://burlingtonnews.ca/explore/","about":{"@type":"City","name":"Burlington, Ontario"},"potentialAction":{"@type":"SearchAction","target":"https://burlingtonnews.ca/explore/?view=all&q={search_term_string}","query-input":"required name=search_term_string"}}</script>
+  <script type="module" src="/explore-ideas.js?v=20261227e"></script>
   <script src="/site-search.js?v=20260831explore1" defer></script>
   <link rel="stylesheet" href="/desktop-system.css?v=20260831explore1" data-style="desktop-system"><script src="/theme-boot.js?v=20260831explore1"></script><script src="/site-extra.js?v=20260831design1" defer></script>
 </head>
@@ -34,7 +34,7 @@
   <main id="main" class="explore-main">
     <header class="explore-heading">
       <h1>Explore Burlington</h1>
-      <p class="explore-weekend-link"><a href="/explore/weekend/">Things to do this weekend</a></p>
+      <p class="explore-weekend-link"><a href="/explore/weekend/">Plan your weekend</a> · <a href="/neighbourhoods/">Browse neighbourhoods</a></p>
       <div class="explore-tabs" role="tablist" aria-label="Explore Burlington views">
         <button id="upcomingTab" class="explore-tab is-active" type="button" role="tab" aria-selected="true" aria-controls="upcomingPanel">Upcoming</button>
         <button id="myTab" class="explore-tab" type="button" role="tab" aria-selected="false" aria-controls="myPanel">My Burlington</button>
@@ -45,19 +45,35 @@
       <div class="explore-top-grid">
         <section class="calendar-card" aria-labelledby="calendarTitle">
           <div class="section-row">
-            <div class="calendar-title"><span class="calendar-title-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3v3M18 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1Z"/></svg></span><h2 id="calendarTitle">This week</h2></div>
-            <label class="calendar-view" for="calendarView"><span class="sr-only">Calendar view</span><select id="calendarView"><option value="next-7" selected>Next 7 days</option><option value="weekend">This weekend</option><option value="next-30">Next 30 days</option><option value="all">All dates</option></select><span aria-hidden="true">⌄</span></label>
+            <div class="calendar-title"><span class="calendar-title-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3v3M18 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1Z"/></svg></span><h2 id="calendarTitle">Events</h2></div>
+            <label class="calendar-view" for="calendarView"><span class="sr-only">Calendar view</span><select id="calendarView"><option value="today">Today</option><option value="tomorrow">Tomorrow</option><option value="next-7" selected>Next 7 days</option><option value="weekend">This weekend</option><option value="next-30">Next 30 days</option><option value="all">All dates</option><option id="pickedDay" value="picked" hidden>Selected day</option></select><span aria-hidden="true">⌄</span></label>
+          </div>
+          <div class="calendar-filters" role="search" aria-label="Filter upcoming events">
+            <input type="search" id="eventQuery" aria-label="Search events, venues or activities" placeholder="Search events or venues" maxlength="120" autocomplete="off">
+            <select id="eventCategory" aria-label="Event category"><option value="">All categories</option></select>
+            <label><input type="checkbox" id="eventFree"> Free</label>
+            <label><input type="checkbox" id="eventFamily"> Family-friendly</label>
           </div>
           <div class="week-strip" id="weekStrip" aria-label="Select a day"></div>
-          <div class="month-calendar" id="monthCalendar" hidden></div>
+          <div class="calendar-summary"><span role="status" id="eventCount">Checking listings…</span><span>Burlington time</span></div>
           <div class="event-grid" id="eventGrid" aria-live="polite"></div>
-          <p class="empty-note" id="eventEmpty" hidden>No verified events for these dates yet. <a href="#passportTitle">Explore 12 local stops</a> or <a href="/food-passport/">try the Food Passport</a>.</p>
+          <div class="empty-note" id="eventEmpty" hidden>
+            <p id="emptyMessage"></p>
+            <button class="text-button" type="button" id="resetEvents">See all upcoming events</button>
+            <p>Try a <a href="#passportTitle">waterfront walk</a> or pick a meal from the <a href="/food-passport/">Food Passport</a>.</p>
+          </div>
+          <noscript><p><a href="/neighbourhoods/">Browse neighbourhoods</a> or <a href="/food-passport/">explore the Food Passport</a>.</p></noscript>
           <button class="text-button" id="showAllEvents" type="button" hidden>Show all upcoming events</button>
+          <details class="calendar-faq">
+            <summary>How are events selected?</summary>
+            <p>Listings come from local organizers. Each event links to its source and shows when we last checked it. We only mark an event free or family-friendly when the listing supports it. Free events may still require registration.</p>
+            <p>Looking for <a href="/explore/?view=weekend&amp;free=1">free weekend events</a> or <a href="/explore/?view=next-30&amp;family=1">family activities in the next 30 days</a>? Check the organizer’s page before you leave.</p>
+          </details>
         </section>
 
         <aside class="bored-card" id="boredCard" aria-labelledby="boredTitle">
           <h2 id="boredTitle">I’m bored</h2>
-          <div id="boredIdea" aria-live="polite"></div>
+          <div id="boredIdea" aria-live="polite"><p>Pick a stop from the <a href="#passportTitle">Burlington Passport</a>.</p></div>
           <button class="sr-only" id="pickAnother" type="button">Another idea</button>
         </aside>
       </div>
@@ -70,7 +86,7 @@
       </div>
     </section>
 
-    <section class="passport-panel" aria-labelledby="passportTitle">
+    <!-- scheduled --><section class="calendar-guides"><h2>Event guides</h2><ul><li><a href="/events/burlington-festival-of-lights-2026/">Burlington Festival of Lights at Spencer Smith Park</a></li><li><a href="/events/winter-wonders-rbg-2026/">Winter Wonders at Royal Botanical Gardens</a></li><li><a href="/events/burlington-free-holiday-skating-2026/">Free holiday skating in Burlington</a></li></ul></section><!-- /scheduled --><section class="passport-panel" aria-labelledby="passportTitle">
       <div class="passport-head">
         <div><span class="eyebrow">My Burlington</span><div class="passport-title-row"><h2 id="passportTitle">Burlington Passport</h2><button class="info-button" id="passportInfo" type="button" aria-haspopup="dialog" aria-label="About Burlington Passport"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 10v6M12 7.25h.01"/></svg></button></div></div>
         <div class="passport-progress-block"><div class="passport-progress-copy"><strong id="passportCount">0 of 12 explored</strong><span>Progress stays on this device</span></div><div class="passport-track" aria-hidden="true"><i id="passportProgress"></i></div></div>
@@ -86,7 +102,7 @@
     <section class="food-passport-callout" aria-labelledby="foodPassportTitle"><div><span class="eyebrow">Burlington food passport</span><h2 id="foodPassportTitle">Five local meals to start with.</h2><p>Mark the ones you’ve tried. Your progress stays on this device.</p></div><a class="primary-button" href="/food-passport/">Open food passport</a></section>
   </main>
 
-  <dialog class="explore-dialog" id="detailDialog">
+  <dialog class="explore-dialog" id="detailDialog" aria-labelledby="eventTitle">
     <button class="dialog-close" id="dialogClose" type="button" aria-label="Close"><svg class="icon-close" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
     <div id="dialogContent"></div>
   </dialog>
@@ -97,6 +113,6 @@
     <p>Save places you want to visit and mark them explored when you go. Complete all twelve to reveal one extra stop. Everything stays in this browser.</p>
   </dialog>
 
-  <script src="/explore.js?v=20261227" defer></script>
+  <script type="module" src="/explore.js?v=20261227e"></script>
 </body>
 </html>

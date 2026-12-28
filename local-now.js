@@ -173,7 +173,7 @@ import { uniqueCameraCount } from '/lib/homepage-ranking.js';
       .filter(item => {
         const start = new Date(item?.start || 0).getTime();
         const end = item?.end ? new Date(item.end).getTime() : start + (3 * 60 * 60 * 1000);
-        return Number.isFinite(start) && Number.isFinite(end) && end >= now;
+        return item.status !== 'check-needed' && Date.parse(item.verifiedAt) > now - 36*3600000 && Number.isFinite(start) && Number.isFinite(end) && end > now;
       })
       .sort((a, b) => new Date(a.start || 0) - new Date(b.start || 0));
     const item = items.find(candidate => isTonightEvent(candidate, nowDate)) || items[0];
@@ -412,7 +412,7 @@ import { uniqueCameraCount } from '/lib/homepage-ranking.js';
       fetchJson('/data/traffic-surface.json'),
       fetchJson('/data/go-status.json'),
       fetchJson('/data/local-intelligence.json'),
-      fetchJson('/data/explore-events.json')
+      fetchJson('/data/calendar-highlights.json')
     ]);
     // The page already contains a static traffic fallback. Only replace it
     // when at least one live source answered in time.

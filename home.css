@@ -87,3 +87,6 @@ html[data-theme="dark"]{--navy:#f0f5f8;--ink:#e7edf0;--muted:#a6b1ba;--paper:#10
 }
 
 body.home-page .top-story .top-copy>.kicker:has(+h1),body.home-page .now-card-cat{display:none!important}
+.home-page .explore-band .upcoming-pick{display:block;border-top:2px solid #246397;padding:13px 0 5px}
+.home-page .explore-band .upcoming-pick .kicker{display:block!important;line-height:1.45;margin:0 0 7px}
+.home-page .explore-band .upcoming-pick .pick-hook{display:block!important;margin-top:6px}

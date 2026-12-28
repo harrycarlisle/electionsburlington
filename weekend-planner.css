@@ -177,3 +177,38 @@ html[data-theme="dark"] .event-dialog-actions a:not(.event-dialog-primary){borde
 @media(prefers-reduced-motion:reduce){
   .weekend-page *{scroll-behavior:auto!important;transition:none!important}
 }
+
+/* Keep the date and first listings visible together. */
+.weekend-events-section .section-heading h2 {font-size:30px}
+.weekend-events-grid .visual-card>img,.event-dialog-image {height:auto;object-fit:cover}
+.weekend-events-grid .visual-card>img {aspect-ratio:2.1}
+.weekend-events-grid .visual-card small {font-size:11px;line-height:1.4}
+.weekend-events-grid .visual-card h3 {font-size:23px;line-height:1.12;overflow-wrap:anywhere}
+.weekend-events-grid .visual-card p {font-size:14px;line-height:1.45}
+.weekend-page .event-warning,.weekend-events-grid .visual-card .event-warning {color:#914800;font-weight:700}
+html[data-theme=dark] .weekend-page .event-warning {color:#ffbf80}
+.weekend-page .planner-empty {font-size:16px;line-height:1.5}
+.planner-empty p {margin:0}
+.planner-empty p+p {margin-top:6px}
+.planner-empty a {text-decoration:underline;text-underline-offset:3px}
+.weekend-page .planner-callout[hidden] {display:none!important}
+.weekend-page .plan-card img,.weekend-page .local-card img {min-width:0}
+.event-dialog-copy:first-of-type .event-dialog-kicker {padding-right:48px;line-height:1.4}
+.event-dialog-copy h2 {font-size:clamp(28px,6.3vw,42px);line-height:1.06;overflow-wrap:anywhere}
+.weekend-hero-copy h2 {font-size:clamp(26px,5vw,60px);line-height:1.06;overflow-wrap:anywhere}
+@media(max-width:720px){
+  .weekend-shell {padding-top:22px}
+  .weekend-page .weekend-heading h1 {font-size:clamp(34px,9vw,46px);line-height:1.05}
+  .weekend-events-section {padding-top:12px}
+  .weekend-events-section h2 #weekendDateRange {display:block;font:700 20px/1.16 var(--weekend-serif);letter-spacing:-.02em}
+  .weekend-events-section .section-heading {align-items:center}
+  .weekend-page .planner-empty {padding:15px}
+  .weekend-events-grid .visual-card {display:flex;align-items:center;justify-content:space-between;flex-direction:row-reverse}
+  .weekend-events-grid .visual-card>img {width:82px;height:82px;flex-shrink:0;margin-right:12px;border-radius:8px}
+  .weekend-events-grid .visual-card h3 {font-size:20px}
+  .weekend-events-grid .visual-card>div {padding:13px;min-width:0;flex:1}
+  .weekend-events-grid .visual-card small {font-size:10px;letter-spacing:.06em}
+  .weekend-hero {min-height:360px}
+  .weekend-hero-copy {position:static;padding:18px;margin-top:auto}
+  .weekend-hero {display:flex;flex-direction:column}
+}

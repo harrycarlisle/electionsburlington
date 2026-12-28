@@ -1,0 +1,56 @@
+#main.authority-shell{--accent:#0b598f;max-width:1100px;color:var(--ink);padding:0 0 40px}
+html[data-theme=dark] #main.authority-shell{--navy:#e8f1fb;--ink:#e0e9f5;--accent:#94cef8;--line:#455564;--muted:#b7c8d9;--card:#172a3a;--soft:#21384b}
+#main.authority-shell [hidden]{display:none!important}
+#main.authority-shell a{color:var(--accent);text-underline-offset:.18em}
+#main.authority-shell :is(h1,h2,h3){font-family:Georgia,serif;color:var(--navy);line-height:1.1;letter-spacing:-.03em}
+#main.authority-shell h1{font-size:clamp(33px,4.4vw,52px);margin:0 0 12px}
+#main.authority-shell h2{font-size:29px;margin:0 0 14px}
+#main.authority-shell .intro{line-height:1.5;margin:0 0 22px;font-size:17px}
+.dev-hero{display:grid;grid-template-columns:1.55fr 1fr;align-items:start;gap:30px}
+#main .map-frame{background:var(--card);margin:0;border-radius:12px}
+#main .map-frame figcaption{display:flex;flex-direction:column;gap:5px;padding:11px 14px}
+#main .map-frame button{width:fit-content;font-size:15px;font-weight:700;background:var(--soft);color:var(--accent);border:1px solid var(--line);padding:10px 14px;border-radius:8px;min-height:42px;cursor:pointer}
+#main #devMap{height:clamp(310px,36vw,420px);isolation:isolate}
+#main #devMap .dev-dot{background:#124667;border-radius:100%;border:2px solid white;box-shadow:0 0 0 2px #153a5477}
+#main #devMap a{color:#0b598f}
+#main .recent ul,#main .extra-files ul{list-style:none;margin:0;padding:0}
+#main :is(.recent,.extra-files) li{display:grid;gap:5px;border-top:1px solid var(--line);padding:15px 0}
+#main :is(.recent,.extra-files) li a,#main .dev-card h3 a{text-decoration:none;color:var(--navy);font-size:inherit;font-weight:bold}
+#main :is(.recent,.extra-files,.dev-card h3) a:hover{text-decoration:underline}
+#main .recent li{font-size:19px;line-height:1.3}
+#main :is(.recent,.extra-files) li span,#main .file-date,#main .dev-card small{font:14px/1.4 Arial,sans-serif;color:var(--muted)}
+#main .recent>a{display:inline-block;margin-top:10px;font-weight:600}
+#projects,#questions,.extra-files{margin-top:34px;border-top:1px solid var(--line);padding-top:24px;scroll-margin-top:100px}
+#devFilters{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:14px}
+#devFilters label{display:grid;gap:6px;font-size:14px;font-weight:650;min-width:0}
+#devFilters :is(input,select){appearance:auto;width:100%;min-width:0;box-sizing:border-box;font:16px/1.3 Arial,sans-serif;border:1px solid var(--muted);padding:11px;border-radius:8px;background:var(--card);color:inherit;min-height:46px}
+#devFilters .matches{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-size:14px;margin:-5px 0 8px}
+#resetProjects{color:var(--accent);text-decoration:underline;cursor:pointer;border:none;background:none;font:inherit;min-height:42px;padding:0}
+.project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#main .dev-card{scroll-margin-top:90px;border:1px solid var(--line);background:var(--card);display:flex;flex-direction:column;border-radius:12px;padding:20px;font:16px/1.5 Arial,sans-serif}
+#main .dev-card:target{outline:2px solid var(--accent)}
+#main .dev-card h3{margin:12px 0 8px;font-size:26px}
+#main .dev-tags,#main .dev-sources{display:flex;flex-wrap:wrap;gap:10px 15px;font-size:14px;font-weight:650;align-items:center}
+.dev-tags{justify-content:space-between}
+#main .stage{background:var(--soft);color:var(--accent);padding:4px 10px;border-radius:18px;font-size:13px}
+#main .dev-card[data-stage="Appealed"] .stage{color:#8f3408;background:#ffecd9}
+#main .dev-card[data-stage="Approved"] .stage{color:#11563b;background:#def4e8}
+#main .dev-card p{margin:0 0 12px}
+#main .dev-card .street{margin:0 0 5px;font-weight:600}
+#main .dev-sources{margin-top:auto;padding-top:14px;border-top:1px solid var(--line)}
+#main .dev-card small{margin-top:8px;font-size:13px}
+#questions{max-width:770px;line-height:1.5}
+#questions details{border-bottom:1px solid var(--line)}
+#questions summary{padding:14px 0;cursor:pointer;font-weight:700}
+#questions p{margin:15px 0}
+@media(max-width:740px){
+ .dev-hero,.project-grid{grid-template-columns:1fr;gap:18px}
+ #devFilters{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ #devFilters label:first-child{grid-column:1/-1}
+ #main .dev-card{padding:15px}
+ #main .recent li{padding:10px 0;font-size:17px}
+ #main .recent>a{margin-top:5px}
+ #main.authority-shell h2{font-size:25px}
+ #main.authority-shell .intro{font-size:16px}
+}
+@media(max-width:355px){#devFilters{grid-template-columns:1fr}}

@@ -31,8 +31,11 @@ if (events.events.some(event => /dining al fresco/i.test(event.title))) {
   fail('past or unsourced Dining Al Fresco should not be added as upcoming');
 }
 
-const leaf = events.events.filter(event => event.slug);
-if (leaf.length < 10) fail('not enough event leaf slugs');
+const leaf = [...events.events,...pastEvents.events].filter(event => event.slug);
+if (leaf.length < 10) fail('lost historical event pages');
+for (const e of events.events.filter(e=>e.url)) {
+  if (!/^\/events\/[a-z0-9-]+\/$/.test(e.url) || !existsSync(join(process.cwd(),e.url,'index.html'))) fail('missing calendar guide '+e.url);
+}
 leaf.forEach(event => {
   const path = join(process.cwd(), 'events', event.slug, 'index.html');
   if (!existsSync(path)) fail('missing leaf page ' + event.slug);

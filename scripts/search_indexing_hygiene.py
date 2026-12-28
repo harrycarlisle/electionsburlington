@@ -28,6 +28,9 @@ STATIC_CANONICAL_PATHS = [
     "/news/",
     "/explore/",
     "/explore/weekend/",
+    "/neighbourhoods/",
+    "/neighbourhoods/aldershot/",
+    "/neighbourhoods/downtown/",
     "/elections/",
     "/elections/compare/",
     "/elections/ward/",
@@ -493,7 +496,8 @@ def build_sitemap(stories: list[dict]) -> None:
         rows.append({"path": "/" + page.parent.relative_to(ROOT).as_posix() + "/"})
     rows.extend({"path": row["path"], "lastmod": row.get("modified") or row.get("published")} for row in stories)
     for event in sorted((ROOT / "events").glob("*/index.html")):
-        rows.append({"path": f"/events/{event.parent.name}/"})
+        if "noindex" not in event.read_text():
+            rows.append({"path": f"/events/{event.parent.name}/"})
     seen = set()
     unique = []
     for row in rows:

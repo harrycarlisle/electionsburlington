@@ -27,7 +27,10 @@
       title:'Burlington in ' + year, url:'/news/' + year + '/', section:'News', keywords:'stories archive ' + year
     })),
     {title:'Explore Burlington',url:'/explore/',section:'Explore',keywords:'this weekend bored passport calendar places free farmers market date night things to do'},
-    {title:'Burlington Farmers Market',url:'/events/burlington-farmers-market/',section:'Events',keywords:'farmers market lions club wednesday friday saturday evening burlington centre'},
+    {title:'Search the events calendar',url:'/explore/?view=all',section:'Explore',keywords:'events this month tomorrow music family shows library concerts skating festival market today'},
+    {title:'Burlington neighbourhoods',url:'/neighbourhoods/',section:'Neighbourhoods',keywords:'planning map street construction'},
+    {title:'Aldershot neighbourhood guide',url:'/neighbourhoods/aldershot/',section:'Neighbourhoods',keywords:'Plains Road King Road station district'},
+    {title:'Downtown Burlington neighbourhood guide',url:'/neighbourhoods/downtown/',section:'Neighbourhoods',keywords:'Lakeshore waterfront downtown guide'},
     {title:'Burlington food passport',url:'/food-passport/',section:'Food',keywords:'best food tacos burger sandwich banh mi coffee restaurants passport'},
     {title:'Burlington 2026 Election Guide',url:'/elections/',section:'Election',keywords:'vote mayor candidates ward ballot'},
     {title:'Burlington sports',url:'/sports/',section:'Sports',keywords:'soccer hockey lacrosse ultimate ringette golf'},
@@ -68,6 +71,9 @@
     if (/^(parking|overnight parking)$/.test(q)) return '/parking/';
     if (/^(beach|swim)$/.test(q)) return '/beach/';
     if (/^(tax|taxes|property tax)$/.test(q)) return '/taxes/';
+    if (/^(events|calendar|upcoming events)$/.test(q)) return '/explore/?view=all';
+    if (/^(events today|today|tonight)$/.test(q)) return '/explore/?view=today';
+    if (/^(events tomorrow|tomorrow)$/.test(q)) return '/explore/?view=tomorrow';
     if (/^(development|being built)$/.test(q)) return '/development/';
     if (/^(schools|school)$/.test(q)) return '/stories/back-to-school-2026/';
     if (/^(crime)$/.test(q)) return '/stories/how-bad-is-burlington-crime/';

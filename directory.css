@@ -1,0 +1,19 @@
+.directory{max-width:760px;margin:clamp(24px,4vw,54px) auto 70px;line-height:1.55;overflow-wrap:anywhere}
+.directory h1,.directory h2{font-family:Georgia,serif;line-height:1.12;letter-spacing:-.025em}
+.directory h1{font-size:clamp(34px,5vw,52px)}
+.directory h2{font-size:27px;margin:30px 0 12px}
+.directory h3{font-size:18px;margin:0}
+.directory a{color:#155e9f;text-decoration-thickness:1px;text-underline-offset:3px}
+.directory-intro{font-size:clamp(17px,2.7vw,20px);line-height:1.5;max-width:65ch}
+.directory article,.directory details,.slot{padding:15px 0;border-top:1px solid var(--line);scroll-margin-top:100px}
+.directory article p,.directory details p{margin:4px 0 0}
+.directory summary{cursor:pointer;font-weight:700}
+.directory figure{margin:24px 0}
+.directory img{display:block;width:100%;aspect-ratio:16/9;border-radius:12px;object-fit:cover}
+.directory figcaption{font-size:14px;margin-top:6px;color:var(--muted)}
+.directory figcaption small{display:block}
+.slot strong{display:block}
+.directory .hub-links{margin:26px 0}
+html[data-theme=dark] .directory,html[data-theme=dark] .directory :is(h1,h2,p,figcaption){color:#e4eff7}
+html[data-theme=dark] .directory a{color:#93cfff}
+html[data-theme=dark] .directory .hub-links a{background:#132536}

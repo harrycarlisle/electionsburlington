@@ -1,3 +1,6 @@
+import {dateKey,weekendDays,available,inRange,selectEvents,detailLink,
+  checkedOn,requiresCheck,loadExplore} from './lib/explore-calendar.js';
+
 (() => {
   'use strict';
 
@@ -31,36 +34,6 @@
     return `https://www.google.com/maps/search/?${params.toString()}`;
   }
 
-  function dateKey(date) {
-    const parts = new Intl.DateTimeFormat('en-CA', {
-      timeZone: TIME_ZONE,
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit'
-    }).formatToParts(date).reduce((result, part) => {
-      result[part.type] = part.value;
-      return result;
-    }, {});
-    return `${parts.year}-${parts.month}-${parts.day}`;
-  }
-
-  function shiftKey(key, days) {
-    const [year, month, day] = key.split('-').map(Number);
-    const date = new Date(Date.UTC(year, month - 1, day + days, 12));
-    return date.toISOString().slice(0, 10);
-  }
-
-  function weekday(key) {
-    return new Date(`${key}T12:00:00Z`).getUTCDay();
-  }
-
-  function weekendDays(today) {
-    const day = weekday(today);
-    const start = day === 0 || day === 6 ? today : shiftKey(today, (5 - day + 7) % 7);
-    const count = day === 0 ? 1 : day === 6 ? 2 : 3;
-    return Array.from({ length: count }, (_, index) => shiftKey(start, index));
-  }
-
   function dayLabel(key, compact = false) {
     return new Intl.DateTimeFormat('en-CA', {
       timeZone: 'UTC',
@@ -71,16 +44,18 @@
   }
 
   function isLiveOn(event, key, today) {
-    const start = String(event.start || '').slice(0, 10);
-    const end = String(event.end || event.start || '').slice(0, 10);
-    if (!start || start > key || end < key) return false;
-    if (key === today && event.end && new Date(event.end).getTime() <= Date.now()) return false;
-    return true;
+    if (key === today && Date.parse(event.end) <= Date.now()) return false;
+    return key >= today && inRange(event,[key,key]);
   }
 
+  let weekendPicks = new Set();
   function eventScore(event) {
     const local = String(event.scope || event.city || '').toLowerCase() === 'burlington' ? 4 : 0;
-    return Number(event.weight || 0) + local;
+    return Number(event.weight || 0) + local + (weekendPicks.has(event.id) ? 12 : 0) - (requiresCheck(event) ? 30 : 0);
+  }
+
+  function eventAddress(event) {
+    return event.city && !event.location.includes(event.city) ? event.location+', '+event.city : event.location;
   }
 
   function eventArea(event) {
@@ -115,13 +90,14 @@
 
   function mapQuery(stop) {
     if (stop.kind === 'food') return stop.item.address;
-    if (stop.kind === 'event') return stop.item.location;
+    if (stop.kind === 'event') return eventAddress(stop.item);
     return `${stop.item.title}, Burlington, Ontario`;
   }
 
   function mapsUrl(stops) {
     const queries = stops.map(mapQuery).filter(Boolean);
-    if (queries.length < 2) return 'https://www.google.com/maps/search/?api=1&query=Burlington%2C%20Ontario';
+    if (queries.length === 1) return mapsSearchUrl(queries[0]);
+    if (!queries.length) return 'https://www.google.com/maps/search/?api=1&query=Burlington%2C%20Ontario';
     const params = new URLSearchParams({
       api: '1',
       travelmode: 'driving',
@@ -148,10 +124,13 @@
   }
 
   function stopAlt(stop) {
+    if (!stop.item.image) return '';
     return stop.item.imageAlt || `${stop.item.title} in the Burlington weekend plan`;
   }
 
-  function buildPlan(primary, places, bonus, foods) {
+  function buildPlan(primary, places, bonus, foods, day) {
+    const hour = value => Number(new Intl.DateTimeFormat('en-CA',{timeZone:TIME_ZONE,hour:'numeric',hourCycle:'h23'}).format(value));
+    const nowHour = day === dateKey() ? hour(Date.now()) : 0;
     const area = primary ? eventArea(primary) : 'downtown';
     const breakfast = foodFor(foods, 'morning', area);
     const usedFood = new Set(breakfast ? [breakfast.id] : []);
@@ -159,12 +138,14 @@
     const place = placeForArea(places, bonus, area);
     const secondaryPlace = placeForArea(places, bonus, area, 1);
     const stops = [];
-    if (breakfast) stops.push({ kind: 'food', item: breakfast, label: 'Start · breakfast' });
-    if (primary) stops.push({ kind: 'event', item: primary, label: `Main event · ${primary.category}` });
-    else if (place) stops.push({ kind: 'place', item: place, label: 'Main stop · explore' });
-    if (primary && place) stops.push({ kind: 'place', item: place, label: 'Then · wander' });
-    else if (secondaryPlace) stops.push({ kind: 'place', item: secondaryPlace, label: 'Then · wander' });
-    if (dinner) stops.push({ kind: 'food', item: dinner, label: 'Finish · eat here' });
+    const eventStop = primary && {kind:'event',item:primary,label:primary.category || 'Event'};
+    const evening = primary && dateKey(primary.start) === day && hour(Date.parse(primary.start)) >= 17;
+    if (breakfast && nowHour < 10) stops.push({kind:'food',item:breakfast,label:'Breakfast'});
+    if (eventStop && !evening) stops.push(eventStop);
+    if (place && (nowHour < 17 || !primary)) stops.push({kind:'place',item:place,label:'Local stop'});
+    if (!primary && secondaryPlace && secondaryPlace !== place) stops.push({kind:'place',item:secondaryPlace,label:'Explore'});
+    if (dinner && nowHour < 20) stops.push({kind:'food',item:dinner,label:'Dinner'});
+    if (eventStop && evening) stops.push(eventStop);
     return stops;
   }
 
@@ -182,11 +163,11 @@
   function renderHero(primary, day, fallbackPlace) {
     const item = primary || fallbackPlace;
     const kind = primary ? `${primary.category} · ${primary.scope || primary.city || 'Burlington'}` : 'A Burlington day';
-    const detail = primary ? (primary.location || primary.dateLabel) : 'A local stop worth the detour';
+    const detail = primary ? [primary.dateLabel,primary.venue || primary.location].join(' · ') : fallbackPlace?.copy || '';
     const url = primary ? eventDeepLink(primary) : safeUrl(fallbackPlace?.url, '/explore/');
     const eventAttribute = primary ? ` data-event-id="${escapeHtml(primary.id)}"` : '';
     $('#weekendHero').innerHTML = `
-      <img src="${escapeHtml(imagePath(item?.image))}" alt="${escapeHtml(item?.imageAlt || item?.title || 'Burlington weekend plan')}" width="1600" height="900">
+      <img src="${escapeHtml(imagePath(item?.image))}" alt="${escapeHtml(item?.imageAlt || '')}" width="1600" height="900">
       <div class="weekend-hero-shade"></div>
       <div class="weekend-hero-copy">
         <span>${escapeHtml(dayLabel(day))} · ${escapeHtml(kind)}</span>
@@ -212,14 +193,26 @@
     $('#routeMap').href = mapsUrl(stops);
   }
 
-  function eventCard(event, selectedDay, today) {
-    const isSelectedDay = isLiveOn(event, selectedDay, today);
-    const label = isSelectedDay ? event.category : `Coming up · ${event.category}`;
+  function eventCard(event) {
+    const label = [event.category,event.isFree === true && 'Free',event.familyFriendly === true && 'Family-friendly'].filter(Boolean).join(' · ');
     return `
-      <a class="visual-card" href="${escapeHtml(eventDeepLink(event))}" data-event-id="${escapeHtml(event.id)}">
-        <img src="${escapeHtml(imagePath(event.image))}" alt="${escapeHtml(event.imageAlt || event.title)}" loading="lazy" width="800" height="500">
-        <div><small>${escapeHtml(label)}</small><h3>${escapeHtml(event.title)}</h3><p>${escapeHtml(event.dateLabel)}</p><p class="visual-card-place"><span aria-hidden="true">⌖</span> ${escapeHtml(event.location || event.venue || '')}</p></div>
+      <a class="visual-card" href="${escapeHtml(eventDeepLink(event))}" data-event-id="${escapeHtml(event.id)}" aria-haspopup="dialog">
+        ${event.image ? `<img src="${escapeHtml(imagePath(event.image))}" alt="${escapeHtml(event.imageAlt || '')}" loading="lazy" width="800" height="500">` : ''}
+        <div>
+          <small>${escapeHtml(label)}</small>
+          <h3>${escapeHtml(event.title)}</h3>
+          <p>${escapeHtml(event.dateLabel)}</p>
+          <p class="visual-card-place">${escapeHtml(event.venue || event.location)}</p>
+          ${requiresCheck(event) ? '<p class="event-warning">Confirm with organizer</p>' : ''}
+        </div>
       </a>`;
+  }
+
+  function emptyWeekend(failed = false) {
+    return `<div class="planner-empty">
+      <p>${failed ? 'Weekend listings could not load.' : 'No verified events left for these dates.'}</p>
+      <p>Start with <a href="/stories/why-brant-street-pier-turns-red/">the lights at Brant Street Pier</a>, try a meal from the <a href="/food-passport/">Food Passport</a> or <a href="/explore/?view=next-30">look ahead 30 days</a>.</p>
+    </div>`;
   }
 
   function renderWeekendEvents(events, days, today) {
@@ -228,8 +221,8 @@
       .sort((a, b) => new Date(a.start) - new Date(b.start) || eventScore(b) - eventScore(a));
     const host = $('#weekendEvents');
     host.innerHTML = rows.length
-      ? rows.map(event => eventCard(event, days[0], today)).join('')
-      : '<p class="planner-empty">No verified events are listed for this weekend yet. Check the full Explore calendar for what is coming next.</p>';
+      ? rows.map(eventCard).join('')
+      : emptyWeekend();
     $('#weekendDateRange').textContent = days.length > 1
       ? `${dayLabel(days[0], true)} to ${dayLabel(days[days.length - 1], true)}`
       : dayLabel(days[0]);
@@ -263,9 +256,9 @@
   }
 
   function openEventModal(event, { updateUrl = true, opener = null } = {}) {
-    if (!event) return;
+    if (!available(event)) return;
     const host = eventModal();
-    const address = event.location || event.venue || `${event.city || 'Burlington'}, Ontario`;
+    const address = eventAddress(event);
     const source = safeUrl(event.source, '#');
     const bring = Array.isArray(event.bring) ? event.bring.filter(Boolean) : [];
     const openerId = opener?.id || (opener ? `event-opener-${event.id}` : '');
@@ -276,7 +269,7 @@
       <button class="event-modal-backdrop" type="button" data-event-close aria-label="Close event details"></button>
       <section class="event-dialog" role="dialog" aria-modal="true" aria-labelledby="eventDialogTitle" tabindex="-1">
         <button class="event-dialog-close" type="button" data-event-close aria-label="Close event details"><span aria-hidden="true">×</span></button>
-        <img class="event-dialog-image" src="${escapeHtml(imagePath(event.image))}" alt="${escapeHtml(event.imageAlt || event.title)}" width="1200" height="675">
+        ${event.image ? `<img class="event-dialog-image" src="${escapeHtml(imagePath(event.image))}" alt="${escapeHtml(event.imageAlt || '')}" width="1200" height="675">` : ''}
         <div class="event-dialog-copy">
           <p class="event-dialog-kicker">${escapeHtml(event.category || 'Event')}${event.scope || event.city ? ` · ${escapeHtml(event.scope || event.city)}` : ''}</p>
           <h2 id="eventDialogTitle">${escapeHtml(event.title)}</h2>
@@ -284,20 +277,26 @@
           <a class="event-dialog-address" href="${escapeHtml(mapsSearchUrl(address))}" target="_blank" rel="noopener" aria-label="Open ${escapeHtml(address)} in Google Maps">
             <span aria-hidden="true">⌖</span>${escapeHtml(address)}<b aria-hidden="true">↗</b>
           </a>
+          ${requiresCheck(event) ? '<p class="event-warning">Confirm the date and time with the organizer before heading out.</p>' : ''}
+          ${event.price || event.isFree === true ? `<p class="event-dialog-details"><strong>Admission</strong> · ${escapeHtml(event.price || 'Free')}</p>` : ''}
+          ${event.age ? `<p class="event-dialog-details"><strong>Audience</strong> · ${escapeHtml(event.age)}</p>` : ''}
+          ${event.booking && !event.details?.includes(event.booking) ? `<p class="event-dialog-details">${escapeHtml(event.booking)}</p>` : ''}
+          ${event.parking ? `<p class="event-dialog-details"><strong>Parking</strong> · ${escapeHtml(event.parking)}</p>` : ''}
           ${event.details || event.summary ? `<p class="event-dialog-details">${escapeHtml(event.details || event.summary)}</p>` : ''}
           ${bring.length ? `<div class="event-dialog-bring"><h3>What to bring</h3><ul>${bring.map(item => `<li>${escapeHtml(item)}</li>`).join('')}</ul></div>` : ''}
           <div class="event-dialog-actions">
             ${source !== '#' ? `<a class="event-dialog-primary" href="${escapeHtml(source)}" target="_blank" rel="noopener">Check official details <span aria-hidden="true">↗</span></a>` : ''}
             <a class="event-dialog-map" href="${escapeHtml(mapsSearchUrl(address))}" target="_blank" rel="noopener">Open in Google Maps</a>
           </div>
-          ${event.sourceName ? `<p class="event-dialog-source">Source: ${escapeHtml(event.sourceName)}${event.verifiedAt ? `. Checked ${escapeHtml(new Intl.DateTimeFormat('en-CA', { month: 'long', day: 'numeric', year: 'numeric', timeZone: TIME_ZONE }).format(new Date(event.verifiedAt)))}` : ''}.</p>` : ''}
+          <p class="event-dialog-source">${escapeHtml(event.sourceName || 'Organizer')}${checkedOn(event) ? ' · Checked '+escapeHtml(checkedOn(event)) : ''}</p>
+          ${detailLink(event) ? `<a href="${escapeHtml(detailLink(event))}">Read the event guide</a>` : ''}
         </div>
       </section>`;
     host.hidden = false;
     document.body.classList.add('event-modal-open');
     host.querySelectorAll('[data-event-close]').forEach(button => button.addEventListener('click', () => closeEventModal()));
     host.querySelector('.event-dialog-image')?.addEventListener('error', imageEvent => {
-      imageEvent.currentTarget.src = FALLBACK_IMAGE;
+      imageEvent.currentTarget.remove();
     }, { once: true });
     if (updateUrl) {
       const url = new URL(location.href);
@@ -309,7 +308,7 @@
 
   function bindEventOpeners(events) {
     const byId = new Map(events.map(event => [String(event.id), event]));
-    document.querySelectorAll('[data-event-id]').forEach(opener => {
+    document.querySelectorAll('a[data-event-id]').forEach(opener => {
       if (opener.dataset.eventBound === 'true') return;
       opener.dataset.eventBound = 'true';
       opener.addEventListener('click', clickEvent => {
@@ -319,18 +318,6 @@
         openEventModal(event, { opener });
       });
     });
-  }
-
-  function renderMore(events, primary, selectedDay, weekend, today) {
-    const weekendSet = new Set(weekend);
-    const thisWeekend = events.filter(event => event.id !== primary?.id && [...weekendSet].some(day => isLiveOn(event, day, today)));
-    const upcoming = events
-      .filter(event => event.id !== primary?.id && String(event.start || '').slice(0, 10) > weekend[weekend.length - 1])
-      .sort((a, b) => new Date(a.start) - new Date(b.start));
-    const picks = [...thisWeekend, ...upcoming].filter((event, index, all) => all.findIndex(item => item.id === event.id) === index).slice(0, 4);
-    $('#moreEvents').innerHTML = picks.length
-      ? picks.map(event => eventCard(event, selectedDay, today)).join('')
-      : '<p class="planner-empty">No other verified listings yet.</p>';
   }
 
   function renderLocal(places, bonus, usedPlace) {
@@ -344,26 +331,23 @@
       </a>`).join('');
   }
 
-  function installImageFallbacks() {
-    document.querySelectorAll('.weekend-shell img').forEach(image => {
-      image.addEventListener('error', () => {
-        if (image.src.endsWith(FALLBACK_IMAGE)) return;
-        image.src = FALLBACK_IMAGE;
-      }, { once: true });
-    });
-  }
-
   async function init() {
-    const [eventData, placeData, foodData] = await Promise.all([
-      fetch('/data/explore-events.json', { cache: 'no-store' }).then(response => response.json()),
-      fetch('/data/explore-places.json', { cache: 'no-store' }).then(response => response.json()),
-      fetch('/data/explore-food.json', { cache: 'no-store' }).then(response => response.json())
+    document.addEventListener('error', event => {
+      const image = event.target;
+      if (!(image instanceof HTMLImageElement) || !image.closest('.weekend-shell')) return;
+      if (image.closest('.visual-card') || image.src.endsWith(FALLBACK_IMAGE)) image.remove();
+      else { image.alt = ''; image.src = FALLBACK_IMAGE; }
+    },true);
+    const [eventData, placeData, foodData, chosen] = await Promise.all([
+      loadExplore('events'),loadExplore('places'),loadExplore('food'),
+      fetch('/data/weekend-picks.json',{cache:'no-cache',signal:AbortSignal.timeout?.(3200)}).then(r=>r.ok?r.json():null).catch(()=>null)
     ]);
-    const events = eventData.events || [];
-    const places = placeData.places || [];
-    const foods = foodData.spots || [];
-    const today = dateKey(new Date());
-    const days = weekendDays(today);
+    weekendPicks=new Set((chosen?.picks||[]).map(item=>item.id));
+    let events = selectEvents(Array.isArray(eventData?.events) ? eventData.events : []);
+    const places = placeData?.places || [];
+    const foods = foodData?.spots || [];
+    let today = dateKey(new Date());
+    let days = weekendDays(today);
     let requestedEvent = new URLSearchParams(location.search).get('event') || '';
     const requestedRow = events.find(event => event.id === requestedEvent);
     let selected = days.find(day => requestedRow && isLiveOn(requestedRow, day, today)) || days[0];
@@ -375,23 +359,26 @@
         .filter(event => isLiveOn(event, day, today))
         .sort((a, b) => eventScore(b) - eventScore(a) || new Date(a.start) - new Date(b.start));
       const primary = currentEvents.find(event => event.id === requestedEvent) || currentEvents[0] || null;
-      const fallbackPlace = placeForArea(places, placeData.bonus, 'downtown');
-      const plan = buildPlan(primary, places, placeData.bonus, foods);
+      const fallbackPlace = placeForArea(places, placeData?.bonus, 'downtown');
+      const plan = buildPlan(primary, places, placeData?.bonus, foods, day);
       renderTabs(days, selected, nextDay => {
         requestedEvent = '';
         renderPlanner(nextDay);
       });
       renderHero(primary, selected, fallbackPlace);
       renderRoute(plan);
-      renderLocal(places, placeData.bonus, plan.find(stop => stop.kind === 'place')?.item);
+      renderLocal(places, placeData?.bonus, plan.find(stop => stop.kind === 'place')?.item);
       bindEventOpeners(events);
-      installImageFallbacks();
       plannerRendered = true;
     }
 
     function setPlannerOpen(open, { updateUrl = true, scroll = false } = {}) {
       const panel = $('#plannerPanel');
       const toggle = $('#plannerToggle');
+      if (!places.length) {
+        $('.planner-callout').hidden = true;
+        return;
+      }
       if (open && !plannerRendered) renderPlanner(selected);
       panel.hidden = !open;
       toggle.setAttribute('aria-expanded', String(open));
@@ -408,8 +395,9 @@
     }
 
     renderWeekendEvents(events, days, today);
+    if (!Array.isArray(eventData?.events)) $('#weekendEvents').innerHTML = emptyWeekend(true);
     bindEventOpeners(events);
-    installImageFallbacks();
+    if (!places.length) $('.planner-callout').hidden = true;
     $('#plannerToggle').addEventListener('click', () => {
       setPlannerOpen($('#plannerPanel').hidden, { scroll: $('#plannerPanel').hidden });
     });
@@ -423,13 +411,41 @@
       if (row) openEventModal(row, { updateUrl: false });
       else closeEventModal({ updateUrl: false });
     });
+    const update = () => {
+      if (document.hidden) return;
+      const now = dateKey();
+      if (now === today && events.every(event => available(event))) return;
+      today = now;
+      days = weekendDays(today);
+      events = selectEvents(events);
+      if (!days.includes(selected)) selected = days[0];
+      renderWeekendEvents(events, days, today);
+      if (!Array.isArray(eventData?.events)) $('#weekendEvents').innerHTML = emptyWeekend(true);
+      bindEventOpeners(events);
+      if (plannerRendered) renderPlanner(selected);
+      const modal = $('#eventModal');
+      if (modal && !modal.hidden && !events.some(event => event.id === modal.dataset.eventId)) closeEventModal();
+    };
+    setInterval(update,60000);
+    document.addEventListener('visibilitychange', update);
     document.addEventListener('keydown', keyboardEvent => {
+      if (keyboardEvent.key === 'Tab' && !eventModal().hidden) {
+        const stops = [...eventModal().querySelectorAll('.event-dialog a,.event-dialog button')];
+        const first = stops[0], last = stops.at(-1);
+        if (keyboardEvent.shiftKey && [first,$('.event-dialog')].includes(document.activeElement)) {
+          keyboardEvent.preventDefault();
+          last?.focus();
+        } else if (!keyboardEvent.shiftKey && document.activeElement === last) {
+          keyboardEvent.preventDefault();
+          first?.focus();
+        }
+      }
       if (keyboardEvent.key === 'Escape' && !eventModal().hidden) closeEventModal();
     });
   }
 
   init().catch(() => {
     const host = $('#weekendEvents') || $('#planRoute');
-    if (host) host.innerHTML = '<p class="planner-empty">The current listings could not load. Try again shortly.</p>';
+    if (host) host.innerHTML = emptyWeekend(true);
   });
 })();

@@ -1,3 +1,6 @@
+import {dateKey,shiftKey,dayLabel,dateRange,available,inRange,selectEvents,detailLink,
+  checkedOn,requiresCheck,loadExplore} from './lib/explore-calendar.js';
+
 (() => {
   const qs = selector => document.querySelector(selector);
   const esc = value => String(value ?? '').replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
@@ -5,16 +8,7 @@
   const storage = {
     done: 'burlington-news-passport',
     want: 'burlington-news-passport-want',
-    events: 'burlington-news-explore-saved',
-    bored: 'burlington-news-bored-prefs'
-  };
-  const readObject = key => {
-    try { return JSON.parse(localStorage.getItem(key) || '{}'); }
-    catch (_) { return {}; }
-  };
-  const writeObject = (key, value) => {
-    try { localStorage.setItem(key, JSON.stringify(value)); }
-    catch (_) {}
+    events: 'burlington-news-explore-saved'
   };
   const readSet = key => {
     try { return new Set(JSON.parse(localStorage.getItem(key) || '[]')); }
@@ -23,10 +17,6 @@
   const writeSet = (key, set) => {
     try { localStorage.setItem(key, JSON.stringify([...set])); }
     catch (_) {}
-  };
-  const dayKey = value => {
-    const date = new Date(value);
-    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
   };
   const categoryIcon = value => {
     const type = String(value || '').toLowerCase();
@@ -45,17 +35,12 @@
   const mapsSearchUrl = query => `https://www.google.com/maps/search/?${new URLSearchParams({api:'1',query:String(query || 'Burlington, Ontario')})}`;
   const categoryArt = (item, className) => `<div class="${className} category-art category-${esc(String(item.category || item.visualText || 'local').toLowerCase().replace(/[^a-z]+/g,'-'))}"><span class="category-art-icon">${categoryIcon(item.category || item.visualText)}</span><span class="category-art-label">${esc(item.visualText || item.category || 'Local')}</span></div>`;
   const imageMarkup = (item, className) => item.image
-    ? `<div class="${className}"><img src="${esc(imageSrc(item.image))}" alt="${esc(item.imageAlt || '')}" loading="lazy" onerror="this.hidden=true;this.parentElement.classList.add('category-art')">${item.credit && !item.illustration && !/^Burlington News/i.test(item.credit) ? `<span class="image-credit">${esc(item.credit)}</span>` : ''}</div>`
+    ? `<div class="${className}"><img src="${esc(imageSrc(item.image))}" alt="${esc(item.imageAlt || '')}" loading="lazy">${item.credit && !item.illustration && !/^Burlington News/i.test(item.credit) ? `<span class="image-credit">${esc(item.credit)}</span>` : ''}</div>`
     : categoryArt(item, className);
   const addToVisual = (markup, content) => markup.replace(/^(<div class="[^"]+">)/, `$1${content}`);
 
   let events = [];
-  let ideas = [];
-  let places = [];
-  let bonus = null;
-  let selectedDate = dayKey(new Date());
-  let calendarMode = 'next-7';
-  let showAll = false;
+  let places = [], bonus = null;
   const done = readSet(storage.done);
   const wanted = readSet(storage.want);
   const savedEvents = readSet(storage.events);
@@ -74,130 +59,122 @@
     if (!upcoming) paintSavedEvents();
   }
 
-  function weekDates(anchor = new Date()) {
-    const start = new Date(anchor);
-    start.setHours(12,0,0,0);
-    if (calendarMode === 'week') {
-      const mondayOffset = (start.getDay() + 6) % 7;
-      start.setDate(start.getDate() - mondayOffset);
-    }
-    return Array.from({length:7}, (_, index) => {
-      const date = new Date(start);
-      date.setDate(start.getDate() + index);
-      return date;
-    });
-  }
+  const params = new URLSearchParams(location.search);
+  const query = qs('#eventQuery'), free = qs('#eventFree'), family = qs('#eventFamily'), view = qs('#calendarView');
+  const category = qs('#eventCategory');
+  const choices = [...view.options].map(option => option.value).filter(mode => mode !== 'picked');
+  const defaultMode = params.has('category') || params.has('q') || params.has('free') || params.has('family') ? 'all' : 'next-7';
+  let calendarMode = choices.includes(params.get('view')) ? params.get('view') : defaultMode;
+  const requestedDay = params.get('day') || '';
+  if (/^\d{4}-\d\d-\d\d$/.test(requestedDay) && requestedDay >= dateKey() && requestedDay <= shiftKey(dateKey(),6) && dateKey(requestedDay+'T12:00:00Z') === requestedDay) calendarMode = requestedDay;
+  query.value = (params.get('q') || '').slice(0,120);
+  free.checked = params.get('free') === '1';
+  family.checked = params.get('family') === '1';
+  const pageSize = 8;
+  let limit = pageSize;
+  let failed = false;
 
-  function paintWeek() {
-    const days = weekDates();
-    qs('#weekStrip').innerHTML = days.map(date => {
-      const key = dayKey(date);
-      const hasEvent = events.some(event => dayKey(event.start) === key || (new Date(event.start) <= date && new Date(event.end) >= date));
-      return `<button class="day-button ${selectedDate === key ? 'is-selected' : ''} ${hasEvent ? 'has-event' : ''}" type="button" data-week-date="${key}" aria-label="Show events for ${date.toLocaleDateString('en-CA',{weekday:'long',month:'long',day:'numeric'})}"><span>${date.toLocaleDateString('en-CA',{weekday:'short'})}</span><strong>${date.toLocaleDateString('en-CA',{month:'short',day:'numeric'})}</strong></button>`;
+  function paintWeek(candidates, today) {
+    const strip = qs('#weekStrip');
+    strip.hidden = ['all','weekend','next-30'].includes(calendarMode);
+    if (strip.hidden) return;
+    const days = Array.from({length:7},(_,index) => shiftKey(today,index));
+    const [first,last] = dateRange(calendarMode,today);
+    const focusDate = document.activeElement?.dataset.weekDate;
+    strip.innerHTML = days.map(key => {
+      const selected = key === first && first === last;
+      const count = candidates.filter(event => inRange(event,[key,key])).length;
+      return `<button class="day-button ${selected ? 'is-selected' : ''} ${count ? 'has-event' : ''}" type="button" data-week-date="${key}" aria-pressed="${selected}" aria-label="${dayLabel(key)}, ${count} ${count === 1 ? 'event' : 'events'}"><span>${dayLabel(key,{weekday:'short'})}</span><strong>${parseInt(key.slice(-2),10)}</strong></button>`;
     }).join('');
-    qs('#weekStrip').setAttribute('aria-label',`Week of ${days[0].toLocaleDateString('en-CA',{month:'long',day:'numeric',year:'numeric'})}`);
-  }
-
-  function paintMonth(offset = calendarMode === 'next-month' ? 1 : 0) {
-    const first = new Date();
-    first.setMonth(first.getMonth() + offset);
-    first.setDate(1);
-    first.setHours(12,0,0,0);
-    const weekdayLabels = ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(day => `<span class="month-weekday">${day}</span>`).join('');
-    const leading = (first.getDay() + 6) % 7;
-    const daysInMonth = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
-    const cells = Array.from({length:leading}, () => '<span class="month-blank" aria-hidden="true"></span>');
-    for (let number = 1; number <= daysInMonth; number += 1) {
-      const date = new Date(first.getFullYear(), first.getMonth(), number, 12);
-      const key = dayKey(date);
-      const hasEvent = events.some(event => dayKey(event.start) === key || (dayKey(event.start) < key && dayKey(event.end) >= key));
-      cells.push(`<button class="month-day ${hasEvent ? 'has-event' : ''} ${selectedDate === key ? 'is-selected' : ''}" type="button" data-date="${key}" aria-label="${date.toLocaleDateString('en-CA',{weekday:'long',month:'long',day:'numeric'})}${hasEvent ? ', has events' : ''}">${number}</button>`);
-    }
-    qs('#monthCalendar').innerHTML = `<h3 class="month-label">${first.toLocaleDateString('en-CA',{month:'long',year:'numeric'})}</h3><div class="month-grid">${weekdayLabels}${cells.join('')}</div>`;
-  }
-
-  const atStartOfDay = value => { const date = new Date(value); date.setHours(0,0,0,0); return date; };
-  const atEndOfDay = value => { const date = new Date(value); date.setHours(23,59,59,999); return date; };
-  const overlaps = (event, start, end) => new Date(event.end) >= start && new Date(event.start) <= end;
-
-  function visibleEvents() {
-    const today = atStartOfDay(new Date());
-    const future = events.filter(event => new Date(event.end) >= today).sort((a,b) => new Date(a.start) - new Date(b.start));
-    if (showAll) return future;
-    let start = calendarMode === 'today' ? atStartOfDay(new Date(`${selectedDate}T12:00:00`)) : today;
-    let end = atEndOfDay(start);
-    if (calendarMode === 'week' || calendarMode === 'next-7') {
-      start = today;
-      end = atEndOfDay(new Date(today.getFullYear(), today.getMonth(), today.getDate() + 6));
-    }
-    if (calendarMode === 'weekend') {
-      const day = today.getDay();
-      const toSaturday = (6 - day + 7) % 7;
-      start = atStartOfDay(new Date(today.getFullYear(), today.getMonth(), today.getDate() + toSaturday));
-      end = atEndOfDay(new Date(start.getFullYear(), start.getMonth(), start.getDate() + 1));
-    }
-    if (calendarMode === 'next-30') {
-      start = today;
-      end = atEndOfDay(new Date(today.getFullYear(), today.getMonth(), today.getDate() + 29));
-    }
-    if (calendarMode === 'all') {
-      return future.slice(0, showAll ? future.length : 8);
-    }
-    if (calendarMode === 'month' || calendarMode === 'next-month') {
-      const offset = calendarMode === 'next-month' ? 1 : 0;
-      start = new Date(today.getFullYear(),today.getMonth() + offset,1);
-      end = atEndOfDay(new Date(today.getFullYear(),today.getMonth() + offset + 1,0));
-    }
-    const selected = future.filter(event => overlaps(event,start,end));
-    return selected.slice(0, calendarMode === 'month' || calendarMode === 'next-30' ? 6 : 3);
+    if (focusDate) strip.querySelector(`[data-week-date="${focusDate}"]`)?.focus({preventScroll:true});
+    strip.setAttribute('aria-label','Week of '+dayLabel(today));
   }
 
   function setCalendarMode(mode) {
     calendarMode = mode;
-    showAll = false;
-    const isMonth = mode === 'month' || mode === 'next-month';
-    const titles = {
-      today: 'Today',
-      'next-7': 'This week',
-      week: 'This week',
-      weekend: 'This weekend',
-      'next-30': 'Next 30 days',
-      all: 'All dates',
-      month: 'This month',
-      'next-month': 'Next month'
-    };
-    qs('#calendarTitle').textContent = titles[mode] || 'This week';
-    qs('#weekStrip').hidden = isMonth || mode === 'all' || mode === 'weekend' || mode === 'next-30';
-    qs('#monthCalendar').hidden = !isMonth;
-    if (qs('#calendarView').querySelector(`option[value="${mode}"]`)) qs('#calendarView').value = mode;
-    if (isMonth) paintMonth(mode === 'next-month' ? 1 : 0);
-    if (mode === 'next-7' || mode === 'week') paintWeek();
+    limit = pageSize;
+    const url = new URL(location.href);
+    const data = {view:choices.includes(mode) ? mode : '',day:choices.includes(mode) ? '' : mode,
+      q:query.value.trim(),category:category.value,free:free.checked ? '1':'',family:family.checked ? '1':''};
+    for (const [key,value] of Object.entries(data)) {
+      if (value) url.searchParams.set(key,value);
+      else url.searchParams.delete(key);
+    }
+    history.replaceState(history.state,'',url);
     paintEvents();
   }
 
   function eventCard(event) {
-    const placeholder = event.image ? '' : ' is-placeholder';
-    const nearby = event.scope !== 'Burlington' ? ' nearby' : '';
-    return `<article class="event-card${placeholder}"><button class="event-open" type="button" data-event="${esc(event.id)}" aria-label="Open ${esc(event.title)}">${imageMarkup(event,'event-visual')}<div class="event-copy"><span class="event-type${nearby}">${esc(event.category)}</span><span class="event-meta">${esc(event.dateLabel)}</span><h3>${esc(event.title)}</h3><p class="event-place">⌖ ${esc(event.location)}</p></div></button></article>`;
+    const photo = event.image ? imageMarkup(event,'event-visual') : '';
+    const labels = [event.isFree === true && 'Free',event.familyFriendly === true && 'Family-friendly'].filter(Boolean);
+    const place = event.venue || event.location;
+    const nearby = event.city && event.city !== 'Burlington' && !place.includes(event.city) ? ' · '+event.city : '';
+    return `<article class="event-card"><button class="event-open" type="button" data-event="${esc(event.id)}" aria-haspopup="dialog">
+      <span class="event-copy">
+        <time class="event-meta" datetime="${esc(event.start)}">${esc(event.dateLabel)}</time>
+        <strong>${esc(event.title)}</strong>
+        <span class="event-place">${esc(place+nearby)}</span>
+        ${labels.length ? `<span class="event-tags">${labels.join(' · ')}</span>` : ''}
+        ${requiresCheck(event) ? '<span class="event-check">Confirm with organizer</span>' : ''}
+      </span>
+      ${photo}<span class="event-arrow" aria-hidden="true">›</span>
+    </button></article>`;
   }
 
   function paintEvents() {
-    const list = visibleEvents();
+    const today = dateKey();
+    if (!choices.includes(calendarMode) && calendarMode < today) calendarMode = 'next-7';
+    const custom = !choices.includes(calendarMode);
+    if (custom) qs('#pickedDay').textContent = dayLabel(calendarMode);
+    view.value = custom ? 'picked' : calendarMode;
+    const all = selectEvents(events);
+    const candidates = selectEvents(all,{query:query.value,free:free.checked,family:family.checked,category:category.value});
+    const range = dateRange(calendarMode,today);
+    const matches = candidates.filter(event => inRange(event,range));
+    const list = matches.slice(0,limit);
+    paintWeek(candidates,today);
+    const count = matches.length;
+    qs('#eventCount').textContent = failed ? 'Listings unavailable' : `${count} ${count === 1 ? 'event' : 'events'}`;
     qs('#eventGrid').innerHTML = list.map(eventCard).join('');
-    qs('#eventEmpty').hidden = list.length > 0;
-    const today = atStartOfDay(new Date());
-    const futureCount = events.filter(event => new Date(event.end) >= today).length;
-    qs('#showAllEvents').hidden = !showAll && futureCount <= list.length;
-    qs('#showAllEvents').textContent = showAll ? 'Back to selected dates' : 'Show all upcoming events';
+    qs('#eventEmpty').hidden = count > 0;
+    qs('#emptyMessage').textContent = failed ? 'The calendar could not load. Try refreshing this page.' :
+      query.value.trim() || category.value || free.checked || family.checked ? 'No events match these filters.' : 'No verified events for these dates yet.';
+    qs('#resetEvents').hidden = !all.length;
+    qs('#resetEvents').textContent = candidates.length ? 'Search all dates' : 'Clear filters and see all dates';
+    qs('#showAllEvents').hidden = count <= limit;
+    qs('#showAllEvents').textContent = `Show more events (${count-list.length} left)`;
   }
 
   function openEvent(id, { updateUrl = true } = {}) {
-    const event = events.find(item => item.id === id);
+    const event = events.find(item => item.id === id && available(item));
     if (!event) return;
     const saved = savedEvents.has(id);
-    dialogContent.innerHTML = `${imageMarkup(event,'dialog-visual')}<div class="dialog-body"><span class="eyebrow">${esc(event.category)}${event.scope !== 'Burlington' ? ` · ${esc(event.scope)}` : ''}</span><h2>${esc(event.title)}</h2><div class="dialog-meta">${esc(event.dateLabel)}</div><a class="dialog-map-link" href="${esc(mapsSearchUrl(event.location))}" target="_blank" rel="noopener"><span aria-hidden="true">⌖</span>${esc(event.location)}<b aria-hidden="true">↗</b></a><p>${esc(event.details)}</p>${event.bring?.length ? `<div class="bring-list"><strong>What to bring</strong><ul>${event.bring.map(item => `<li>${esc(item)}</li>`).join('')}</ul></div>` : ''}<div class="dialog-actions"><a href="${esc(event.source)}" target="_blank" rel="noopener">Check official details</a><a class="dialog-map-action" href="${esc(mapsSearchUrl(event.location))}" target="_blank" rel="noopener">Open in Google Maps</a><button type="button" id="dialogSave" data-id="${esc(id)}">${saved ? 'Saved ✓' : 'Save event'}</button></div><p class="publication-credit">Source: ${esc(event.sourceName)}. Event details were checked August 26, 2026.</p></div>`;
+    const address = event.city && !event.location.includes(event.city) ? event.location+', '+event.city : event.location;
+    const link = detailLink(event);
+    const checked = checkedOn(event);
+    dialogContent.innerHTML = `${event.image ? imageMarkup(event,'dialog-visual') : ''}
+      <div class="dialog-body">
+        <h2 id="eventTitle">${esc(event.title)}</h2>
+        <div class="dialog-meta">${esc(event.dateLabel)} · Burlington time</div>
+        <a class="dialog-map-link" href="${esc(mapsSearchUrl(address))}" target="_blank" rel="noopener">${esc(address)}</a>
+        ${requiresCheck(event) ? '<p class="event-check">Confirm the date and time with the organizer before heading out.</p>' : ''}
+        ${event.details || event.summary ? `<p>${esc(event.details || event.summary)}</p>` : ''}
+        ${event.price || event.isFree === true ? `<p><strong>Admission</strong> · ${esc(event.price || 'Free')}</p>` : ''}
+        ${event.age ? `<p><strong>Audience</strong> · ${esc(event.age)}</p>` : ''}
+        ${event.booking && !event.details?.includes(event.booking) ? `<p>${esc(event.booking)}</p>` : ''}
+        ${event.parking ? `<p><strong>Parking</strong> · ${esc(event.parking)}</p>` : ''}
+        ${event.bring?.length ? `<div class="bring-list"><strong>What to bring</strong><ul>${event.bring.map(item => `<li>${esc(item)}</li>`).join('')}</ul></div>` : ''}
+        <div class="dialog-actions">
+          <a href="${esc(event.source)}" target="_blank" rel="noopener">Official listing</a>
+          <a class="dialog-map-action" href="${esc(mapsSearchUrl(address))}" target="_blank" rel="noopener">Directions</a>
+          <button type="button" id="dialogSave" data-id="${esc(id)}">${saved ? 'Saved ✓' : 'Save event'}</button>
+        </div>
+        <p class="publication-credit">${esc(event.sourceName || 'Organizer')}${checked ? ' · Checked '+esc(checked) : ''}</p>
+        ${link ? `<a class="dialog-map-link" href="${esc(link)}">Read the event guide</a>` : ''}
+      </div>`;
     if (typeof detailDialog.showModal === 'function') detailDialog.showModal();
     else detailDialog.setAttribute('open','');
+    detailDialog.scrollTop = 0;
     if (updateUrl) {
       const url = new URL(location.href);
       url.searchParams.set('event', id);
@@ -210,21 +187,9 @@
     });
   }
 
-  function paintIdea() {
-    const start = () => window.BurlingtonIdeas?.mountExplore(qs('#boredIdea'), qs('#pickAnother'));
-    if (window.BurlingtonIdeas) return start();
-    let tries = 0;
-    const wait = setInterval(() => {
-      if (window.BurlingtonIdeas || ++tries > 50) {
-        clearInterval(wait);
-        start();
-      }
-    }, 40);
-  }
-
   function paintSavedEvents() {
-    const list = events.filter(event => savedEvents.has(event.id));
-    qs('#savedEvents').innerHTML = list.length ? list.map(event => `<div class="saved-event"><time>${esc(event.dateLabel.split('·')[0])}</time><strong>${esc(event.title)}</strong><button type="button" class="icon-action" data-remove-event="${esc(event.id)}" aria-label="Remove ${esc(event.title)}">${CLOSE_SVG}</button></div>`).join('') : '<p class="empty-note">Save an event and it will appear here.</p>';
+    const list = selectEvents(events).filter(event => savedEvents.has(event.id));
+    qs('#savedEvents').innerHTML = list.length ? list.map(event => `<div class="saved-event"><time>${esc(event.dateLabel.split('·')[0])}</time><button type="button" class="saved-title" data-event="${esc(event.id)}">${esc(event.title)}</button><button type="button" class="icon-action" data-remove-event="${esc(event.id)}" aria-label="Remove ${esc(event.title)}">${CLOSE_SVG}</button></div>`).join('') : '<p class="empty-note">Save an event and it will appear here.</p>';
   }
 
   function paintPassport() {
@@ -257,35 +222,47 @@
   }
 
   function installEvents() {
+    document.addEventListener('error', event => {
+      if (!(event.target instanceof HTMLImageElement)) return;
+      const frame = event.target.closest('.event-visual,.dialog-visual,.bored-visual');
+      if (frame) frame.remove();
+      else if (event.target.closest('.passport-visual')) event.target.remove();
+    },true);
     qs('#upcomingTab').addEventListener('click', () => setTab('upcoming'));
     qs('#myTab').addEventListener('click', () => setTab('my'));
-    qs('#calendarView').addEventListener('change', event => setCalendarMode(event.target.value));
+    qs('.explore-tabs').addEventListener('keydown', event => {
+      if (!['ArrowRight','ArrowLeft','Home','End'].includes(event.key)) return;
+      event.preventDefault();
+      const upcoming = event.key === 'Home' || (event.key !== 'End' && event.target.id === 'myTab');
+      const tab = qs(upcoming ? '#upcomingTab' : '#myTab');
+      tab.click();
+      tab.focus();
+    });
+    view.addEventListener('change', () => setCalendarMode(view.value));
+    for (const control of [query,free,family,category]) control.addEventListener('input', () => setCalendarMode(calendarMode));
+    qs('#resetEvents').addEventListener('click', () => {
+      if (!selectEvents(events,{query:query.value,free:free.checked,family:family.checked,category:category.value}).length) {
+        query.value = category.value = '';
+        family.checked = free.checked = false;
+      }
+      setCalendarMode('all');
+    });
     qs('#weekStrip').addEventListener('click', event => {
       const button = event.target.closest('[data-week-date]');
       if (!button) return;
-      selectedDate = button.dataset.weekDate;
-      calendarMode = 'today';
-      showAll = false;
-      qs('#calendarTitle').textContent = new Date(`${selectedDate}T12:00:00`).toLocaleDateString('en-CA',{weekday:'long',month:'long',day:'numeric'});
-      paintWeek();
-      paintEvents();
-    });
-    qs('#monthCalendar').addEventListener('click', event => {
-      const button = event.target.closest('[data-date]');
-      if (!button) return;
-      selectedDate = button.dataset.date;
-      calendarMode = 'today';
-      showAll = false;
-      qs('#calendarTitle').textContent = new Date(`${selectedDate}T12:00:00`).toLocaleDateString('en-CA',{weekday:'long',month:'long',day:'numeric'});
-      paintMonth();
-      paintEvents();
+      const key = button.dataset.weekDate;
+      const today = dateKey();
+      const mode = key === today ? 'today' : key === shiftKey(today,1) ? 'tomorrow' : key;
+      setCalendarMode(calendarMode === mode ? 'next-7' : mode);
     });
     qs('#eventGrid').addEventListener('click', event => {
       const button = event.target.closest('[data-event]');
       if (button) openEvent(button.dataset.event);
     });
-    qs('#showAllEvents').addEventListener('click', () => { showAll = !showAll; paintEvents(); });
+    qs('#showAllEvents').addEventListener('click', () => { limit += pageSize; paintEvents(); });
     qs('#savedEvents').addEventListener('click', event => {
+      const openButton = event.target.closest('[data-event]');
+      if (openButton) return openEvent(openButton.dataset.event);
       const button = event.target.closest('[data-remove-event]');
       if (!button) return;
       savedEvents.delete(button.dataset.removeEvent);
@@ -331,40 +308,56 @@
 
   async function init() {
     if (!qs('#eventGrid') || !qs('#boredIdea') || !qs('#passportRail')) return;
-    try {
-      const [eventResponse, placeResponse] = await Promise.all([fetch('/data/explore-events.json'),fetch('/data/explore-places.json')]);
-      if (!eventResponse.ok || !placeResponse.ok) throw new Error('Explore data unavailable');
-      const eventData = await eventResponse.json();
-      const placeData = await placeResponse.json();
-      if (!window.BurlingtonExploreRecurrence) {
-        try {
-          window.BurlingtonExploreRecurrence = await import('/lib/explore-recurrence.mjs');
-        } catch (_) {}
+    installEvents();
+    loadExplore('places').then(data => {
+      if (!data?.places?.length || !data.bonus) {
+        qs('.passport-layout').innerHTML = '<p>Looking for a local walk? <a href="/stories/why-brant-street-pier-turns-red/">Start at Brant Street Pier</a>.</p>';
+        qs('.passport-progress-block').hidden = true;
+        return;
       }
-      events = window.BurlingtonExploreRecurrence
-        ? window.BurlingtonExploreRecurrence.mergeExploreEvents(eventData)
-        : (eventData.events || []);
-      ideas = eventData.boredIdeas || [];
-      places = placeData.places || [];
-      bonus = placeData.bonus;
-      paintWeek();
-      paintMonth();
-      paintEvents();
+      places = data.places;
+      bonus = data.bonus;
       paintPassport();
-      installEvents();
-      paintIdea();
-      const requestedEvent = new URLSearchParams(location.search).get('event') || location.hash.replace('#event-','');
-      if (requestedEvent && events.some(item => item.id === requestedEvent)) openEvent(requestedEvent, { updateUrl: false });
-      window.addEventListener('popstate', () => {
-        const eventId = new URLSearchParams(location.search).get('event') || '';
-        if (eventId && events.some(item => item.id === eventId)) openEvent(eventId, { updateUrl: false });
-        else if (detailDialog.open) detailDialog.close();
-      });
-    } catch (error) {
-      const grid = qs('#eventGrid');
-      if (grid) grid.innerHTML = '<p class="empty-note">The events calendar could not load. Try again shortly.</p>';
-      console.error(error);
+    });
+    const data = await loadExplore('events');
+    failed = !Array.isArray(data?.events);
+    events = failed ? [] : data.events;
+    if (data?.recurring?.some(item => item.seasonEnd >= dateKey())) {
+      try {
+        const {mergeExploreEvents} = await import('./lib/explore-recurrence.mjs');
+        events = mergeExploreEvents(data);
+      } catch { /* Keep the verified one-off listings. */ }
     }
+    const categories = [...new Set(selectEvents(events).map(event => event.category).filter(Boolean))].sort();
+    for (const label of categories) category.add(new Option(label,label));
+    if (categories.includes(params.get('category'))) category.value = params.get('category');
+    category.hidden = categories.length < 2;
+    if (data?.boredIdeas) window.BurlingtonIdeas?.mountExplore(qs('#boredIdea'), qs('#pickAnother'), data.boredIdeas).catch(() => {});
+    paintEvents();
+    const requested = params.get('event') || (location.hash.startsWith('#event-') ? location.hash.slice(7) : '');
+    if (requested) {
+      if (events.some(item => item.id === requested && available(item))) openEvent(requested, {updateUrl:false});
+      else qs('#eventCount').textContent = 'This listing is no longer available.';
+    }
+    window.addEventListener('popstate', () => {
+      const eventId = new URLSearchParams(location.search).get('event') || '';
+      if (eventId && events.some(item => item.id === eventId && available(item))) openEvent(eventId, {updateUrl:false});
+      else if (detailDialog.open) detailDialog.close();
+    });
+    let lastDate = dateKey();
+    const update = () => {
+      if (document.hidden) return;
+      const day = dateKey();
+      if (lastDate === day && !events.some(event => event && Date.parse(event.end) <= Date.now())) return;
+      events = events.filter(event => available(event));
+      lastDate = day;
+      paintEvents();
+      if (!qs('#myPanel').hidden) paintSavedEvents();
+      const openId = qs('#dialogSave')?.dataset.id;
+      if (detailDialog.open && !events.some(item => item.id === openId)) detailDialog.close();
+    };
+    setInterval(update,60000);
+    document.addEventListener('visibilitychange', update);
   }
 
   init();

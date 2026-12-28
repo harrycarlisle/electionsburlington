@@ -141,7 +141,7 @@ function ideaMarkup(idea) {
   return `${image}<div class="bored-copy"><strong>${esc(idea.title)}</strong><p>${esc(idea.description || idea.copy || '')}</p><button class="primary-button idea-shuffle" type="button" data-idea-shuffle>Another idea</button><div class="bored-actions"><button type="button" data-bored="like" class="${pref.like ? 'is-on' : ''}" aria-pressed="${pref.like ? 'true' : 'false'}">Like</button><button type="button" data-bored="skip" class="${pref.skip ? 'is-on' : ''}" aria-pressed="${pref.skip ? 'true' : 'false'}">${CLOSE_SVG}<span>Not for me</span></button></div>${maps}</div>`;
 }
 
-function mountExplore(root, extraButton) {
+function mountExplore(root, extraButton, existingIdeas) {
   if (!root) return;
   const paint = idea => {
     if (!idea) {
@@ -173,7 +173,8 @@ function mountExplore(root, extraButton) {
     }
     paint(current());
   });
-  return load().then(() => {
+  if (Array.isArray(existingIdeas)) ideas = existingIdeas;
+  return (Array.isArray(existingIdeas) ? loadWeather() : load()).then(() => {
     paint(pickNext());
     if (location.hash === '#bored') {
       document.getElementById('boredCard')?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
