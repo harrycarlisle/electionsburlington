@@ -8,3 +8,5 @@ main.article .edition-art figcaption a{color:inherit;text-decoration:underline}
 .article-body .reporting-links ul{padding-inline-start:1.3rem;margin-bottom:.2rem}
 .article-body .reporting-links li{margin:.6rem 0;font:400 1rem/1.5 Arial,sans-serif}
 @media(min-width:780px){main.article figure.article-hero.edition-art img{max-height:610px;object-fit:cover}}
+main.article figure.article-hero.edition-art img[src^="/assets/reporting/"]{max-height:none;object-fit:contain}
+main.article figure.article-hero.edition-art figcaption span{display:block;margin-top:3px;font-size:.75rem}

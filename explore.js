@@ -185,7 +185,10 @@
     const list = visibleEvents();
     qs('#eventGrid').innerHTML = list.map(eventCard).join('');
     qs('#eventEmpty').hidden = list.length > 0;
-    qs('#showAllEvents').textContent = showAll ? 'Show the next three' : 'Show all upcoming events';
+    const today = atStartOfDay(new Date());
+    const futureCount = events.filter(event => new Date(event.end) >= today).length;
+    qs('#showAllEvents').hidden = !showAll && futureCount <= list.length;
+    qs('#showAllEvents').textContent = showAll ? 'Back to selected dates' : 'Show all upcoming events';
   }
 
   function openEvent(id, { updateUrl = true } = {}) {
@@ -262,6 +265,7 @@
       if (!button) return;
       selectedDate = button.dataset.weekDate;
       calendarMode = 'today';
+      showAll = false;
       qs('#calendarTitle').textContent = new Date(`${selectedDate}T12:00:00`).toLocaleDateString('en-CA',{weekday:'long',month:'long',day:'numeric'});
       paintWeek();
       paintEvents();

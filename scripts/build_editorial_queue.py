@@ -10,6 +10,7 @@ import json
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+from deck_review import review as review_deck
 from editorial_policy import is_low_risk, signal_weights
 from news_freshness import current_scan, fresh_brief
 
@@ -94,6 +95,13 @@ def main() -> int:
         item.setdefault("storyGoal", "Report an original Burlington story that another publisher is not already defining.")
         item["editorialScore"] = score({**item, "interest": 4.6, "novelty": 4.8, "originality": 5, "relevance": 5, "familiarity": 4, "consequence": 3.4})
         items.append(item)
+    for item in items:
+        notes = review_deck(item.get("headline") or item.get("title") or "",
+                            item.get("deck") or item.get("summary") or "",
+                            item.get("label") or item.get("section") or "")
+        if notes:
+            item["deckReview"] = notes
+            item["autoPublishReady"] = False
     items.sort(key=lambda x: x["editorialScore"], reverse=True)
     payload = {
         "generatedAt": now.isoformat(),

@@ -37,6 +37,9 @@ The writer completes this list. A second pass—human or automated—must be abl
 - [ ] Five different candidates were written.
 - [ ] The chosen headline scored at least 10/14 on `headline-rubric.md`.
 - [ ] The deck is one sentence (or two very short sentences), 12–22 words, and never over 30.
+- [ ] Run `python scripts/deck_review.py` and resolve each flag by reading the headline and deck together. Software can miss a reveal.
+- [ ] A newcomer can identify the local subject and the question. The deck adds one concrete observation and leaves the explanation for the opening paragraphs.
+- [ ] For service information, closures, safety and urgent notices, give readers the answer or action up front.
 - [ ] Both headline and deck remain accurate when read without the article.
 - [ ] The mobile line breaks were reviewed.
 

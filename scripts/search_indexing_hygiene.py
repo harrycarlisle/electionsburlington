@@ -44,7 +44,6 @@ STATIC_CANONICAL_PATHS = [
     "/about/",
     "/editorial-standards/",
     "/corrections/",
-    "/ai-policy/",
     "/methodology.html",
     "/help.html",
     "/feedback/",
@@ -676,6 +675,8 @@ def main(site_search_only: bool = False, feed_only: bool = False) -> int:
     build_site_search(records)
     from story_navigation import build_navigation
     build_navigation(ROOT, existing_news_schema, replace_news_schema)
+    from deck_review import audit
+    audit(ROOT)
     errors = validate(records)
     if errors:
         print("Search indexing hygiene failed:")

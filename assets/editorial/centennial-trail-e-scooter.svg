@@ -20,7 +20,7 @@
   </defs>
   <rect width="1600" height="900" fill="#fff"/>
   <text x="56" y="72" class="label big">Where you can ride an e-scooter in Burlington</text>
-  <text x="56" y="108" class="label small muted">Centennial Trail only · Brant Street / Elgin Promenade to Burloak Drive</text>
+  <text x="56" y="108" class="label small muted">Centennial Trail only Â· Brant Street / Elgin Promenade to Burloak Drive</text>
   <rect x="48" y="148" width="1504" height="560" rx="22" class="bg"/>
   <path class="off" d="M140 430 H1460"/>
   <path class="off" d="M390 250 V640"/>
@@ -37,7 +37,7 @@
   <text x="1168" y="532" class="label med">Burloak Drive</text>
   <text x="1168" y="558" class="label small muted">East end of the pilot</text>
   <rect x="620" y="286" width="360" height="54" rx="12" fill="#1f6b3d"/>
-  <text x="800" y="321" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="700" fill="#fff">Centennial Trail · allowed</text>
+  <text x="800" y="321" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="700" fill="#fff">Centennial Trail Â· allowed</text>
   <g transform="translate(80 748)">
     <rect width="700" height="86" rx="14" class="panel"/>
     <text x="24" y="36" class="label med ok">Allowed</text>

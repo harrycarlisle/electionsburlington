@@ -85,3 +85,5 @@ html[data-theme="dark"]{--navy:#f0f5f8;--ink:#e7edf0;--muted:#a6b1ba;--paper:#10
 @media(prefers-reduced-motion:reduce){
   .search-prompt-fade{transition:none}
 }
+
+body.home-page .top-story .top-copy>.kicker:has(+h1),body.home-page .now-card-cat{display:none!important}

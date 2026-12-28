@@ -39,12 +39,12 @@
       "path": "/articles/auto/2026-08-24-candidate-nominations-have-closed-here-is-the-registered-field.html",
       "sourceUrl": "https://myvote.burlington.ca/for-voters/list-of-candidates/",
       "visual": "candidate-collage",
-      "alt": "A folded ballot goes into a ballot box.",
+      "alt": "The front entrance and office tower of Burlington City Hall on Brant Street.",
       "editorialScore": 81,
       "fingerprint": "9fd9fa8080a56c05afad",
-      "image": "/assets/editorial/dec26/vote.webp",
-      "credit": "Burlington News illustration",
-      "imageRights": "Original AI-assisted editorial illustration for Burlington News"
+      "image": "/assets/reporting/burlington-city-hall.webp",
+      "credit": "JFVoll · CC BY-SA 4.0",
+      "imageRights": "CC BY-SA 4.0 · https://creativecommons.org/licenses/by-sa/4.0/ · https://commons.wikimedia.org/wiki/File:Burlington_City_Hall_-_Burlington,_ON.jpg"
     },
     {
       "headline": "Burlington’s ward map changed. Check yours before voting.",
@@ -58,7 +58,7 @@
       "editorialScore": 81,
       "fingerprint": "eb6814326c5ea5c6dce0",
       "credit": "Burlington News illustration",
-      "imageRights": "Original AI-assisted editorial illustration for Burlington News"
+      "imageRights": "Burlington News editorial illustration"
     }
   ]
 }

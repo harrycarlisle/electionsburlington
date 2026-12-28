@@ -37,13 +37,15 @@
     if (!card || !card.classList.contains('is-alert')) return;
     const surface = await trafficSurface();
     if (!surface || !card.isConnected) return;
+    const age = Date.now() - Date.parse(surface.generatedAt);
+    if (!(age >= 0 && age < 900000)) return;
     const incident = matchingIncident(surface, card);
     if (!incident) return;
     const route = bestRoute(surface, incident);
     const params = new URLSearchParams();
     params.set('destination', route);
     if (incident.id) params.set('incident', String(incident.id));
-    card.href = `/traffic/?${params.toString()}#routeMap`;
+    card.href = `/traffic/?${params.toString()}#routeStatus`;
     card.dataset.incidentId = String(incident.id || '');
   }
 

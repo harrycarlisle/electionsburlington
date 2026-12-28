@@ -48,11 +48,11 @@
             <div class="calendar-title"><span class="calendar-title-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 3v3M18 3v3M4 8h16M5 5h14a1 1 0 0 1 1 1v14H4V6a1 1 0 0 1 1-1Z"/></svg></span><h2 id="calendarTitle">This week</h2></div>
             <label class="calendar-view" for="calendarView"><span class="sr-only">Calendar view</span><select id="calendarView"><option value="next-7" selected>Next 7 days</option><option value="weekend">This weekend</option><option value="next-30">Next 30 days</option><option value="all">All dates</option></select><span aria-hidden="true">⌄</span></label>
           </div>
-          <div class="week-strip" id="weekStrip" aria-label="Week of August 24, 2026"></div>
+          <div class="week-strip" id="weekStrip" aria-label="Select a day"></div>
           <div class="month-calendar" id="monthCalendar" hidden></div>
           <div class="event-grid" id="eventGrid" aria-live="polite"></div>
-          <p class="empty-note" id="eventEmpty" hidden>No verified events are listed for this day yet.</p>
-          <button class="text-button" id="showAllEvents" type="button">Show all upcoming events</button>
+          <p class="empty-note" id="eventEmpty" hidden>No verified events for these dates yet. <a href="#passportTitle">Explore 12 local stops</a> or <a href="/food-passport/">try the Food Passport</a>.</p>
+          <button class="text-button" id="showAllEvents" type="button" hidden>Show all upcoming events</button>
         </section>
 
         <aside class="bored-card" id="boredCard" aria-labelledby="boredTitle">
@@ -97,6 +97,6 @@
     <p>Save places you want to visit and mark them explored when you go. Complete all twelve to reveal one extra stop. Everything stays in this browser.</p>
   </dialog>
 
-  <script src="/explore.js?v=20260831explore1" defer></script>
+  <script src="/explore.js?v=20261227" defer></script>
 </body>
 </html>

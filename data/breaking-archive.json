@@ -3,8 +3,8 @@
   "items": [
     {
       "id": "487f29ccde707bfc",
-      "headline": "tornado watch",
-      "deck": "Conditions are no longer favourable for the development of tornadoes.",
+      "headline": "Burlington’s Sept. 2 tornado watch ended",
+      "deck": "Environment Canada lifted the watch for Burlington on Sept. 2, 2026.",
       "label": "WEATHER",
       "topic": "weather",
       "url": "/stories/tornado-watch/",
@@ -13,11 +13,11 @@
       "alt": "A dark shelf cloud hangs over residential rooftops.",
       "publishedAt": "2026-09-02T19:36:33.193114-04:00",
       "datePublished": "2026-09-02T19:36:33.193114-04:00",
-      "status": "breaking",
-      "lifecycleStatus": "developing",
+      "status": "archived",
+      "lifecycleStatus": "archived",
       "generatedBrief": true,
       "credit": "Burlington News illustration",
-      "imageRights": "Original AI-assisted editorial illustration for Burlington News"
+      "imageRights": "Burlington News editorial illustration"
     },
     {
       "id": "domcon-2026-burlington-atrium",
@@ -54,8 +54,8 @@
     },
     {
       "id": "e14b8f77ae5a04f2",
-      "headline": "Hamilton: QEW closed near Centennial Parkway.",
-      "deck": "Could affect trips from Burlington toward Oakville or Toronto.",
+      "headline": "Ontario 511 reported a QEW closure near Centennial Parkway on Aug. 29",
+      "deck": "The Aug. 29, 2026 notice concerned the QEW in Hamilton.",
       "label": "TRAFFIC",
       "topic": "traffic",
       "url": "/stories/hamilton-qew-closed-near-centennial-parkway/",
@@ -64,9 +64,10 @@
       "alt": "Traffic barrels block lanes on a divided highway.",
       "publishedAt": "2026-08-29T11:17:01.993245-04:00",
       "datePublished": "2026-08-29T11:17:01.993245-04:00",
-      "status": "breaking",
+      "status": "archived",
       "credit": "Burlington News illustration",
-      "imageRights": "Original AI-assisted editorial illustration for Burlington News"
+      "imageRights": "Burlington News editorial illustration",
+      "lifecycleStatus": "archived"
     },
     {
       "id": "57a3ede36411e1b6",
@@ -83,7 +84,7 @@
       "sourcePublishedAt": "2026-08-25T07:13:00-04:00",
       "status": "normal",
       "credit": "Burlington News illustration",
-      "imageRights": "Original AI-assisted editorial illustration for Burlington News"
+      "imageRights": "Burlington News editorial illustration"
     },
     {
       "id": "burlington-maple-richmond-fatal-hit-and-run",
@@ -100,7 +101,7 @@
       "sourcePublishedAt": "2026-08-27T19:16:00-04:00",
       "status": "normal",
       "credit": "Burlington News illustration · No reconstruction of the collision",
-      "imageRights": "Original AI-assisted editorial illustration for Burlington News"
+      "imageRights": "Burlington News editorial illustration"
     }
   ]
 }

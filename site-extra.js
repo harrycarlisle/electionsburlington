@@ -91,6 +91,9 @@
 
   function ensureUtilityBar() {
     document.querySelector('.publication-utility')?.remove();
+    const label = document.querySelector('h1')?.previousElementSibling;
+    if (label?.matches('.news-kicker,.page-kicker,.weekend-kicker,.feedback-kicker,.food-kicker,.authority-kicker,.article-kicker,.kicker') &&
+        !label.querySelector('a,button,time') && !/fiction|opinion|sponsored|election|advertis/i.test(label.textContent)) label.hidden = true;
   }
 
   const BRAND_ICON = '/assets/brand/favicon-32x32.png?v=20260830logo1';
@@ -224,7 +227,7 @@
     if (path.includes('puzzles') || path.includes('/games')) return 'games';
     if (path.includes('work-with-us')) return 'work';
     if (path.includes('feedback')) return 'feedback';
-    if (path.includes('about') || path.includes('editorial-standards') || path.includes('ai-policy') || path.includes('corrections')) return 'about';
+    if (path.includes('about') || path.includes('editorial-standards') || path.includes('corrections')) return 'about';
     if (path.includes('methodology') || path.includes('/sources')) return 'sources';
     if (path.includes('/go')) return 'go';
     if (path.includes('/traffic') || path.includes('skyway')) return 'traffic';
@@ -685,7 +688,7 @@
     }
     ensureScript('/weather-alert.js?v=20260826f', 'weather-alert');
     if (isArticle()) {
-      ensureScript('/article-modern.js?v=20261227p4', 'article-modern');
+      ensureScript('/article-modern.js?v=20261227p5', 'article-modern');
       ensureScript('/news/story-actions.js?v=1', 'story-actions');
     }
     setTheme(root.dataset.theme || preferredTheme(), false);

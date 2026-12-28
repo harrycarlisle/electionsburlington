@@ -13,12 +13,6 @@ import { uniqueCameraCount } from '/lib/homepage-ranking.js';
     skyway: 'Show Skyway',
     today: 'Show Event'
   };
-  const MODE_CAT = {
-    driving: 'TRAFFIC',
-    go: 'GO',
-    skyway: 'SKYWAY',
-    today: 'EVENT'
-  };
   const SWIPE_PX = 36;
   const TRAFFIC_ROTATE_MS = 9000;
   const EVENING_START_HOUR = 17;
@@ -143,8 +137,8 @@ import { uniqueCameraCount } from '/lib/homepage-ranking.js';
     if (west) rows.push(west);
     return rows.length ? rows : [{
       title: 'QEW → Toronto',
-      metric: 'Traffic',
-      detail: 'Check live incidents and QEW cameras',
+      metric: '',
+      detail: 'View traffic cameras',
       url: '/traffic/?destination=toronto'
     }];
   }
@@ -163,12 +157,11 @@ import { uniqueCameraCount } from '/lib/homepage-ranking.js';
   }
 
   function skywayModel(surface) {
-    const route = surface?.routes?.hamilton || surface?.routes?.toronto;
-    const cameras = uniqueCameraCount(route?.cameras || []);
+
     return {
       title: 'Burlington Skyway',
-      metric: cameras ? `${cameras} cameras` : 'Live',
-      detail: cameras ? 'Open live bridge cameras' : 'Check current bridge traffic',
+      metric: '',
+      detail: 'View bridge cameras',
       url: '/traffic/?focus=skyway'
     };
   }
@@ -207,7 +200,7 @@ import { uniqueCameraCount } from '/lib/homepage-ranking.js';
           ? [model.relative, model.hours].filter(Boolean).join(' · ')
           : (model.extra || model.detail || ''));
 
-    return `<div class="now-card-shell"><a class="now-card now-card-${mode}${model.alert ? ' is-alert' : ''}" href="${esc(model.url || '#')}" data-utility-card="${mode}">${icons[mode]}<span class="now-card-copy"><small class="now-card-cat">${MODE_CAT[mode]}</small><strong>${esc(title)}</strong>${detail ? `<em>${esc(detail)}</em>` : ''}</span>${metric ? `<b class="now-card-metric">${esc(metric)}</b>` : ''}</a>${pagerDots()}${nextButton()}</div>`;
+    return `<div class="now-card-shell"><a class="now-card now-card-${mode}${model.alert ? ' is-alert' : ''}" href="${esc(model.url || '#')}" data-utility-card="${mode}">${icons[mode]}<span class="now-card-copy"><strong>${esc(title)}</strong>${detail ? `<em>${esc(detail)}</em>` : ''}</span>${metric ? `<b class="now-card-metric">${esc(metric)}</b>` : ''}</a>${pagerDots()}${nextButton()}</div>`;
   }
 
   function modelFor(mode) {
@@ -384,7 +377,7 @@ import { uniqueCameraCount } from '/lib/homepage-ranking.js';
   function render(payload) {
     const recent = value => Date.now() - Date.parse(value?.generatedAt || '') <= 24 * 60 * 60 * 1000;
     lastModels = {
-      driving: drivingModels(recent(payload.surface) ? payload.surface : null),
+      driving: drivingModels(Date.now() >= Date.parse(payload.surface?.generatedAt) && Date.now() - Date.parse(payload.surface?.generatedAt) < 900000 ? payload.surface : null),
       go: goModel(recent(payload.go) ? payload.go : null),
       skyway: skywayModel(payload.surface),
       today: todayModel(payload.explore)

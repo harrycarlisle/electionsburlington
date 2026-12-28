@@ -5,7 +5,7 @@
     "image": "assets/editorial/dec26/storm-drain.webp",
     "alt": "Water rushes into a curbside storm drain during heavy rain.",
     "credit": "Burlington News illustration",
-    "imageRights": "Original AI-assisted editorial illustration for Burlington News"
+    "imageRights": "Burlington News editorial illustration"
   },
   "burlington-road-closures-september-2026": {
     "headline": "Two Burlington roads will stay fully closed into September.",
@@ -27,7 +27,7 @@
     "image": "assets/editorial/dec26/prefabrication.webp",
     "alt": "A prefabricated building module under a gantry crane inside a factory.",
     "credit": "Burlington News illustration · Illustrative factory interior",
-    "imageRights": "Original AI-assisted editorial illustration for Burlington News"
+    "imageRights": "Burlington News editorial illustration"
   },
   "e-scooter-burlington-rules": {
     "headline": "Burlington only allows e-scooters on part of one trail",
@@ -67,7 +67,7 @@
     "image": "assets/editorial/dec26/phone.webp",
     "alt": "A student puts a phone into a backpack in a classroom.",
     "credit": "Burlington News illustration",
-    "imageRights": "Original AI-assisted editorial illustration for Burlington News"
+    "imageRights": "Burlington News editorial illustration"
   },
   "millcroft-phase-2-138-homes": {
     "headline": "Millcroft Phase 2 proposes 138 homes. What happens next?",
@@ -75,7 +75,7 @@
     "image": "assets/editorial/dec26/fairway.webp",
     "alt": "A line of homes borders a golf green in the early morning.",
     "credit": "Burlington News illustration · Illustrative view",
-    "imageRights": "Original AI-assisted editorial illustration for Burlington News"
+    "imageRights": "Burlington News editorial illustration"
   },
   "nelson-quarry-tribunal-decision": {
     "headline": "Nelson Quarry won at the tribunal. What happens now?",
@@ -91,11 +91,11 @@
   },
   "which-burlington-intersection-is-worst": {
     "headline": "Which Burlington intersection is actually the worst?",
-    "deck": "The public records point to a larger problem along one of Burlington's busiest roads."
+    "deck": "One Guelph Line intersection led the city in crashes. A different one led Halton in red-light violations."
   },
   "burlington-crime-analysis-2026": {
     "headline": "How bad is crime in Burlington, really?",
-    "deck": "The latest Halton data complicates the usual picture of crime in Burlington. The category moving fastest is not the one most people see on the street."
+    "deck": "Property crime fell in several categories across Halton. One kind of theft jumped 68 per cent."
   },
   "king-road-magnetic-hill": {
     "headline": "Why do cars appear to roll uphill on Burlington's King Road?",
