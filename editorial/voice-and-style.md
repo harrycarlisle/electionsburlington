@@ -22,7 +22,7 @@ This is a reporting standard, not a request to imitate another publication or wr
 
 ## Read the opening on its own
 
-Cover the headline and deck. Can you tell who did what, where, and why you would read another paragraph? Start a feature with the detail that made you pick up the story. If two facts appear to disagree, put them together and explain the difference early. A swimmer can miss a final and still score points. Tell readers who earned points and how the scoring worked before moving to the swimmer’s background.
+Cover the headline and deck. Can you tell who did what, where, and why you would read another paragraph? Start a feature with the detail that made you pick up the story. If two facts appear to disagree, put them together and explain the difference early. Before choosing the opening, ask why a neighbour who never follows this subject would care. A points total asks them to understand the scoring system. A karate gold medallist making Ontario’s swim team gives them a reason to meet the swimmer. Put the result where readers know what it meant.
 
 For a service story, give the answer, the main exception and the action first. For a decision, explain what changed and what still needs approval. If the promised answer is missing, narrow the question to what the evidence supports or hold the story until you can answer it.
 
@@ -37,7 +37,7 @@ For a service story, give the answer, the main exception and the action first. F
 
 ## Headlines and decks
 
-The headline makes one clear promise. The deck supplies concrete texture or a second open loop.
+The headline makes one clear promise. The deck adds a concrete detail. Read the two together, then try telling a neighbour the story in one breath. If the spoken version is clearer and more interesting, use it. Keep the specific name, place or number that makes the story local.
 
 Strong deck:
 

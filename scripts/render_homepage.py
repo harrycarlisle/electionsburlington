@@ -333,13 +333,27 @@ def newest_items(home: dict, archive: dict, hero: dict | None, now: dt.datetime)
     return rows[:3]
 
 
+def latest_thumbnail(item: dict) -> str:
+    """Use a local, published image. Prefer the small version when one exists."""
+    src = image_url(item).split("?", 1)[0]
+    if not src.startswith("/assets/") or ".." in src.split("/") or src.endswith("/home-share.webp"):
+        return ""
+    path = ROOT / src[1:]
+    if not path.is_file():
+        return ""
+    small = path.with_name(path.stem + "-sm.webp")
+    if small.is_file():
+        src = "/" + small.relative_to(ROOT).as_posix()
+    return f'<img class="latest-thumb" src="{esc(src)}" width="96" height="84" alt="" loading="lazy" decoding="async">'
+
+
 def render_newest(items: list[dict], now: dt.datetime) -> str:
     rows = []
     for item in items:
         rows.append(
             f'<a href="{esc(public_url(item))}" data-story-id="{esc(item.get("id"))}"><span>'
             f'<small>{esc(category_label(item))}</small><strong>{esc(item.get("headline"))}</strong>'
-            f'<time>{esc(relative_time(item, now))}</time></span></a>'
+            f'<time>{esc(relative_time(item, now))}</time></span>{latest_thumbnail(item)}</a>'
         )
     hidden = ' hidden aria-hidden="true"' if not rows else ""
     return (

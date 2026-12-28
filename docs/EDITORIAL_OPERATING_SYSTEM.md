@@ -214,7 +214,7 @@ Use a 0–5 scale for each category.
 | Factor | Question |
 |---|---|
 | Burlington relevance | Does this materially affect or reveal something about Burlington? |
-| Broad appeal | Would a GTA/Ontario reader still find the core premise interesting? |
+| Broad appeal | Can someone who has never followed this subject see a human question, useful answer or surprising consequence? |
 | FNR / current interest | Does this connect to something people already care about right now? |
 | Surprise | Is there a fact, contradiction, or situation most readers probably do not know? |
 | Consequence | Does knowing this change what someone thinks, does, pays, avoids, or understands? |
@@ -283,7 +283,9 @@ Ask:
 
 This does **not** mean removing Burlington from the story.
 
-It means framing the local story around a broader human question.
+Keep the details that make it Burlington. Ask what a neighbour would repeat before explaining the rules of a sport, the stage of a development application or the size of a survey. Try that as the lead and check it against the evidence. If the only interesting detail needs a primer, look for a better angle. Preserve practical guides for readers with a specific need.
+
+For example, a swimmer’s 50 points required an explanation of scoring. The same swimmer won gold in karate before making Ontario’s swim team. Use the two sports to introduce the athlete. Keep the race and its result in the story.
 
 Examples:
 

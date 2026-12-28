@@ -252,6 +252,8 @@
     const heading = document.getElementById('latestTitle');
     if (heading) {
       const filtering = search?.value.trim() || (select && select.value !== 'all');
+      document.querySelector('.originals')?.toggleAttribute('hidden', Boolean(filtering));
+      heading.closest('.news-count')?.classList.toggle('is-filtered', Boolean(filtering));
       heading.textContent = filtering ? (matches.length === 1 ? '1 story' : matches.length + ' stories') : 'Latest';
     }
     const baseLimit = isMobile() ? INITIAL_MOBILE : INITIAL_DESKTOP;

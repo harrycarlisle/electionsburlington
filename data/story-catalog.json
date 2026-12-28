@@ -1773,7 +1773,8 @@
       "surfaces": [
         "latest"
       ],
-      "headline": "Millcroft Phase 2 proposes 138 homes. It has not been approved.",
+      "headline": "Burlington rejected 138 homes at Millcroft. Can they still be built?",
+      "deck": "Ontario changed the zoning on part of the golf course after council voted against the plan.",
       "label": "Development",
       "labelEssential": true,
       "url": "articles/millcroft-phase-2-138-homes.html",
@@ -1800,7 +1801,7 @@
         "millcroft",
         "housing"
       ],
-      "credit": "Burlington News illustration · Illustrative view",
+      "credit": "Burlington News illustration",
       "imageRights": "Burlington News editorial illustration"
     },
     {
@@ -1875,7 +1876,8 @@
       "surfaces": [
         "latest"
       ],
-      "headline": "What 26,503 fish revealed about a damaged marsh.",
+      "headline": "Why do goldfish thrive in Cootes Paradise?",
+      "deck": "In August 2025, researchers sampled two nearby marshes. Native fish dominated only one of them.",
       "label": "Nature",
       "labelEssential": true,
       "url": "articles/fishway-26000-fish.html",

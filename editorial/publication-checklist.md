@@ -5,6 +5,8 @@ The writer completes this list. A second pass—human or automated—must be abl
 ## Pitch gate
 
 - [ ] The story has one clear narrative question.
+- [ ] A neighbour who has never followed this topic can see why the answer is worth knowing. If a score, phase or count needs explaining first, try the human story, local consequence or surprise.
+- [ ] A service headline makes the task or decision obvious. Prices, deadlines and safety instructions are easy to find.
 - [ ] Burlington is essential to the story.
 - [ ] The reveal is surprising because of evidence, not phrasing.
 - [ ] The archive does not already contain the same story.

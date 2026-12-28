@@ -150,3 +150,55 @@ html body main:is(.article,#main.edition,#main.lakeshore,#main.budget) :is(.arti
   .reader-switch{display:none!important}
 }
 html body main.article .article-body a[href^="tel:"]{display:inline-block;max-width:100%;overflow-wrap:anywhere}
+
+/* The same left edge, headline and deck across news, past editions and explainers. */
+html body main.article .article-head,
+html body main#main.edition .year-story > .year-rubric {
+  max-width:660px!important;
+  width:100%!important;
+  margin-inline:auto!important;
+  padding-inline:0!important;
+  box-sizing:border-box;
+}
+html body main:is(.article,#main.edition,#main.lakeshore,#main.budget) :is(.article-head,.year-story,.lakeshore article,.budget article) > h1 {
+  box-sizing:border-box;
+  width:100%!important;
+  max-width:660px!important;
+  margin-inline:auto!important;
+  margin-bottom:.34em!important;
+  font:700 clamp(2rem,1.1rem + 4vw,3.04rem)/1.08 "Iowan Old Style",Georgia,serif!important;
+  letter-spacing:-.029em!important;
+  text-wrap:balance!important;
+  color:var(--reading-ink)!important;
+}
+html body main:is(.article,#main.edition,#main.lakeshore,#main.budget) :is(.article-head,.year-story,.lakeshore article,.budget article) > :is(.intro,.standfirst,.dek,.article-deck,.year-deck) {
+  width:100%!important;
+  max-width:660px!important;
+  box-sizing:border-box;
+  margin:0 auto 14px!important;
+  color:var(--reading-muted)!important;
+  font:400 clamp(1.09rem,1rem + .4vw,1.25rem)/1.43 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif!important;
+  text-wrap:pretty;
+}
+html body main:is(.article,#main.edition,#main.lakeshore,#main.budget) .reader-row {
+  border-top:1px solid color-mix(in srgb,var(--reading-muted) 22%,transparent);
+  padding:5px 0;
+}
+html body main:is(.article,#main.edition) :is(.article-hero,.year-story>.year-photo)>figcaption{
+  position:static!important;
+  opacity:1!important;
+  transform:none!important;
+  max-width:none!important;
+  text-shadow:none!important;
+  background:none!important;
+  padding:0!important;
+  margin:7px 0 0!important;
+  text-align:left!important;
+  font-size:.875rem!important;
+  line-height:1.43!important;
+}
+@media (max-width:600px) {
+  body:has(>main#main.edition .year-story), body:has(>main#main:is(.lakeshore,.budget)) {margin-inline:0!important}
+  html body main:is(#article.article,#main.edition:has(.year-story),#main.lakeshore,#main.budget) {padding-inline:clamp(16px,4.65vw,22px)!important}
+  html body main:is(#article.article,#main.edition,#main.lakeshore,#main.budget) :is(.article-head,.year-story,.lakeshore article,.budget article)>h1 {font-size:clamp(1.94rem,7.8vw,2.34rem)!important}
+}

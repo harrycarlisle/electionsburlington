@@ -98,15 +98,20 @@ assert(!/<footer class="site-footer">/.test(homepage), 'legacy homepage footer i
 const exploreLive = readFileSync(new URL('../homepage-explore-live.js', import.meta.url), 'utf8');
 // Exercise the live renderer so the test covers both the class and the destination.
 const grid = {children:[{},{ }],replaceChildren(...rows){this.children=rows}};
-const sample = {id:'free-skate',feed:'city',end:new Date(Date.now()+3600000).toISOString(),verifiedAt:new Date().toISOString(),title:'Free skate',venue:'Arena'};
+const sample = {id:'free-skate',feed:'skating',start:'2026-12-29T02:30:00Z',dateLabel:'Mon, Dec 28 · 9:30 p.m.',isFree:true,end:new Date(Date.now()+3600000).toISOString(),verifiedAt:new Date().toISOString(),title:'Free holiday skate at Aldershot Arena',venue:'Aldershot Arena'};
 runInNewContext(exploreLive, {
-  document:{querySelector:()=>grid, createElement:tag=>({tag,append(){}}),addEventListener(){}},
-  fetch:async()=>({ok:true,json:async()=>({events:[sample, sample, {...sample,feed:'library',id:'books'}]})}),
+  document:{querySelector:()=>grid, createElement:tag=>({tag,children:[],append(...nodes){this.children.push(...nodes)}}),addEventListener(){}},
+  fetch:async()=>({ok:true,json:async()=>({events:[sample, sample, {...sample,feed:'library',id:'books',title:'Storytime',venue:'Library'}]})}),
   setInterval(){}
 });
 await new Promise(resolve=>setImmediate(resolve));
 assert(grid.children.length===2 && grid.children.every(a=>a.tag==='a' && a.className.split(' ').includes('pick-card')), 'live Explore cards preserve Top Picks markup');
 assert(grid.children[0].href==='/explore/?event=free-skate' && grid.children[1].href==='/explore/?event=books','live Explore cards link to different sources');
+
+const [day, eventCopy] = grid.children[0].children;
+assert(day.tag==='time' && day.children[1].textContent==='28' && eventCopy.children[0].textContent==='Mon · 9:30 p.m.', 'Toronto date survives a UTC midnight crossing');
+assert(eventCopy.children[1].textContent==='Holiday skate' && eventCopy.children[2].textContent==='Aldershot Arena · Free','skate price and location appear once');
+assert(grid.children[1].children[1].children[1].textContent==='Storytime','keep organizer title for library events');
 
 const siteExtra = readFileSync(new URL('../site-extra.js', import.meta.url), 'utf8');
 const footerFunction = siteExtra.match(/function ensureFooter\(\)[\s\S]*?\n  }/)?.[0] || '';

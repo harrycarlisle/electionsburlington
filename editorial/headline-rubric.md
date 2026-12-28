@@ -7,10 +7,21 @@ Score each candidate headline from 0–2 on every line. A publishable headline n
 | Accuracy | Overstates or is unsupported | Technically true but imprecise | Exact and fully sourced |
 | Clarity | Reader cannot predict the story | Understandable after rereading | Immediate promise |
 | Specificity | Generic nouns and verbs | One concrete element | Concrete subject, action or number |
-| Curiosity | Withholds the whole subject | Mild unanswered question | Strong factual open loop |
+| Curiosity | Withholds the subject or requires specialist knowledge | Clear only to existing followers | A newcomer can see the stakes or wants to resolve a surprise |
 | Burlington relevance | City could be swapped out | Regional with a local angle | Burlington is essential |
 | Human stakes | Abstract system only | Stakes implied | Reader can see who or what changes |
 | Brevity and rhythm | Bloated or awkward | Serviceable | Clean aloud and strong on mobile |
+
+## Who would tell a neighbour?
+
+Try two versions of the pitch. One says what happened. The other says why someone who never follows the beat might stop to read. Compare both with the records. The second version only works if the reporting delivers on it.
+
+- With a sport, try the person before the score. A karate gold medallist making Ontario’s swim team is a story a non-swimmer can tell.
+- With a decision, show what people could lose, pay for or still see built. A file number can wait.
+- With a count, ask what it revealed. A familiar fish surviving a difficult summer makes the marsh easier to picture.
+- Keep numbers that carry their own meaning. Two minutes from gold, a $10 lunch and a road closed until Friday all do useful work.
+
+Read services for usefulness first. A reader looking for parking hours should get the hours quickly. Avoid adding suspense to a safety notice.
 
 ## Required pass
 
@@ -39,4 +50,4 @@ Use patterns only when the reporting naturally fits them:
 - **The precise reversal:** Burlington built a bridge to remove trucks—then charged them to avoid it.
 - **The local origin:** How one narrow menu became a Burlington ritual.
 - **The documented time jump:** One Burlington day, 180 years apart.
-- **The revealing count:** What 26,503 fish revealed about a damaged marsh.
+- **The familiar subject:** Why do goldfish thrive in Cootes Paradise?

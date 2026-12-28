@@ -160,7 +160,7 @@
       'back-to-school-2026': ["/assets/optimized/back-to-school.webp","Students walking toward a school entrance beside a yellow school bus.","Burlington News visual"],
       'burlington-rabies-bat-2026': ["/assets/editorial/dec26/bat.webp","A bat hangs under the eaves of a house at dusk.","Burlington News illustration"],
       'fishway-26000-fish': ['/assets/home/fishway.webp', 'Cootes Paradise Fishway', 'Photo credit in source story'],
-      'millcroft-phase-2-138-homes': ["/assets/editorial/dec26/fairway.webp","A line of homes borders a golf green in the early morning.","Burlington News illustration · Illustrative view"],
+      'millcroft-phase-2-138-homes': ["/assets/editorial/dec26/fairway.webp","A line of homes borders a golf green in the early morning.","Burlington News illustration"],
       'nelson-quarry-tribunal-decision': ["/assets/editorial/dec26/quarry.webp","An open quarry with exposed rock and a tree line in the distance.","Burlington News visual"],
       'ontario-student-rights-school': ["/assets/editorial/dec26/phone.webp","A student puts a phone into a backpack in a classroom.","Burlington News illustration"],
       'ribfest-2026': ["/assets/optimized/rib-fest.webp","Ribs cooking on a grill at Burlington Ribfest.","Burlington News visual"],

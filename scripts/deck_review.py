@@ -13,14 +13,36 @@ VAGUE = re.compile(r"\b(?:may surprise you|you won.t believe|more than meets the
                    r"not the most important one|the public records point to a larger problem)\b",re.I)
 SERVICE = {'traffic','weather','public safety','service alert','public notice','breaking','emergency'}
 
+# Narrow prompts for the editor. Never rewrite a headline or adjust a story's rank here.
+SCORE = re.compile(r"\b\d+(?:\.\d+)?[ -](?:points?|pts|assists?|rebounds?|saves?)\b", re.I)
+STAKES = re.compile(
+    r"\b(?:wins?|won|beats?|beat|lost|loss|defeat\w*|victory|behind|ahead|away|"
+    r"advanc\w+|qualif\w+|clinche?\w*|eliminat\w+|medal\w*|gold|record\w*|"
+    r"finals?|title|playoffs?|comeback|overtime|tie[ds]?|short|shy|miss\w*)\b", re.I)
+OPAQUE_COUNT = re.compile(r"^what\s+[\d,]+\s+.{1,55}\b(?:revealed|tell us|told us|showed)\s+about\b", re.I)
+PROCESS = re.compile(r"\b(?:phase\s+(?:\d+|[ivx]+)|application|proposal|by-?law|tribunal)\b.*\bwhat (?:happens|comes) next\?", re.I)
+
+def angle_review(title, section):
+    """Catch a few common cases where readers have to supply the stakes."""
+    if section.lower() in SERVICE:
+        return []
+    if SCORE.search(title) and not STAKES.search(title) and (
+            'sport' in section.lower() or re.search(r'\b(scored?|earned|seconds|goals?|athlete|swimmer|player)\b', title, re.I)):
+        return ['Can a non-fan tell what the score means? Try the athlete, turning point or outcome first.']
+    if OPAQUE_COUNT.search(title):
+        return ['Name the discovery or a familiar subject. Can a reader judge the count without a baseline?']
+    if PROCESS.search(title):
+        return ['Replace the procedural question with the concrete decision a neighbour cares about.']
+    return []
+
 def words(text):
     return set(re.findall(r"[a-z0-9]+", text.casefold())) - {'the','at','in','a','is','it','an','of','to','on','for','and'}
 
 def review(headline, deck, section=''):
     title, deck = headline.strip(), deck.strip()
-    notes = []
+    notes = angle_review(title, section)
     if not deck:
-        return ['Add a deck with a specific local detail.']
+        return notes + ['Add a deck with a specific local detail.']
     if VAGUE.search(deck):
         notes.append('Replace generic suspense with a concrete observation.')
     if re.match(r'^(?:This|That|It|They|He|She)\b', deck, re.I) and not words(deck) & words(title):
@@ -40,7 +62,7 @@ def audit(root=ROOT):
     for item in entries:
         doc=(root/item['url'].strip('/')/'index.html').read_text()
         title=extract(doc,r'<h1[^>]*>(.*?)</h1>')
-        deck=extract(doc,r'<p[^>]*class="(?:year-deck|article-deck|deck)"[^>]*>(.*?)</p>')
+        deck=extract(doc,r'<p[^>]*class="(?:year-deck|article-deck|deck|dek)"[^>]*>(.*?)</p>')
         if not deck:
             deck=extract(doc,r'<meta name="description" content="([^"]*)"')
         issues=review(title,deck,item.get('section',item.get('label','')))

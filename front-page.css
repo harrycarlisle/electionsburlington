@@ -1,0 +1,329 @@
+/* Shared colours and type for the front page and news archive. */
+body.home-page, main.updates-page {
+  --paper-ink:#10243c;
+  --paper-secondary:#455972;
+  --paper-link:#085e9e;
+  --paper-rule:#d3dce5;
+  --paper-tint:#edf5fb;
+  --paper-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;
+  --paper-serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --page-gap:clamp(16px,4.65vw,28px);
+}
+html[data-theme=dark] :is(body.home-page,main.updates-page) {
+  --paper-ink:#f3f6fa;
+  --paper-secondary:#c0ceda;
+  --paper-link:#89cdff;
+  --paper-rule:#35424c;
+  --paper-tint:#192c39;
+}
+html body.home-page #main :is(.top-story,.pick-card) {
+  background:transparent!important;
+  border:0!important;
+  box-shadow:none!important;
+  border-radius:0!important;
+  padding:0!important;
+  min-width:0;
+  overflow:visible!important;
+}
+html body.home-page #main :is(.top-image,.pick-image) {
+  border-radius:10px!important;
+  overflow:hidden!important;
+  background:var(--paper-tint)!important;
+}
+html body.home-page #main .top-copy {padding:18px 0 0!important}
+html body.home-page #main .top-copy h1 {
+  font:700 clamp(1.9rem,3.2vw,2.85rem)/1.07 var(--paper-serif)!important;
+  color:var(--paper-ink)!important;
+  letter-spacing:-.032em!important;
+  text-wrap:balance;
+}
+html body.home-page #main .top-copy p {
+  margin:12px 0 0!important;
+  color:var(--paper-secondary)!important;
+  font:400 clamp(1.0625rem,1.4vw,1.1875rem)/1.46 var(--paper-sans)!important;
+  text-wrap:pretty;
+}
+html body.home-page #main .mini-heading {
+  display:flex!important;
+  justify-content:space-between!important;
+  gap:8px!important;
+  align-items:baseline!important;
+  flex-wrap:wrap!important;
+  padding:0 0 9px!important;
+  border-bottom:2px solid var(--paper-ink)!important;
+}
+html body.home-page #main .mini-heading h2 {
+  color:var(--paper-ink)!important;
+  font:730 clamp(1.375rem,2vw,1.75rem)/1.15 var(--paper-sans)!important;
+  letter-spacing:-.035em!important;
+}
+html body.home-page #main .mini-heading a {
+  color:var(--paper-link)!important;
+  font:600 .9rem/1.4 var(--paper-sans)!important;
+  text-transform:none!important;
+  letter-spacing:0!important;
+  padding-block:5px!important;
+}
+html body.home-page #main .pick-grid {margin-top:18px!important;gap:26px!important}
+html body.home-page #main .pick-card:not(.upcoming-pick) :is(h3,.pick-hook,.kicker) {
+  padding:0!important;
+  margin:9px 0 0!important;
+  text-wrap:pretty;
+}
+html body.home-page #main .pick-card h3 {
+  font:700 1.29rem/1.19 var(--paper-sans)!important;
+  letter-spacing:-.019em!important;
+  color:var(--paper-ink)!important;
+}
+html body.home-page #main :is(.pick-card .kicker,#latestList small) {
+  font:650 .8125rem/1.35 var(--paper-sans)!important;
+  color:var(--paper-link)!important;
+  letter-spacing:.005em!important;
+  text-transform:none!important;
+}
+html body.home-page #main .pick-card .pick-hook {
+  color:var(--paper-secondary)!important;
+  font:400 1rem/1.46 var(--paper-sans)!important;
+}
+html body.home-page #main #latestList {margin:0!important;display:block!important}
+html body.home-page #main #latestList > a {
+  display:flex!important;
+  align-items:center!important;
+  gap:16px!important;
+  padding:18px 0!important;
+  min-width:0!important;
+  border:none!important;
+  border-bottom:1px solid var(--paper-rule)!important;
+}
+html body.home-page #main #latestList > a > span {display:flex!important;align-items:baseline!important;flex-wrap:wrap!important;column-gap:10px!important;row-gap:6px!important;min-width:0!important;flex:1}
+html body.home-page #main #latestList :is(time,small,strong){margin:0!important;padding:0!important;width:auto!important}
+html body.home-page #main #latestList time {
+  color:var(--paper-secondary)!important;
+  text-transform:none!important;
+  letter-spacing:0!important;
+  font:400 .8125rem/1.35 var(--paper-sans)!important;
+}
+html body.home-page #main #latestList strong {
+  order:3;
+  flex-basis:100%;
+  color:var(--paper-ink)!important;
+  font:700 clamp(1.09rem,1.45vw,1.3125rem)/1.23 var(--paper-sans)!important;
+  letter-spacing:-.02em!important;
+  text-wrap:pretty;
+}
+html body.home-page #main #latestList img.latest-thumb {
+  flex:none!important;
+  display:block!important;
+  width:clamp(80px,22vw,108px)!important;
+  height:auto!important;
+  aspect-ratio:1.12;
+  object-fit:cover;
+  border-radius:7px!important;
+}
+html body.home-page #main .explore-band {border:0!important;padding:0!important}
+html body.home-page #main .explore-band .pick-grid {
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:start!important;
+  margin-top:0!important;
+}
+html body.home-page #main .explore-band a.upcoming-pick {
+  display:flex!important;
+  align-items:flex-start!important;
+  gap:clamp(13px,2vw,20px)!important;
+  padding:22px 0!important;
+  color:var(--paper-ink)!important;
+}
+html body.home-page #main .event-day {
+  display:grid;
+  justify-items:center;
+  flex:none;
+  width:3.4rem;
+  background:var(--paper-tint);
+  border-radius:8px;
+  padding:.48rem 0;
+  color:var(--paper-link);
+  font:700 .77rem/1.2 var(--paper-sans);
+  text-transform:uppercase;
+  letter-spacing:.06em;
+}
+html body.home-page #main .event-day b {
+  color:var(--paper-ink);
+  font:700 1.55rem/1.14 var(--paper-sans);
+  letter-spacing:-.04em;
+}
+html body.home-page #main .event-copy {min-width:0;overflow-wrap:anywhere}
+html body.home-page #main .event-copy .event-time {
+  font:600 .9375rem/1.4 var(--paper-sans);
+  color:var(--paper-link);
+}
+html body.home-page #main .event-copy h3 {margin:5px 0 0!important;padding:0!important}
+html body.home-page #main .event-copy :is(.event-place,.event-note) {
+  margin:5px 0 0!important;
+  padding:0!important;
+  color:var(--paper-secondary)!important;
+  font:400 1rem/1.42 var(--paper-sans)!important;
+  text-wrap:pretty;
+}
+html body.home-page #main .event-copy .event-place {font-weight:550!important;color:var(--paper-ink)!important}
+html body.home-page #main .explore-band .pick-card:not(.upcoming-pick){margin-top:20px!important}
+html body.home-page #main .home-work-band {
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:14px 24px;
+  background:var(--paper-tint)!important;
+  margin:18px 0 0!important;
+  padding:22px 24px!important;
+  border:0!important;
+  box-sizing:border-box!important;
+  width:100%!important;
+  max-width:none!important;
+  border-radius:10px!important;
+}
+html body.home-page #main .home-work-band h2 {font:700 1.24rem/1.25 var(--paper-sans)!important;letter-spacing:-.02em!important;color:var(--paper-ink)!important}
+html body.home-page #main .home-work-copy {font:400 1rem/1.45 var(--paper-sans)!important;margin:5px 0 0!important;color:var(--paper-secondary)!important}
+html body.home-page #main .home-work-cta {margin:0!important;padding:6px 0!important;background:none!important;color:var(--paper-link)!important;font:650 1rem/1.25 var(--paper-sans)!important}
+html body.home-page .site-legal-footer {margin-top:38px!important}
+html body.home-page .site-legal-footer .footer-news-brand p {font-size:.9rem!important}
+html body.home-page .site-legal-footer a {font-size:.925rem!important;line-height:1.5!important}
+html[data-theme=dark] body.home-page .site-legal-footer .news-brand-mark {filter:brightness(0) invert(1)!important}
+html body.home-page #main :is(a.top-story,.top-story a,.pick-card,#latestList a):hover :is(h1,h3,strong) {text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.14em}
+@media (max-width:980px) {
+  html body.home-page #main.home-main.shell {
+    display:block!important;
+    width:calc(100% - 2 * var(--page-gap))!important;
+    margin:16px auto 0!important;
+    padding:0!important;
+  }
+  html body.home-page #main.home-main.shell > :is(.lead-grid,.newest,.lower-grid,.explore-band,.home-work-band,.breaking-now) {
+    margin-inline:0!important;
+    width:100%!important;
+    max-width:none!important;
+  }
+  html body.home-page #main.home-main.shell > :is(.newest,.lower-grid,.explore-band) {margin-top:32px!important}
+  html body.home-page #main .top-copy h1 {font-size:clamp(1.825rem,7.45vw,2.25rem)!important}
+  html body.home-page #main .top-copy {padding:16px 0 0!important}
+  html body.home-page #main .top-image {aspect-ratio:1.8!important}
+  html body.home-page #main #latestList > a {gap:14px!important}
+}
+@media (max-width:690px) {
+  html body.home-page #main .explore-band .pick-grid {grid-template-columns:minmax(0,1fr)!important;gap:0!important}
+  html body.home-page #main .explore-band .upcoming-pick + .upcoming-pick {border-top:1px solid var(--paper-rule)!important}
+  html body.home-page #main .home-work-band {padding:18px 20px!important;gap:7px}
+}
+@media (max-width:355px) {
+  html body.home-page #main #latestList img.latest-thumb {width:72px!important}
+}
+/* More space for the story than the filters, including when the type is enlarged. */
+html body #main.updates-page {
+  width:min(calc(100% - var(--page-gap) * 2),1160px)!important;
+  margin:30px auto 72px!important;
+  color:var(--paper-ink);
+}
+html body #main.updates-page .news-mast {margin:0!important}
+html body #main.updates-page .news-mast h1 {
+  color:var(--paper-ink)!important;
+  font:700 clamp(2.25rem,4vw,3.25rem)/1.08 var(--paper-serif)!important;
+  letter-spacing:-.03em!important;
+}
+html body #main.updates-page .news-years {
+  display:flex;
+  flex-wrap:wrap;
+  gap:4px 20px;
+  align-items:center;
+  margin:4px 0 0!important;
+}
+html body #main.updates-page .news-years a {padding:9px 0;color:var(--paper-link)!important;font:600 .975rem/1.4 var(--paper-sans)!important}
+html body #main.updates-page .news-tools {
+  display:grid!important;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,9.6rem),1fr))!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:10px 0 22px!important;
+}
+html body #main.updates-page .news-tools label {display:block!important;position:relative!important;min-width:0}
+html body #main.updates-page .news-tool-label,
+html body #main.updates-page .news-count:not(.is-filtered) {
+  position:absolute!important;
+  width:1px!important;height:1px!important;overflow:hidden!important;
+  padding:0!important;border:none!important;clip-path:inset(50%)!important;margin:-1px!important;
+}
+html body #main.updates-page .news-tools :is(input,select) {
+  height:3rem!important;
+  padding:0 11px!important;
+  width:100%!important;
+  min-width:0!important;
+  border:1px solid var(--paper-secondary)!important;
+  border-radius:8px!important;
+  color:var(--paper-ink)!important;
+  font:500 1rem/1.25 var(--paper-sans)!important;
+  text-overflow:ellipsis;
+}
+html body #main.updates-page .news-search-wrap #newsFilter {padding-right:29px!important}
+html body #main.updates-page .news-search-icon {width:17px;right:10px;top:50%!important;transform:translateY(-50%)!important;pointer-events:none}
+html body #main.updates-page .news-search-wrap:has(input:not(:placeholder-shown)) .news-search-icon{display:none!important}
+html body #main.updates-page :is(.news-card-copy,.original-card) :is(small,strong,p) {
+  text-transform:none!important;
+  text-wrap:pretty;
+  margin:6px 0 0!important;
+  letter-spacing:0!important;
+}
+html body #main.updates-page :is(.news-card-copy,.original-card) small {
+  font:600 .85rem/1.4 var(--paper-sans)!important;
+  color:var(--paper-link)!important;
+}
+html body #main.updates-page :is(.news-card-copy,.original-card) strong {
+  display:block;
+  font:700 clamp(1.23rem,1.65vw,1.5rem)/1.2 var(--paper-sans)!important;
+  color:var(--paper-ink)!important;
+  letter-spacing:-.02em!important;
+}
+html body #main.updates-page :is(.news-card-copy,.original-card) p {
+  font:400 1rem/1.46 var(--paper-sans)!important;
+  color:var(--paper-secondary)!important;
+}
+html body #main.updates-page :is(.news-card,.original-card):hover strong{text-decoration:underline;text-underline-offset:.15em}
+html body #main.updates-page .news-card-media {border-radius:9px!important}
+@media(min-width:870px){
+  html body #main.updates-page {display:grid;grid-template-columns:minmax(0,1fr) minmax(380px,46%);align-items:center;row-gap:24px}
+  html body #main.updates-page > section {grid-column:1/-1;min-width:0}
+  html body #main.updates-page .news-tools {margin:0!important}
+}
+@media(max-width:600px) {
+  html body #main.updates-page {margin-top:22px!important}
+  html body.home-page .header #headerLive .now-card-copy > :first-child {font-size:.93rem!important}
+  html body.home-page .header #headerLive .now-card-copy > :last-child {font-size:.78rem!important}
+}
+@media(max-width:22em) {
+  html body #main.updates-page .news-tools {grid-template-columns:minmax(0,1fr)!important}
+}
+html body :is(#main.updates-page,#main.home-main) :is(a,select,button,input):focus-visible {
+  outline:3px solid var(--paper-link)!important;outline-offset:3px!important
+}
+
+/* Make room for long words and controls at large text sizes. */
+html body #main.updates-page .originals[hidden] {display:none!important}
+@media(max-width:600px) {
+  html body.home-page .header #headerLive {
+    container: utility / inline-size;
+    font-size:1rem;
+  }
+  html body.home-page #main :is(.explore-band,#latestList) {container: local-list / inline-size;font-size:1rem}
+  html body #main.updates-page .news-tools select {padding-inline:7px!important}
+}
+@container utility (max-width: 15.6rem) {
+  html body.home-page .header #headerLive .now-card {padding-right:57px!important}
+  html body.home-page .header #headerLive .now-icon {display:none!important}
+}
+@container utility (max-width: 10rem) {
+  html body.home-page .header #headerLive .now-card-copy > :first-child {font-size:max(17px,7cqw)!important}
+  html body.home-page .header #headerLive .now-card-copy > :last-child {font-size:max(14px,6cqw)!important}
+}
+@container local-list (max-width:16.5rem) {
+  html body.home-page #main .explore-band a.upcoming-pick {flex-direction:column}
+  html body.home-page #main .event-day {display:flex;align-items:center;gap:8px;width:auto;padding:.25rem .6rem}
+  html body.home-page #main .event-day b {font-size:1rem}
+  html body.home-page #main #latestList img.latest-thumb {display:none!important}
+}
