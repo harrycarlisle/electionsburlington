@@ -10,7 +10,7 @@
   const DISTINCT_MEDIA_WINDOW = 6;
   const TORONTO_TZ = 'America/Toronto';
   let expanded = false;
-  let cards = [];
+  let cards = [...grid.querySelectorAll('.news-card')];
 
   const esc = value => String(value || '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const normalizeImage = value => {
@@ -25,7 +25,6 @@
     try { return new URL(raw, location.origin).pathname.toLowerCase(); }
     catch (_) { return raw.toLowerCase(); }
   };
-  const unique = values => [...new Set(values.filter(Boolean))];
   const publicPath = value => {
     let raw = String(value || '').trim();
     if (!raw) return '';
@@ -45,7 +44,7 @@
   const topicFor = item => {
     if (['city','sports','roads','history','schools','food','election','public-safety'].includes(item?.topic)) return item.topic;
     const topic = `${item?.topic || ''} ${item?.label || ''} ${(item?.subjects || []).join(' ')}`.toLowerCase();
-    if (/public.?safety|police|crime|fire|emergency/.test(topic)) return 'public-safety';
+    if (/public.?safety|public.?health|police|crime|fire|emergency/.test(topic)) return 'public-safety';
     if (/traffic|road|transport|transit|e.?scooter|closure/.test(topic)) return 'roads';
     if (/school|student|education/.test(topic)) return 'schools';
     if (/food|event|restaurant|ribfest|festival|business|cafe/.test(topic)) return 'food';
@@ -68,20 +67,17 @@
     if (/candidate|election|ward|vote|ballot/.test(subjectText)) tokens.add('election');
     return [...tokens].join(' ');
   };
-  const timestamp = item => item?.publishedAt || item?.datePublished || item?.published || item?.activeFrom || item?.date || '';
-  const stampValue = item => {
-    const raw = timestamp(item);
-    const parsed = Date.parse(raw || '');
-    if (Number.isFinite(parsed)) return parsed;
-    const day = /^\d{4}-\d{2}-\d{2}$/.test(raw) ? Date.parse(`${raw}T12:00:00-04:00`) : NaN;
-    return Number.isFinite(day) ? day : 0;
-  };
+  const timestamp = item => item?.publishedAt || item?.datePublished || item?.published || item?.date || item?.activeFrom || '';
+  const calendarDay = /^\d{4}-\d{2}-\d{2}$/;
+  const torontoDay = new Intl.DateTimeFormat('en-CA', {timeZone:TORONTO_TZ, year:'numeric', month:'2-digit', day:'2-digit'});
   const dateLabel = value => {
-    const time = Date.parse(value || '');
+    // Date-only records name a local calendar day. UTC midnight would display a day early in Toronto.
+    const time = Date.parse(calendarDay.test(value) ? value + 'T12:00:00Z' : value);
     if (!Number.isFinite(time)) return 'Recent';
     const now = Date.now();
-    const dayOf = date => new Date(date).toLocaleDateString('en-CA',{timeZone:TORONTO_TZ});
+    const dayOf = torontoDay.format;
     if (dayOf(time) === dayOf(now)) {
+      if (calendarDay.test(value)) return 'Today';
       const hours = Math.max(0, Math.floor((now - time) / 3600000));
       return hours < 1 ? 'Just now' : `${hours} hour${hours === 1 ? '' : 's'} ago`;
     }
@@ -93,42 +89,14 @@
     if (!gates) return true;
     return ['evidence','burlington','imageRights','duplicate'].every(key => gates[key] === 'passed');
   };
-  const isPublishedNow = item => {
-    const start = Date.parse(item?.activeFrom || item?.published || item?.publishedAt || '');
-    return !Number.isFinite(start) || start <= Date.now();
-  };
+  const eligible = item => !item?.archiveHidden && gatesPass(item) &&
+    [item?.activeFrom, timestamp(item)].every(value => !value || (calendarDay.test(value)
+      ? value <= torontoDay.format(Date.now()) : Date.parse(value) <= Date.now()));
   const isOwnedStory = item => {
     const raw = String(item?.url || item?.path || '');
     return /^(\/?stories\/|\/?articles\/)/.test(raw) || raw.startsWith(location.origin);
   };
   const mergedItem = (item, overrides) => ({...item,...(overrides?.[String(item?.id || '')] || {})});
-
-  const TOPIC_MEDIA = {
-    'public-safety': ['/assets/editorial/halton-police-dusk.webp','/assets/stories/public-safety/halton-police-crime-burlington.webp','/assets/optimized/cops-2.webp'],
-    roads: ['/assets/optimized/road-closure.webp','/assets/upper-middle-construction.png','/assets/optimized/e-scooter.webp'],
-    schools: ['/assets/optimized/back-to-school.webp','/assets/home/school-rights.webp'],
-    food: ['/assets/local-business/nostalgia-games-cafe.webp','/assets/optimized/rib-fest.webp','/assets/home/ribs.webp'],
-    sports: ['/assets/optimized/ultimate-frisbee-burlington.webp','/assets/sports/burlington-ultimate-toss-bosses.webp','/assets/editorial/sports-collage.webp'],
-    history: ['/assets/home/skyway-reader.webp','/assets/editorial/skyway-then-now.webp','/assets/editorial/skyway-alternatives-v2.webp'],
-    election: ['/assets/editorial/dec26/wards.webp'],
-    city: ['/assets/condo-construction.png','/assets/editorial/dec26/prefabrication.webp','/assets/stories/data-centre/proposed-data-centre-3110-south-service-road.webp'],
-    burlington: ['/assets/editorial/explore-collage.webp','/assets/explore/brant-street-pier.webp']
-  };
-
-  function resolveMedia(item, path) {
-    const image = normalizeImage(item?.image);
-    const className = 'news-card-media';
-    const topic = topicFor(item);
-    const candidates = image ? [image] : unique(TOPIC_MEDIA[topic] || TOPIC_MEDIA.burlington);
-    const primary = candidates[0] || '/assets/editorial/home-share.webp';
-    return {
-      type:'image',
-      key:mediaKey(primary),
-      primary,
-      candidates,
-      html:`<div class="${className}" data-card-media><img data-card-image src="${esc(primary)}" alt="${esc(item?.alt || item?.headline || 'Burlington News')}" loading="lazy" decoding="async"></div>`
-    };
-  }
 
   function renderStory(item) {
     const path = publicPath(item.url || item.path);
@@ -139,26 +107,17 @@
     card.href = path;
     if (item.id) card.dataset.storyId = item.id;
     card.dataset.topic = topicTokens(item);
-    card.dataset.keywords = (item.subjects || []).join(' ');
-    card.dataset.published = timestamp(item);
+    card.dataset.keywords = [...(item.subjects || []), item.keywords || ''].join(' ');
+    if (item.coverage) card.dataset.coverage = item.coverage;
+    else card.dataset.published = timestamp(item);
+    const date = item.coverageLabel || dateLabel(timestamp(item));
     const label = item.label || item.tag || (topicFor(item) === 'public-safety' ? 'Public safety' : 'Burlington');
-    const media = resolveMedia(item,path);
-    card.dataset.mediaKey = media.key;
-    if (media.primary) card.dataset.primaryImage = media.primary;
-    if (media.candidates.length) card.dataset.mediaCandidates = media.candidates.join('|');
-    card.innerHTML = `${media.html}<div class="news-card-copy"><small>${esc(label)} · ${esc(dateLabel(timestamp(item)))}</small><strong>${esc(item.headline)}</strong>${item.deck ? `<p>${esc(item.deck)}</p>` : ''}</div>`;
+    const image = normalizeImage(item.image);
+    const media = image ? `<div class="news-card-media" data-card-media><img data-card-image src="${esc(image)}" alt="${esc(item.alt || '')}" loading="lazy" decoding="async"></div>` : '';
+    card.innerHTML = `${media}<div class="news-card-copy"><small>${esc(label)} · ${esc(date)}</small><strong>${esc(item.headline)}</strong>${item.deck ? `<p>${esc(item.deck)}</p>` : ''}</div>`;
     card.querySelector('img[data-card-image]')?.addEventListener('error', event => {
-      const img = event.currentTarget;
-      const candidates = (card.dataset.mediaCandidates || '').split('|').filter(Boolean);
-      const next = candidates.find(src => mediaKey(src) !== mediaKey(img.src) && !img.dataset.failed?.includes(mediaKey(src)));
-      img.dataset.failed = `${img.dataset.failed || ''}|${mediaKey(img.src)}`;
-      if (next) {
-        img.src = next;
-        card.dataset.mediaKey = mediaKey(next);
-      } else {
-        card.classList.add('news-card-text-only');
-        card.dataset.mediaKey = `text:${card.dataset.storyId || path}`;
-      }
+      event.currentTarget.parentElement.remove();
+      card.classList.add('news-card-text-only');
     });
     return card;
   }
@@ -171,11 +130,13 @@
 
   async function hydrateArchive() {
     try {
-      const [catalogResult, overridesResult, breakingResult, autoResult] = await Promise.allSettled([
+      const [catalogResult, overridesResult, breakingResult, autoResult, indexResult, historyResult] = await Promise.allSettled([
         loadJson('/data/story-catalog.json'),
         loadJson('/data/story-overrides.json'),
         loadJson('/data/breaking-archive.json'),
-        loadJson('/data/auto-published.json')
+        loadJson('/data/auto-published.json'),
+        loadJson('/stories/search-index.json'),
+        loadJson('/news/2024/stories.json')
       ]);
       const catalog = catalogResult.status === 'fulfilled' ? catalogResult.value : {items:[]};
       const overrides = overridesResult.status === 'fulfilled' ? overridesResult.value : {};
@@ -183,36 +144,64 @@
       const auto = autoResult.status === 'fulfilled' ? autoResult.value : {items:[]};
       const merged = new Map();
 
-      (catalog.items || [])
-        .filter(item => item?.headline && isOwnedStory(item) && gatesPass(item) && isPublishedNow(item))
-        .map(item => mergedItem(item, overrides))
-        .forEach(item => {
-          const path = publicPath(item.url || item.path);
-          if (path) merged.set(path, item);
-        });
+      // Keep a feed's decision to withhold a story across every source, including the search index.
+      const blocked = new Set();
+      const allow = (item, path) => {
+        if (!path) return false;
+        if (!eligible(item)) blocked.add(path);
+        return !blocked.has(path);
+      };
+      (catalog.items || []).forEach(raw => {
+        if (!isOwnedStory(raw)) return;
+        const item = mergedItem(raw, overrides);
+        const path = publicPath(item.url || item.path);
+        if (allow(raw, path) && allow(item, path) && item.headline) merged.set(path, item);
+      });
 
-      (auto.items || []).filter(item => !item?.archiveHidden && item?.headline && item?.path).forEach(item => {
-        const path = publicPath(item.path);
-        if (!path || merged.has(path)) return;
+      (auto.items || []).forEach(item => {
+        const path = publicPath(item?.path);
+        if (!allow(item, path) || !item.headline || merged.has(path)) return;
         merged.set(path, {
           ...item,
           id: `auto-${path}`,
           url: path,
           label: item.tag || 'Local update',
-          publishedAt: item.date ? `${item.date}T12:00:00-04:00` : '',
           topic: item.tag || 'city',
           subjects: [item.tag || 'city',item.visual || ''],
           kind: 'brief'
         });
       });
 
-      (breaking.items || []).filter(item => item?.headline && item?.url).forEach(item => {
-        const path = publicPath(item.url);
-        if (!path) return;
+      (breaking.items || []).forEach(item => {
+        const path = publicPath(item?.url);
+        if (!allow(item, path) || !item.headline) return;
         merged.set(path, {...(merged.get(path) || {}),...item,url:path});
       });
 
-      const rows = [...merged.values()].sort((a,b) => stampValue(b) - stampValue(a));
+      // Some canonical stories predate the feeds. Only add them when all gating data is available.
+      const feedsReady = [catalogResult, overridesResult, breakingResult, autoResult].every(result => result.status === 'fulfilled');
+      if (Array.isArray(indexResult.value)) indexResult.value.forEach(item => {
+        const path = item?.url;
+        if (!/^\/stories\/[a-z0-9-]+\/$/.test(path) || !item.title || !allow(item, path)) return;
+        const existing = merged.get(path);
+        if (existing) {
+          merged.set(path, {...existing, keywords: [item.title, item.keywords].join(' ')});
+        } else if (feedsReady && item.date) {
+          merged.set(path, {
+            ...item, headline: item.title, label: item.section,
+            topic: topicFor({label: item.section, subjects: [item.keywords]})
+          });
+        }
+      });
+
+      if (Array.isArray(historyResult.value)) historyResult.value.forEach(item => {
+        if (!/^\/news\/2024\/[a-z0-9-]+\/$/.test(item?.url) || !item.headline || !item.coverageLabel ||
+            !/^2024-\d{2}(-\d{2})?$/.test(item.coverage) || !eligible(item)) return;
+        merged.set(item.url, item);
+      });
+      blocked.forEach(path => merged.delete(path));
+      const sortDate = item => Date.parse(item.coverage || timestamp(item)) || 0;
+      const rows = [...merged.values()].sort((a, b) => sortDate(b) - sortDate(a));
       if (!rows.length) return;
       const fragment = document.createDocumentFragment();
       rows.forEach(item => {
@@ -221,6 +210,7 @@
       });
       if (fragment.childNodes.length) {
         grid.replaceChildren(fragment);
+        cards = [...grid.querySelectorAll('.news-card')];
         expanded = false;
       }
     } catch (_) {
@@ -234,59 +224,13 @@
 
   const isMobile = () => matchMedia('(max-width:760px)').matches;
   const hay = card => `${card.dataset.topic || ''} ${card.dataset.keywords || ''} ${card.textContent || ''}`.toLowerCase();
-  const cardImage = card => card.querySelector('img[data-card-image]') || card.querySelector(':scope > img');
-
-  function prepareExistingMedia(card) {
-    if (card.dataset.mediaKey) return;
-    const image = cardImage(card);
-    const special = card.querySelector('[data-media-key]');
-    if (special) {
-      card.dataset.mediaKey = special.dataset.mediaKey;
-      return;
-    }
-    if (!image) {
-      card.dataset.mediaKey = `text:${card.dataset.storyId || card.href}`;
-      return;
-    }
-    image.dataset.cardImage = '1';
-    const primary = normalizeImage(image.getAttribute('src'));
-    const topic = (card.dataset.topic || 'burlington').split(/\s+/)[0];
-    card.dataset.primaryImage = primary;
-    card.dataset.mediaKey = mediaKey(primary);
-    card.dataset.mediaCandidates = primary || (TOPIC_MEDIA[topic] || TOPIC_MEDIA.burlington).join('|');
-  }
-
-  function resetMedia(card) {
-    card.classList.remove('news-card-text-only');
-    const image = cardImage(card);
-    if (image && card.dataset.primaryImage) image.src = card.dataset.primaryImage;
-    const special = card.querySelector('[data-media-key]');
-    card.dataset.mediaKey = special?.dataset.mediaKey || mediaKey(card.dataset.primaryImage) || `text:${card.dataset.storyId || card.href}`;
-  }
 
   function ensureDistinctMedia(visible) {
-    visible.forEach(resetMedia);
     const used = new Set();
-    visible.forEach((card,index) => {
-      let key = card.dataset.mediaKey || `text:${index}`;
-      if (!used.has(key)) {
-        used.add(key);
-        return;
-      }
-      const image = cardImage(card);
-      const candidates = (card.dataset.mediaCandidates || '').split('|').filter(Boolean);
-      const replacement = candidates.find(src => !used.has(mediaKey(src)));
-      if (image && replacement) {
-        image.src = replacement;
-        key = mediaKey(replacement);
-        card.dataset.mediaKey = key;
-        used.add(key);
-        return;
-      }
-      card.classList.add('news-card-text-only');
-      key = `text:${card.dataset.storyId || index}`;
-      card.dataset.mediaKey = key;
-      used.add(key);
+    visible.forEach(card => {
+      const key = mediaKey(card.querySelector('img')?.getAttribute('src'));
+      card.classList.toggle('news-card-text-only', !key || used.has(key));
+      if (key) used.add(key);
     });
   }
 
@@ -301,11 +245,12 @@
   }
 
   function paint() {
-    cards = [...grid.querySelectorAll('.news-card')];
-    cards.forEach(prepareExistingMedia);
-    cards.sort((a,b) => Date.parse(b.dataset.published || 0) - Date.parse(a.dataset.published || 0));
-    cards.forEach(card => grid.appendChild(card));
     const matches = filteredCards();
+    const heading = document.getElementById('latestTitle');
+    if (heading) {
+      const filtering = search?.value.trim() || (select && select.value !== 'all');
+      heading.textContent = filtering ? (matches.length === 1 ? '1 story' : matches.length + ' stories') : 'Latest';
+    }
     const baseLimit = isMobile() ? INITIAL_MOBILE : INITIAL_DESKTOP;
     const limit = expanded ? Infinity : baseLimit;
     const allowed = new Set(matches.slice(0, limit));

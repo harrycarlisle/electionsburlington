@@ -97,16 +97,30 @@
   }
 
   async function initParking() {
-    const clock = torontoNow();
-    let snow = { declared: false };
+    let snow;
     try { snow = await loadJson('/data/snow-status.json'); } catch (_) {}
-    const state = parkingAnswer(clock, snow);
+    const now = new Date();
+    const clock = torontoNow(now);
+    const stamp = Date.parse(snow?.updated || '');
+    const age = now.getTime() - stamp;
+    const verified = typeof snow?.declared === 'boolean' && snow.season !== 'off'
+      && age >= 0 && age <= 15 * 60 * 1000;
+    const state = verified ? parkingAnswer(clock, snow) : {
+      chip: 'CHECK CITY', kind: 'neutral',
+      answer: 'We can’t confirm whether snow restrictions apply right now. Check the City’s latest notice and the posted signs before you park.'
+    };
     paintChip('parkingChip', state.chip, state.kind);
     setText('parkingAnswer', state.answer);
-    setText('parkingClock', `${clock.weekday} ${formatClock(clock.minutes)} in Burlington`);
-    paintChip('snowChip', snow.declared ? 'SNOW EVENT' : 'NO SNOW EVENT', snow.declared ? 'bad' : 'ok');
-    setText('snowDetail', snow.detail || snow.label || '');
-    setText('parkingUpdated', `Updated ${clock.day} ${formatClock(clock.minutes)}`);
+    setText('parkingClock', clock.weekday + ' ' + formatClock(clock.minutes) + ' in Burlington');
+    if (verified) {
+      paintChip('snowChip', snow.declared ? 'SNOW EVENT' : 'NO SNOW EVENT', snow.declared ? 'bad' : 'ok');
+      setText('snowDetail', snow.detail || snow.label || '');
+      setText('parkingUpdated', 'City status checked at ' + formatClock(torontoNow(new Date(stamp)).minutes) + ' Burlington time.');
+    } else {
+      paintChip('snowChip', 'UNKNOWN', 'neutral');
+      setText('snowDetail', 'Current snow event status is unavailable.');
+      setText('parkingUpdated', '');
+    }
   }
 
   function beachKind(status) {
@@ -144,26 +158,31 @@
   }
 
   async function initGo() {
-    if (!window.BNGoTimes) return;
-    const clock = torontoNow();
-    let data;
-    try { data = await loadJson('/data/go-status.json'); } catch (_) { return; }
-    const route = window.BNGoTimes.findRoute(data, 'BU', 'UN');
-    const upcoming = window.BNGoTimes.upcomingJourneys(route, clock.minutes).slice(0, 6);
+    const go = window.BNGoTimes;
+    if (!go?.currentGoSnapshot) return;
+    let raw;
+    try { raw = await loadJson('/data/go-status.json'); } catch (_) {}
+    const now = new Date();
+    const data = go.currentGoSnapshot(raw, now);
+    const route = go.findRoute(data, 'BU', 'UN');
+    const upcoming = go.upcomingJourneys(route, torontoNow(now).minutes).slice(0, 6);
     const body = document.getElementById('goRows');
-    if (body) {
-      body.innerHTML = upcoming.length
-        ? upcoming.map(journeyRow).join('')
-        : '<tr><td colspan="5">No later Burlington → Union times are in the current file. Check GO Transit.</td></tr>';
-    }
     const first = upcoming[0];
-    const stale = window.BNGoTimes.isLiveStale?.(data) || String(data.dataKind || '').toLowerCase() === 'scheduled';
-    paintChip('goChip', first ? (stale ? 'SCHEDULED' : 'LIVE') : 'UNAVAILABLE', first ? (stale ? 'warn' : 'ok') : 'neutral');
-    setText('goNext', first ? `Next Burlington → Union ${window.BNGoTimes.formatClock(window.BNGoTimes.departureValue(first))}` : 'No later departure in this file');
-    setText('goKind', stale ? 'Showing scheduled times, not live predictions.' : 'Showing the current GO file, including realtime when present.');
-    setText('goUpdated', `Last updated ${data.generatedAt || clock.day}`);
-    const reason = window.BNGoTimes.officialCause?.((data.alerts || []).map(item => `${item.headline || ''} ${item.detail || ''}`).join(' '));
-    setText('goReason', reason || '');
+    if (body) body.innerHTML = upcoming.map(journeyRow).join('');
+    document.getElementById('goBoard').hidden = !first;
+    if (!first) {
+      paintChip('goChip', 'UNAVAILABLE', 'neutral');
+      setText('goNext', 'We can’t verify the next departure from Burlington GO to Union Station.');
+      setText('goKind', '');
+      setText('goReason', '');
+      return;
+    }
+    const live = Boolean(first.computedDeparture);
+    paintChip('goChip', live ? 'LIVE' : 'SCHEDULED', live ? 'ok' : 'warn');
+    setText('goNext', 'Next Burlington → Union ' + go.formatClock(go.departureValue(first)));
+    setText('goKind', live ? 'Live GO prediction.' : 'Scheduled time. Check GO Transit for live changes.');
+    setText('goUpdated', 'GO data as of ' + formatClock(torontoNow(new Date(data.generatedAt)).minutes) + ' Burlington time.');
+    setText('goReason', go.officialCause((data.alerts || []).map(item => item.headline || item.detail || '').join(' ')));
   }
 
   function weekendWindow(clock) {
@@ -218,9 +237,13 @@
   }
 
   const page = document.body.getAttribute('data-authority');
-  if (page === 'parking') initParking();
+  if (page === 'parking' || page === 'go') {
+    const refresh = page === 'parking' ? initParking : initGo;
+    refresh();
+    setInterval(() => { if (!document.hidden) refresh(); }, 60000);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) refresh(); });
+  }
   if (page === 'beach') initBeach();
-  if (page === 'go') initGo();
   if (page === 'weekend') initWeekend();
   if (page === 'taxes') initTax();
 })();

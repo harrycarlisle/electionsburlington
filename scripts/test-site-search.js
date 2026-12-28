@@ -49,3 +49,17 @@ assert.equal(search.ranked('Flight Risk')[0].section, 'Sports fiction');
 assert.equal(search.ranked('PRESTO').length >= 2, true);
 assert.equal(search.ranked('zzzzzzzzzz').length, 0);
 console.log('PASS site search', stories.length, 'canonical stories, title and alias ranking, retries and utility links');
+
+const historical = JSON.parse(readFileSync('news/2024/stories.json', 'utf8'));
+const editionLinks = search.ranked('2024').map(item => item.url);
+for (const record of historical) {
+  assert.equal(search.ranked(record.headline)[0].url, record.url);
+  assert.ok(editionLinks.includes(record.url));
+  const cached = readFileSync('.' + record.url + 'index.html', 'utf8');
+  assert.ok(cached.includes('"temporalCoverage":"' + record.coverage + '"'));
+  assert.doesNotMatch(cached, /datePublished|dateModified|article:published_time/);
+}
+for (const street of ['Putter Place', 'Tecumseh Drive', 'Tweedsmuir Court', 'Locust Street']) {
+  assert.equal(search.ranked(street)[0].url, '/stories/burlington-strangest-street-names/');
+}
+console.log('PASS coverage dates, archive titles and street search');

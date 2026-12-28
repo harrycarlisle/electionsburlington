@@ -164,7 +164,7 @@
     }
     const canonical = document.querySelector('link[rel="canonical"]')?.href || location.href;
     const metas = [
-      ['og:type', isArticle() ? 'article' : 'website'],
+      ['og:type', isArticle() || /^\/news\/\d{4}\/[^/]+\//.test(path) ? 'article' : 'website'],
       ['og:site_name', 'Burlington News'],
       ['og:locale', 'en_CA'],
       ['og:title', document.title || 'Burlington News'],
@@ -229,7 +229,8 @@
     if (path.includes('/go')) return 'go';
     if (path.includes('/traffic') || path.includes('skyway')) return 'traffic';
     if (path.includes('/development')) return 'development';
-    if (path.includes('/parking') || path.includes('/beach') || path.includes('/taxes')) return 'utility';
+    if (path.startsWith('/parking/')) return 'parking';
+    if (path.includes('/beach') || path.includes('/taxes')) return 'utility';
     if (path.includes('/safety') || path.includes('crime')) return 'safety';
     if (path.includes('/food') || path.includes('food-spots')) return 'food';
     if (path.includes('help')) return 'help';
@@ -273,6 +274,8 @@
       <div class="menu-primary menu-utility-links" role="list">
         ${electionPrimary ? '' : navLink('/elections/', 'elections', 'Elections', 'secondary')}
         ${navLink('/traffic/', 'traffic', 'Traffic', 'secondary')}
+        ${navLink('/go/', 'go', 'GO trains', 'secondary')}
+        ${navLink('/parking/', 'parking', 'Parking', 'secondary')}
         ${navLink('/development/', 'development', 'Development', 'secondary')}
       </div>
       ${divider}
@@ -488,7 +491,17 @@
     });
     backdrop.addEventListener('click', () => close());
     document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && nav.classList.contains('open')) close(true);
+      if (!nav.classList.contains('open')) return;
+      if (event.key === 'Escape') return close(true);
+      if (event.key !== 'Tab' || event.defaultPrevented) return;
+      // Keep the close button and visible drawer contents in one keyboard loop.
+      const controls = [menu, ...nav.querySelectorAll('a[href], button, input, select, [tabindex]')]
+        .filter(el => el.tabIndex >= 0 && !el.disabled && el.getClientRects().length && getComputedStyle(el).visibility !== 'hidden');
+      if (!controls.length) return;
+      const at = controls.indexOf(document.activeElement);
+      const direction = event.shiftKey ? -1 : 1;
+      event.preventDefault();
+      controls[at < 0 ? 0 : (at + direction + controls.length) % controls.length].focus();
     });
     matchMedia('(min-width:721px)').addEventListener?.('change', event => {
       if (event.matches) close();
@@ -666,7 +679,7 @@
     if (electionHeading) electionHeading.textContent = 'Meet the mayoral candidates';
     ensureFooter();
     applyBrand();
-    ensureScript('/site-search.js?v=20261227p1', 'site-search');
+    ensureScript('/site-search.js?v=20261227p2', 'site-search');
     if (!isHome() && !isElectionPage() && !isArticle() && !document.body.classList.contains('authority-page') && !document.body.classList.contains('food-passport-page')) {
       ensureScript('/site-bundle.js?v=20261227p1', 'site-bundle');
     }

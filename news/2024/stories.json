@@ -1,0 +1,68 @@
+[
+  {
+    "url": "/news/2024/king-road-early-salamander-crossing/",
+    "headline": "Why Burlington is closing King Road 11 days earlier this spring",
+    "deck": "A Jefferson salamander can spend most of its life underground. Then a warm rain sends it across the road.",
+    "label": "Wildlife",
+    "coverage": "2024-03-05",
+    "coverageLabel": "March 5, 2024",
+    "image": "/assets/home/salamander.webp",
+    "alt": "A Jefferson salamander on the forest floor",
+    "topic": "roads"
+  },
+  {
+    "url": "/news/2024/burlington-eclipse-glasses/",
+    "headline": "Where will Burlington’s eclipse glasses go next?",
+    "deck": "McMaster handed out 610,000 pairs across the region. Now it’s asking for some of them back.",
+    "label": "Around Town",
+    "coverage": "2024-04-10",
+    "coverageLabel": "April 10, 2024",
+    "image": "",
+    "alt": "",
+    "topic": "city"
+  },
+  {
+    "url": "/news/2024/cavendish-drive-burlington-flood/",
+    "headline": "Why Burlington’s fire report lists just one storm incident on Tuesday",
+    "deck": "That one entry covers multiple flooded homes on Cavendish Drive. By Friday, the city had received reports of flooding at 680 homes.",
+    "label": "City Hall",
+    "coverage": "2024-07-19",
+    "coverageLabel": "July 19, 2024",
+    "image": "/assets/editorial/dec26/storm-drain.webp",
+    "alt": "Illustration of rainwater rushing into a storm drain",
+    "topic": "public-safety"
+  },
+  {
+    "url": "/news/2024/guelph-line-red-light-cameras/",
+    "headline": "Two cameras on Guelph Line caught 2,814 red-light violations in a year",
+    "deck": "That’s nearly one in five of all the violations Halton’s 23 red-light cameras recorded in 2023.",
+    "label": "The Commute",
+    "coverage": "2024-09-25",
+    "coverageLabel": "September 25, 2024",
+    "image": "/assets/editorial/dec26/red-light.webp",
+    "alt": "Illustration of a red-light camera beside an intersection",
+    "topic": "roads"
+  },
+  {
+    "url": "/news/2024/powder-mill-maple-boot-pegs/",
+    "headline": "Why a gunpowder mill near Burlington needed a factory that made wooden pegs",
+    "deck": "A blast 140 years ago this month killed five men and put a second village’s factory out of business.",
+    "label": "Hidden Burlington",
+    "coverage": "2024-10",
+    "coverageLabel": "October 2024",
+    "image": "/assets/editorial/dec26/powder.webp",
+    "alt": "Illustration of a wooden barrel outside a powder magazine",
+    "topic": "history"
+  },
+  {
+    "url": "/news/2024/burlington-festival-of-lights-rooftop/",
+    "headline": "Two nights left to see Burlington’s Festival of Lights from a museum roof",
+    "deck": "Joseph Brant Museum is opening its roof garden for free on Dec. 19 and Jan. 2.",
+    "label": "After Hours",
+    "coverage": "2024-12-19",
+    "coverageLabel": "December 19, 2024",
+    "image": "",
+    "alt": "",
+    "topic": "food"
+  }
+]

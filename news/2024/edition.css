@@ -1,0 +1,35 @@
+#main.edition{--rule:color-mix(in srgb,currentColor 21%,transparent);--ink:color-mix(in srgb,currentColor 79%,transparent);--mark:#ed542e;max-width:930px;width:calc(100% - 44px);margin:clamp(32px,5vw,72px) auto 90px;font-family:Arial,sans-serif}
+#main.edition .year-story{width:100%;max-width:800px;margin:auto}
+#main.edition a{color:inherit;text-underline-offset:3px}
+#main.edition a:focus-visible{outline:3px solid var(--mark);outline-offset:4px}
+#main.edition .year-rubric,#main.edition .year-info span{display:block;font:800 12px/1.45 Arial,sans-serif;letter-spacing:1.35px;text-transform:uppercase}
+#main.edition .year-rubric span{color:var(--mark);margin:0 6px}
+#main.edition h1,#main.edition h2,#main.edition .year-next a+a{font:700 clamp(35px,5.2vw,59px)/1.04 Georgia,serif;letter-spacing:-.037em;text-wrap:balance;margin:16px 0}
+#main.edition .year-front h1{font-size:clamp(44px,8.1vw,88px);margin:24px 0 10px}
+#main.edition .year-front h1 em{font-weight:400}
+#main.edition .year-deck{font:400 clamp(18px,2.2vw,23px)/1.42 Arial,sans-serif;max-width:730px;margin:0 0 24px;color:var(--ink)}
+#main.edition .year-credit{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:5px 20px;border-top:1px solid var(--rule);padding:14px 0 24px;font:14px/1.5 Arial,sans-serif}
+#main.edition .year-credit span{color:var(--ink)}
+#main.edition figure{margin:0 0 32px}
+#main.edition figure img{display:block;width:100%;height:auto}
+#main.edition figcaption,#main.edition small{display:block;padding-top:8px;color:var(--ink);font:13px/1.55 Arial,sans-serif}
+#main.edition .year-prose{max-width:660px;margin:12px auto 0}
+#main.edition .year-prose p{font:400 clamp(19px,2.1vw,22px)/1.57 Georgia,serif;letter-spacing:0;margin:0 0 1.04em}
+#main.edition h2,#main.edition .year-next a+a{font-size:clamp(26px,3.5vw,34px);line-height:1.12;margin:1.3em 0 .5em}
+#main.edition .year-chart{border-block:1px solid var(--rule);padding:22px 0;margin:30px auto}
+#main.edition .year-chart h3{margin:0;font:bold 20px/1.25 Arial,sans-serif}
+#main.edition .year-chart div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font:16px/1.35 Arial,sans-serif;margin:18px 0 6px}
+#main.edition .year-chart span{background:var(--mark);display:block;height:11px;margin-bottom:8px}
+#main.edition .year-sources,#main.edition .year-next{border-top:1px solid var(--rule);margin-top:40px;padding:22px 0 0}
+#main.edition .year-sources h2{margin:0;font:bold 18px/1.2 Arial,sans-serif;letter-spacing:0}
+#main.edition .year-sources ul{padding-left:18px;margin:10px 0;font:15px/1.5 Arial,sans-serif}
+#main.edition .year-sources li{margin-bottom:8px;overflow-wrap:anywhere}
+#main.edition .year-next a+a{display:block;text-decoration:none;margin-top:14px}
+#main.edition .year-contents{margin:42px auto;border-bottom:1px solid var(--rule)}
+#main.edition .year-listing{display:grid;grid-template-columns:23% 1fr;gap:16px;padding:30px 0;border-top:1px solid var(--rule);text-decoration:none;align-items:start}
+#main.edition .year-info{font:400 19px/1.45 Georgia,serif}
+#main.edition .year-info span{margin-top:6px;color:var(--ink);font-size:11px}
+#main.edition .year-listing h2{margin:0 0 10px}
+#main.edition .year-listing p{font:17px/1.45 Arial,sans-serif;color:var(--ink);margin:0;max-width:640px}
+#main.edition .year-listing:hover h2,#main.edition .year-next a+a:hover{text-decoration:underline;text-decoration-color:var(--mark);text-decoration-thickness:2px;text-underline-offset:4px}
+@media(max-width:680px){#main.edition{width:calc(100% - 36px)}#main.edition .year-listing{grid-template-columns:1fr;gap:12px;padding:22px 0}#main.edition .year-info{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;font-size:16px}#main.edition .year-info span{margin-top:0;font-size:10px}#main.edition .year-credit{font-size:13px}#main.edition .year-rubric{font-size:11px;letter-spacing:1px}#main.edition .year-contents{margin-top:26px}}

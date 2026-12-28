@@ -129,8 +129,9 @@ const inboundEvening = {
   ]
 };
 const evening = buildGoModel(inboundEvening, atToronto('2026-08-26T17:30:00'));
-assert.equal(evening.headline, 'Union → Burlington');
-assert.equal(evening.time, '5:42 p.m.');
+// The homepage compares Burlington-origin departures only.
+assert.equal(evening.headline, 'Burlington → Union');
+assert.equal(evening.time, '6:10 p.m.');
 assert.equal(evening.status, 'Scheduled');
 
 const nextDay = {
@@ -148,4 +149,17 @@ assert.equal(isUpcomingJourney({ departure: '07:22:00' }, 7 * 60 + 48), false);
 assert.equal(upcomingJourneys({ journeys: [{ departure: '07:22:00' }, { departure: '07:52:00' }] }, 7 * 60 + 48).length, 1);
 assert.equal(formatClock('07:52:00'), '7:52 a.m.');
 
+// A weekday timetable must not become an evening or holiday service by
+// comparing only its clock portion to the reader’s current local time.
+for (const generatedAt of [null, 'invalid', '2026-08-25T23:59:00-04:00', '2026-08-26T09:00:00-04:00']) {
+  const model = buildGoModel({...morningPast, generatedAt, alerts: [{headline: 'Cancelled'}]}, atToronto('2026-08-26T07:48:00'));
+  assert.equal(model.unavailable, true);
+  assert.equal(model.time, '');
+  assert.equal(model.alert, false);
+  assert.equal(model.url, 'https://www.gotransit.com/en/plan-your-trip');
+}
+const staleDelay = buildGoModel({...delayed, generatedAt: staleLive.generatedAt}, atToronto('2026-08-26T07:48:00'));
+assert.equal(staleDelay.status, 'Scheduled');
+assert.equal(staleDelay.time, '8:06 a.m.');
+assert.equal(staleDelay.journey.platform, '');
 console.log('go-card tests passed');

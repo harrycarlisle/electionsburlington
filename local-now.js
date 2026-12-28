@@ -1,4 +1,4 @@
-import { buildGoModel } from '/lib/go-times.js';
+import { buildGoModel } from '/lib/go-times.js?v=20261227fresh';
 import { uniqueCameraCount } from '/lib/homepage-ranking.js';
 
 (() => {

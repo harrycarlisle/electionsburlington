@@ -1,0 +1,21 @@
+.article-body #street-map{display:block;position:relative;isolation:isolate;margin:1.4rem 0 2.3rem;border:1px solid var(--line,#d5dade);border-radius:12px;overflow:hidden;font:400 15px/1.45 system-ui,sans-serif;color:inherit;scroll-margin-top:105px;max-width:100%}
+#street-map .map-toolbar,#street-map .map-footer{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:13px 16px}
+#street-map .map-title{margin:0;font:700 12px/1.2 system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;display:flex;gap:7px;align-items:center}
+#street-map .map-title:before{content:"";width:18px;height:5px;background:#ed512e;border-radius:3px}
+#street-map select,#street-map button{border-radius:8px;min-height:42px;border:1px solid var(--line,#c5cdd2);font:650 16px/1.3 system-ui,sans-serif;color:inherit;cursor:pointer;background:transparent;padding:8px}
+#street-map select{flex:1 1 200px;max-width:100%;appearance:auto}
+#street-map select option{background:Canvas;color:CanvasText}
+#street-map .scale-switch{display:flex;background:color-mix(in srgb,currentColor 6%, transparent);border-radius:8px;padding:3px}
+#street-map button{border:0;min-height:36px;font-size:13px;padding:5px 11px}
+#street-map button[aria-pressed=true]{background:#143654;color:#fff}
+#street-map :focus-visible{outline:3px solid #459aea;outline-offset:2px}
+#street-map .map-art{display:block;position:static;margin:0;width:100%;height:auto;max-height:none;border:0;border-radius:0;aspect-ratio:620/390}
+#street-map figcaption{position:static;padding:14px 16px 15px;margin:0;display:block;background:transparent;white-space:normal;overflow:visible;color:inherit;text-align:left;font:400 15px/1.45 system-ui,sans-serif}
+#street-map .map-location{display:block;font:700 16px/1.4 system-ui,sans-serif;margin-bottom:3px}
+#street-map .map-footer{padding-top:0;font-size:12px}
+#street-map a{text-decoration:underline;text-underline-offset:.16em;color:inherit}
+#street-map .satellite{font-size:14px;font-weight:650;line-height:2}
+#street-map [hidden]{display:none!important}
+.article-body a.map-jump{font:650 14px/1.3 system-ui,sans-serif;display:inline-flex;gap:5px;align-items:center;text-decoration:underline;text-underline-offset:.18em;padding:5px 0 10px;margin:0 0 12px;color:inherit}
+.article-body a.map-jump:before{content:"";display:inline-block;border:2px solid #e64d2c;height:8px;width:8px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);margin:0 4px 2px 1px}
+@media (max-width:600px){#street-map .map-toolbar{gap:8px;padding:12px}#street-map .map-title{width:100%}#street-map .scale-switch{flex:1 1 100%}#street-map button{flex:1;min-height:38px}#street-map figcaption{padding:12px}#street-map .map-footer{padding:0 12px 12px;gap:5px}}

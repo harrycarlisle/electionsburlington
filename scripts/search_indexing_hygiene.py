@@ -487,6 +487,9 @@ def xml_urlset(records: list[dict]) -> str:
 
 def build_sitemap(stories: list[dict]) -> None:
     rows = [{"path": path} for path in STATIC_CANONICAL_PATHS]
+    # Year editions use temporal coverage, independent of publication timestamps.
+    for page in sorted((ROOT / "news").glob("20[0-9][0-9]/**/index.html")):
+        rows.append({"path": "/" + page.parent.relative_to(ROOT).as_posix() + "/"})
     rows.extend({"path": row["path"], "lastmod": row.get("modified") or row.get("published")} for row in stories)
     for event in sorted((ROOT / "events").glob("*/index.html")):
         rows.append({"path": f"/events/{event.parent.name}/"})

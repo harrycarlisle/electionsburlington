@@ -1,3 +1,4 @@
+import pastEvents from '../data/explore-events-archive.json' with { type: 'json' };
 import events from '../data/explore-events.json' with { type: 'json' };
 import developments from '../data/developments.json' with { type: 'json' };
 import taxes from '../data/property-taxes-2026.json' with { type: 'json' };
@@ -21,7 +22,8 @@ const requiredEvents = [
   'wander-culture-days-2026',
   'santa-claus-parade-2026'
 ];
-const ids = new Set(events.events.map(event => event.id));
+// An event must be preserved when it moves out of the active calendar.
+const ids = new Set([...events.events, ...pastEvents.events].map(event => event.id));
 requiredEvents.forEach(id => {
   if (!ids.has(id)) fail('missing event ' + id);
 });

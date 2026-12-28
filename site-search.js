@@ -23,6 +23,13 @@
   ];
   // Utility destinations stay instant. Story records come from the sitemap build.
   const index = [
+    {"title":"Burlington in 2024","url":"/news/2024/","section":"News","keywords":"stories archive 2024"},
+    {"title":"Why Burlington is closing King Road 11 days earlier this spring","url":"/news/2024/king-road-early-salamander-crossing/","section":"Wildlife · 2024","keywords":"King Road Mountain Brow Jefferson migration"},
+    {"title":"Where will Burlington’s eclipse glasses go next?","url":"/news/2024/burlington-eclipse-glasses/","section":"Around Town · 2024","keywords":"Burlington Beach solar donation Spencer Smith Park McMaster"},
+    {"title":"Why Burlington’s fire report lists just one storm incident on Tuesday","url":"/news/2024/cavendish-drive-burlington-flood/","section":"City Hall · 2024","keywords":"Cavendish Drive relief flooding Halton grant"},
+    {"title":"Two cameras on Guelph Line caught 2,814 red-light violations in a year","url":"/news/2024/guelph-line-red-light-cameras/","section":"The Commute · 2024","keywords":"Guelph Line Mountainside traffic South Service Road"},
+    {"title":"Why a gunpowder mill near Burlington needed a factory that made wooden pegs","url":"/news/2024/powder-mill-maple-boot-pegs/","section":"Hidden Burlington · 2024","keywords":"Progerston Dakota powder magazine Aldershot Cedar Springs"},
+    {"title":"Two nights left to see Burlington’s Festival of Lights from a museum roof","url":"/news/2024/burlington-festival-of-lights-rooftop/","section":"After Hours · 2024","keywords":"Joseph Brant Museum Spencer Smith Park Christmas terrace"},
     {title:'Explore Burlington',url:'/explore/',section:'Explore',keywords:'this weekend bored passport calendar places free farmers market date night things to do'},
     {title:'Burlington Farmers Market',url:'/events/burlington-farmers-market/',section:'Events',keywords:'farmers market lions club wednesday friday saturday evening burlington centre'},
     {title:'Burlington food passport',url:'/food-passport/',section:'Food',keywords:'best food tacos burger sandwich banh mi coffee restaurants passport'},
@@ -123,7 +130,8 @@
       const context = normalize(item.section + ' ' + item.keywords);
       // Match complete words or prefixes, so “shed” won't match “finished”.
       let hits = 0;
-      let score = 0;
+      // Prefer current guides to older coverage for undated service questions.
+      let score = item.url.startsWith('/news/2024/') && !terms.includes('2024') ? -12 : 0;
       for (const term of terms) {
         if ((' ' + title).includes(' ' + term)) score += 30;
         else if ((' ' + context).includes(' ' + term)) score += 10;

@@ -17,7 +17,7 @@
   }
 
   function openMail(subject, body, status) {
-    mark(status, 'is-success', 'Thanks — we got it.\nWe’ll review it.');
+    mark(status, 'is-pending', 'Press Send in your email app to deliver your feedback. If no draft opens, email feedback@burlingtonnews.ca directly.');
     window.location.href = `mailto:feedback@burlingtonnews.ca?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   }
 
