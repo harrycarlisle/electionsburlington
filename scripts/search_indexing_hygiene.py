@@ -576,11 +576,31 @@ def build_news_feed(stories: list[dict]) -> None:
     (ROOT / "feed.xml").write_bytes(ET.tostring(rss, encoding="utf-8", xml_declaration=True) + b"\n")
 
 
+def recent_news(stories: list[dict], now: dt.datetime) -> list[dict]:
+    # Enforce the actual 48-hour window even on daylight saving weekends.
+    now = now.astimezone(dt.timezone.utc)
+    cutoff = now - dt.timedelta(hours=48)
+    current = {}
+    for row in stories:
+        if row.get("type") != "NewsArticle" or not row.get("title"):
+            continue
+        try:
+            stamp = dt.datetime.fromisoformat(row["published"].replace("Z", "+00:00"))
+        except (KeyError, ValueError, AttributeError):
+            continue
+        # Undated archive entries and imprecise times stay in the normal sitemap.
+        if stamp.tzinfo and cutoff < stamp <= now:
+            current[row["path"]] = (stamp, row)
+    return [item for stamp, item in sorted(current.values(), key=lambda x: x[0], reverse=True)]
+
+
 def build_news_sitemap(stories: list[dict]) -> None:
-    today = dt.datetime.now(dt.timezone.utc).date()
-    cutoff = today - dt.timedelta(days=2)
-    current = [row for row in stories if row.get("type") == "NewsArticle" and (date_part(row.get("published", "")) or dt.date.min) >= cutoff]
-    current.sort(key=lambda row: row.get("published", ""), reverse=True)
+    items = list(stories)
+    for entry in read_json(ROOT / 'data/story-catalog.json', {}).get('items', []):
+        if entry.get('url') == '/development/2076-old-lakeshore-road/':
+            items.append(dict(type='NewsArticle', title=entry['headline'], path=entry['url'],
+                              published=entry['publishedAt']))
+    current = recent_news(items, dt.datetime.now(ZoneInfo("America/Toronto")))
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
@@ -660,8 +680,14 @@ def validate(stories: list[dict]) -> list[str]:
     return errors
 
 
-def main(site_search_only: bool = False, feed_only: bool = False) -> int:
+def main(site_search_only: bool = False, feed_only: bool = False, news_only: bool = False) -> int:
     hints = load_date_hints()
+    if news_only:
+        records = story_records(hints)
+        if not records:
+            raise ValueError("No canonical stories found. Keeping the previous news sitemap.")
+        build_news_sitemap(records)
+        return 0
     if feed_only:
         build_news_feed(story_records(hints))
         return 0
@@ -706,5 +732,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--site-search-only", action="store_true", help="Just refresh the on-site story index")
+    mode.add_argument("--news-only", action="store_true", help="Refresh only the 48-hour news sitemap")
     mode.add_argument("--feed-only", action="store_true", help="Just refresh the RSS feed")
     raise SystemExit(main(**vars(parser.parse_args())))

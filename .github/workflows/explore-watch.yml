@@ -15,6 +15,7 @@ on:
       - 'scripts/render_developments.py'
       - 'scripts/build-event-pages.py'
       - 'scripts/directory_desk.py'
+      - 'scripts/search_indexing_hygiene.py'
 permissions:
   contents: write
   pages: write
@@ -43,6 +44,7 @@ jobs:
         run: |
           python scripts/test_refresh_events.py
           python scripts/test_developments.py
+          python scripts/test_news_window.py
           node scripts/test-explore-calendar.js
       - name: Verify events and preserve the last good source on failure
         run: python scripts/refresh_events.py
@@ -52,6 +54,7 @@ jobs:
       - name: Rebuild schedules, neighbourhoods, weekend picks and editorial leads
         run: |
           python scripts/build-event-pages.py
+          python scripts/search_indexing_hygiene.py --news-only
           if [ "$DAILY" = "true" ]; then python scripts/directory_desk.py --daily; else python scripts/directory_desk.py; fi
       - name: Check public data and assets before publishing
         run: |
@@ -72,4 +75,4 @@ jobs:
           data/explore-events.json data/explore-events-archive.json data/explore-events-nearby.json
           data/event-refresh.json data/developments.json data/development-watch.json
           data/calendar-highlights.json data/weekend-picks.json
-          development/index.html explore/index.html events neighbourhoods sitemap.xml
+          development/index.html explore/index.html events neighbourhoods sitemap.xml news-sitemap.xml

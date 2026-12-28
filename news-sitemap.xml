@@ -2,6 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://burlingtonnews.ca/development/2076-old-lakeshore-road/</loc>
+    <news:news>
+      <news:publication><news:name>Burlington News</news:name><news:language>en</news:language></news:publication>
+      <news:publication_date>2026-12-27T21:00:25-05:00</news:publication_date>
+      <news:title>Is the tower at 2076 Old Lakeshore Road 23 storeys or 25?</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://burlingtonnews.ca/stories/burlington-canal-lift-bridge-wait-times/</loc>
     <news:news>
       <news:publication><news:name>Burlington News</news:name><news:language>en</news:language></news:publication>

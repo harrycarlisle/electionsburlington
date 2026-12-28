@@ -1,10 +1,11 @@
 name: Burlington local radar
 
 on:
-  # Scheduled automation paused while the site is under construction.
+  # This report is read-only. The scheduled editorial pilot handles morning drafts.
   workflow_dispatch:
   push:
     paths:
+      - '.github/workflows/local-radar.yml'
       - 'scripts/build_local_radar.py'
       - 'data/story-catalog.json'
       - 'data/beat-watchlist.json'
@@ -14,7 +15,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: burlington-news-main-writers
+  group: burlington-news-radar-review
   cancel-in-progress: false
 
 jobs:
