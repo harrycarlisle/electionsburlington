@@ -669,6 +669,21 @@
       ensureStyle('/desktop-system.css?v=20260826hu', 'desktop-system');
     }
     ensureScript('/theme-boot.js?v=20260830logo1', 'theme-boot');
+    // Keep the article uninterrupted. Group extra navigation with the end matter.
+    const reading = document.querySelector('main.article .article-body, main .year-prose');
+    if (reading) {
+      const topics = document.querySelector('main.article .article-post-hero-meta .article-topics');
+      if (topics) reading.closest('.article-layout')?.after(topics);
+      const sources = reading.querySelector('section.year-sources');
+      if (sources?.querySelector('h2') && sources.querySelector('ul')) {
+        const details = document.createElement('details');
+        details.className = 'year-sources';
+        const summary = document.createElement('summary');
+        summary.textContent = sources.querySelector('h2').textContent;
+        details.append(summary, sources.querySelector('ul'));
+        sources.replaceWith(details);
+      }
+    }
     ensureUtilityBar();
     addSeo();
     prepareHeader();

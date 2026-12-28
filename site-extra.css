@@ -13,3 +13,84 @@ html[data-theme="dark"] body{background:var(--bg);color:var(--ink)}html[data-the
 /* Omit redundant section labels above page titles and compact utility cards. */
 body :is(.news-kicker,.page-kicker,.weekend-kicker,.feedback-kicker,.food-kicker,.authority-kicker,.article-kicker,.kicker):has(+ h1):not(:has(a,button,time)):not(.keep-label),
 body .now-card-copy .now-card-cat{display:none!important}
+
+/* Reading pages use the reader's browser text size, including the year editions. */
+html body main:is(.article,#main:has(.year-story),#main.budget,#main.lakeshore){
+  --reading-ink:#15243a;
+  --reading-muted:#42546b;
+  --reading-link:#075c99;
+  overflow-wrap:anywhere;
+  hyphens:manual;
+}
+html[data-theme=dark] body main:is(.article,#main:has(.year-story),#main.budget,#main.lakeshore){
+  --reading-ink:#edf3fc;
+  --reading-muted:#c4d2e4;
+  --reading-link:#98d4ff;
+}
+html body main:is(.article,#main.edition) :is(.article-layout,.article-post-hero-meta,.article-body,.year-prose){
+  box-sizing:border-box;max-width:672px!important;min-width:0;margin-inline:auto!important;
+}
+html body main:is(.article,#main.edition,#main.lakeshore,#main.budget) :is(.article-body,.year-prose),
+html body main:is(.article,#main.edition,#main.lakeshore,#main.budget) :is(.article-body,.year-prose,.answer-card,.year-story .year-prose,.lakeshore article,.budget article)>:is(p,ul,ol),
+html body main:is(#main.lakeshore,#main.budget)>article>p:not([class]){
+  font:400 clamp(1.1875rem,1.14rem + .22vw,1.3125rem)/1.58 Georgia,"Times New Roman",serif!important;
+  color:var(--reading-ink)!important;letter-spacing:normal!important;text-align:left!important;
+}
+html body main:is(.article,#main.edition,#main.lakeshore,#main.budget) :is(.article-body,.year-prose,.answer-card)>p,
+html body main:is(#main.lakeshore,#main.budget)>article>p:not([class]){margin:0 0 .96em!important}
+html body main:is(.article,#main.edition) .article-body>ul{padding:0 0 0 1.18em!important;margin:0 0 1.05em!important;list-style:disc}
+html body main.article .article-body>ul>li{font:inherit!important;color:inherit!important;margin:.52em 0!important;padding:0 0 0 .12em!important}
+html body main:is(.article,#main.edition,#main.lakeshore,#main.budget) :is(.article-body,.year-prose,article)>h2,
+html body main.article .article-body .answer-card h2 {
+  font:700 clamp(1.42rem,1.25rem + .6vw,1.78rem)/1.22 Georgia,serif!important;
+  color:var(--reading-ink)!important;letter-spacing:-.017em!important;margin:1.23em 0 .42em!important;
+  text-wrap:pretty;text-transform:none!important;scroll-margin-top:84px;
+}
+html body main.article .article-body .answer-card h2{margin-top:0!important}
+html body main:is(.article,#main.edition,#main.lakeshore,#main.budget) :is(.article-deck,.dek,.year-deck,.standfirst,.intro){
+  font:400 clamp(1.125rem,1.02rem + .35vw,1.28rem)/1.48 Arial,sans-serif!important;
+  color:var(--reading-muted)!important;letter-spacing:normal!important;margin-bottom:.86em!important;
+}
+html body main:is(.article,#main.edition,#main.lakeshore,#main.budget) :is(.article-body,.year-prose,.budget article,.lakeshore article) :is(p,li,figcaption) a,
+html body main.article figure.article-hero figcaption a{
+  color:var(--reading-link)!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:.14em;
+}
+html body main:is(.article,#main.edition,#main.lakeshore,#main.budget) :is(a,summary,button,input,select):focus-visible {
+  outline:3px solid var(--reading-link)!important;outline-offset:4px;scroll-margin-block:86px;
+}
+html body main.article :is(.article-byline,.byline),html body main.article .article-head :is(.article-byline,.byline){
+  display:flex!important;align-items:baseline;flex-wrap:wrap!important;gap:4px 12px!important;
+  margin:0!important;padding:0!important;line-height:1.45!important;
+}
+html body main.article .article-head :is(.article-byline,.byline){margin:0 0 1em!important}
+html body main.article :is(.article-byline,.byline)>*,html body main#main :is(.year-credit,.by,.dateline,.hint,.source){
+  font:400 .9375rem/1.5 Arial,sans-serif!important;text-transform:none!important;letter-spacing:0!important;color:var(--reading-muted)!important;
+}
+html body main.article :is(.article-byline,.byline)>strong{font-weight:700!important}
+html body main.article .article-post-hero-meta{padding-bottom:14px!important;margin-bottom:21px!important}
+html body main:is(.article,#main.edition,#main.lakeshore) figure figcaption,
+html body main:is(.article,#main.edition) figure figcaption :is(span,small,a){
+  font:400 .9375rem/1.45 Arial,sans-serif!important;letter-spacing:0!important;color:var(--reading-muted)!important;white-space:normal!important;
+}
+html body main:is(.article,#main.edition) :is(.article-note,.fact-box,.fact-box li,.reporting-links li,.year-sources li){
+  font:400 1.0625rem/1.52 Arial,sans-serif!important;letter-spacing:normal!important;
+}
+html body main:is(.article,#main.edition) :is(.reporting-links,.year-sources){
+  text-align:left;margin:1.6em 0 .8em!important;padding:.3em 0!important;border-block:1px solid var(--line,#bac7d4);
+}
+html body main:is(.article,#main.edition) :is(.reporting-links,.year-sources) summary{
+  display:list-item;list-style:revert;cursor:pointer;font:700 1.06rem/1.4 Arial,sans-serif!important;
+  padding:12px 0;min-height:44px;box-sizing:border-box;color:var(--reading-ink)!important;text-transform:none;letter-spacing:0;
+}
+html body main.article .article-topics{display:flex;flex-wrap:wrap;max-width:672px!important;margin:18px auto!important;gap:6px 10px!important}
+html body main.article .article-topics :is(span,a){font:400 .94rem/1.5 Arial,sans-serif!important;letter-spacing:0!important;text-transform:none!important;color:var(--reading-muted)!important}
+@media(max-width:600px){
+ html body main.article#article,html body main#main:is(.lakeshore,.budget,.edition:has(.year-story)){
+  box-sizing:border-box;width:100%!important;max-width:none!important;margin-inline:auto!important;padding-inline:clamp(16px,5vw,22px)!important;
+ }
+ html body main:is(.article,#main.edition,#main.lakeshore,#main.budget) :is(.article-head,.year-story,.lakeshore article,.budget article)>h1{
+   font-size:clamp(2rem,8.7vw,2.42rem)!important;line-height:1.1!important;text-wrap:pretty!important;
+ }
+ html body main.article :is(.article-byline,.byline)>span:last-child[data-read-time]{display:none!important}
+ html body main.article :is(.article-layout,.article-body){padding-inline:0!important;width:100%!important}
+}
