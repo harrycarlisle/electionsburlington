@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T20:52:49-05:00",
+  "updated": "2026-12-27T20:54:55-05:00",
   "timezone": "America/Toronto",
   "events": [
     {
@@ -23,7 +23,7 @@
       "series": "burlington-festival-of-lights-2026",
       "weight": 9,
       "feed": "lights",
-      "verifiedAt": "2026-12-27T20:52:49-05:00",
+      "verifiedAt": "2026-12-27T20:54:55-05:00",
       "url": "/events/burlington-festival-of-lights-2026/"
     },
     {
@@ -49,7 +49,7 @@
       "series": "winter-wonders-rbg-2026",
       "weight": 8,
       "feed": "winter",
-      "verifiedAt": "2026-12-27T20:52:49-05:00",
+      "verifiedAt": "2026-12-27T20:54:55-05:00",
       "url": "/events/winter-wonders-rbg-2026/"
     },
     {
@@ -74,7 +74,7 @@
       "booking": "No advance booking. Entry stops when the rink reaches capacity.",
       "weight": 8,
       "feed": "skating",
-      "verifiedAt": "2026-12-27T20:52:49-05:00",
+      "verifiedAt": "2026-12-27T20:54:55-05:00",
       "url": "/events/burlington-free-holiday-skating-2026/"
     },
     {
@@ -98,7 +98,7 @@
       "series": "burlington-festival-of-lights-2026",
       "weight": 9,
       "feed": "lights",
-      "verifiedAt": "2026-12-27T20:52:49-05:00",
+      "verifiedAt": "2026-12-27T20:54:55-05:00",
       "url": "/events/burlington-festival-of-lights-2026/"
     },
     {
@@ -123,7 +123,7 @@
       "booking": "No advance booking. Entry stops when the rink reaches capacity.",
       "weight": 8,
       "feed": "skating",
-      "verifiedAt": "2026-12-27T20:52:49-05:00",
+      "verifiedAt": "2026-12-27T20:54:55-05:00",
       "url": "/events/burlington-free-holiday-skating-2026/"
     },
     {
@@ -149,7 +149,7 @@
       "series": "winter-wonders-rbg-2026",
       "weight": 8,
       "feed": "winter",
-      "verifiedAt": "2026-12-27T20:52:49-05:00",
+      "verifiedAt": "2026-12-27T20:54:55-05:00",
       "url": "/events/winter-wonders-rbg-2026/"
     },
     {
@@ -174,7 +174,7 @@
       "booking": "No advance booking. Entry stops when the rink reaches capacity.",
       "weight": 8,
       "feed": "skating",
-      "verifiedAt": "2026-12-27T20:52:49-05:00",
+      "verifiedAt": "2026-12-27T20:54:55-05:00",
       "url": "/events/burlington-free-holiday-skating-2026/"
     },
     {
@@ -199,7 +199,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17648521",
@@ -223,7 +223,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17703322",
@@ -247,7 +247,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17780855",
@@ -271,7 +271,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17626998",
@@ -295,7 +295,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17869010",
@@ -319,7 +319,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17859193",
@@ -343,7 +343,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bia-62241",
@@ -362,7 +362,7 @@
       "details": "Sing along at a screening of The Greatest Showman. Confirm tickets and the running time with the organizer.",
       "booking": "Confirm tickets and the running time with the organizer.",
       "feed": "downtown",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "lights-2026-12-29",
@@ -385,7 +385,7 @@
       "series": "burlington-festival-of-lights-2026",
       "weight": 9,
       "feed": "lights",
-      "verifiedAt": "2026-12-27T20:52:49-05:00",
+      "verifiedAt": "2026-12-27T20:54:55-05:00",
       "url": "/events/burlington-festival-of-lights-2026/"
     },
     {
@@ -410,7 +410,7 @@
       "booking": "No advance booking. Entry stops when the rink reaches capacity.",
       "weight": 8,
       "feed": "skating",
-      "verifiedAt": "2026-12-27T20:52:49-05:00",
+      "verifiedAt": "2026-12-27T20:54:55-05:00",
       "url": "/events/burlington-free-holiday-skating-2026/"
     },
     {
@@ -436,7 +436,7 @@
       "series": "winter-wonders-rbg-2026",
       "weight": 8,
       "feed": "winter",
-      "verifiedAt": "2026-12-27T20:52:49-05:00",
+      "verifiedAt": "2026-12-27T20:54:55-05:00",
       "url": "/events/winter-wonders-rbg-2026/"
     },
     {
@@ -461,7 +461,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17791965",
@@ -485,7 +485,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "skate-20261230-appleby-rink-4",
@@ -509,7 +509,7 @@
       "booking": "No advance booking. Entry stops when the rink reaches capacity.",
       "weight": 8,
       "feed": "skating",
-      "verifiedAt": "2026-12-27T20:52:49-05:00",
+      "verifiedAt": "2026-12-27T20:54:55-05:00",
       "url": "/events/burlington-free-holiday-skating-2026/"
     },
     {
@@ -534,7 +534,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17627075",
@@ -558,7 +558,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17691430",
@@ -582,7 +582,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17717284",
@@ -606,7 +606,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17722741",
@@ -630,7 +630,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "skate-20261230-mountainside-arena",
@@ -654,7 +654,7 @@
       "booking": "No advance booking. Entry stops when the rink reaches capacity.",
       "weight": 8,
       "feed": "skating",
-      "verifiedAt": "2026-12-27T20:52:49-05:00",
+      "verifiedAt": "2026-12-27T20:54:55-05:00",
       "url": "/events/burlington-free-holiday-skating-2026/"
     },
     {
@@ -679,7 +679,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-16478477",
@@ -703,7 +703,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17875712",
@@ -727,7 +727,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "lights-2026-12-30",
@@ -750,7 +750,7 @@
       "series": "burlington-festival-of-lights-2026",
       "weight": 9,
       "feed": "lights",
-      "verifiedAt": "2026-12-27T20:52:49-05:00",
+      "verifiedAt": "2026-12-27T20:54:55-05:00",
       "url": "/events/burlington-festival-of-lights-2026/"
     },
     {
@@ -775,7 +775,7 @@
       "booking": "No advance booking. Entry stops when the rink reaches capacity.",
       "weight": 8,
       "feed": "skating",
-      "verifiedAt": "2026-12-27T20:52:49-05:00",
+      "verifiedAt": "2026-12-27T20:54:55-05:00",
       "url": "/events/burlington-free-holiday-skating-2026/"
     },
     {
@@ -801,7 +801,7 @@
       "series": "winter-wonders-rbg-2026",
       "weight": 8,
       "feed": "winter",
-      "verifiedAt": "2026-12-27T20:52:49-05:00",
+      "verifiedAt": "2026-12-27T20:54:55-05:00",
       "url": "/events/winter-wonders-rbg-2026/"
     },
     {
@@ -826,7 +826,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17697043",
@@ -850,7 +850,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17705449",
@@ -874,7 +874,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17867820",
@@ -898,7 +898,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17685643",
@@ -922,7 +922,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17700450",
@@ -946,7 +946,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17707649",
@@ -970,7 +970,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17791758",
@@ -994,7 +994,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17830669",
@@ -1018,7 +1018,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "skate-20261231-appleby-rink-1",
@@ -1042,7 +1042,7 @@
       "booking": "No advance booking. Entry stops when the rink reaches capacity.",
       "weight": 8,
       "feed": "skating",
-      "verifiedAt": "2026-12-27T20:52:49-05:00",
+      "verifiedAt": "2026-12-27T20:54:55-05:00",
       "url": "/events/burlington-free-holiday-skating-2026/"
     },
     {
@@ -1067,7 +1067,7 @@
       "booking": "No advance booking. Entry stops when the rink reaches capacity.",
       "weight": 8,
       "feed": "skating",
-      "verifiedAt": "2026-12-27T20:52:49-05:00",
+      "verifiedAt": "2026-12-27T20:54:55-05:00",
       "url": "/events/burlington-free-holiday-skating-2026/"
     },
     {
@@ -1091,7 +1091,7 @@
       "series": "burlington-festival-of-lights-2026",
       "weight": 9,
       "feed": "lights",
-      "verifiedAt": "2026-12-27T20:52:49-05:00",
+      "verifiedAt": "2026-12-27T20:54:55-05:00",
       "url": "/events/burlington-festival-of-lights-2026/"
     },
     {
@@ -1116,7 +1116,7 @@
       "booking": "No advance booking. Entry stops when the rink reaches capacity.",
       "weight": 8,
       "feed": "skating",
-      "verifiedAt": "2026-12-27T20:52:49-05:00",
+      "verifiedAt": "2026-12-27T20:54:55-05:00",
       "url": "/events/burlington-free-holiday-skating-2026/"
     },
     {
@@ -1141,7 +1141,7 @@
       "booking": "No advance booking. Entry stops when the rink reaches capacity.",
       "weight": 8,
       "feed": "skating",
-      "verifiedAt": "2026-12-27T20:52:49-05:00",
+      "verifiedAt": "2026-12-27T20:54:55-05:00",
       "url": "/events/burlington-free-holiday-skating-2026/"
     },
     {
@@ -1165,7 +1165,7 @@
       "series": "burlington-festival-of-lights-2026",
       "weight": 9,
       "feed": "lights",
-      "verifiedAt": "2026-12-27T20:52:49-05:00",
+      "verifiedAt": "2026-12-27T20:54:55-05:00",
       "url": "/events/burlington-festival-of-lights-2026/"
     },
     {
@@ -1190,7 +1190,7 @@
       "booking": "No advance booking. Entry stops when the rink reaches capacity.",
       "weight": 8,
       "feed": "skating",
-      "verifiedAt": "2026-12-27T20:52:49-05:00",
+      "verifiedAt": "2026-12-27T20:54:55-05:00",
       "url": "/events/burlington-free-holiday-skating-2026/"
     },
     {
@@ -1215,7 +1215,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17438394",
@@ -1239,7 +1239,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17648695",
@@ -1263,7 +1263,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17697881",
@@ -1287,7 +1287,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17706632",
@@ -1311,7 +1311,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17741594",
@@ -1335,7 +1335,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17781072",
@@ -1359,7 +1359,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-18050545",
@@ -1383,7 +1383,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "lights-2027-01-02",
@@ -1406,7 +1406,7 @@
       "series": "burlington-festival-of-lights-2026",
       "weight": 9,
       "feed": "lights",
-      "verifiedAt": "2026-12-27T20:52:49-05:00",
+      "verifiedAt": "2026-12-27T20:54:55-05:00",
       "url": "/events/burlington-festival-of-lights-2026/"
     },
     {
@@ -1432,7 +1432,7 @@
       "series": "winter-wonders-rbg-2026",
       "weight": 8,
       "feed": "winter",
-      "verifiedAt": "2026-12-27T20:52:49-05:00",
+      "verifiedAt": "2026-12-27T20:54:55-05:00",
       "url": "/events/winter-wonders-rbg-2026/"
     },
     {
@@ -1457,7 +1457,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17626756",
@@ -1481,7 +1481,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17704550",
@@ -1505,7 +1505,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "lights-2027-01-03",
@@ -1528,7 +1528,7 @@
       "series": "burlington-festival-of-lights-2026",
       "weight": 9,
       "feed": "lights",
-      "verifiedAt": "2026-12-27T20:52:49-05:00",
+      "verifiedAt": "2026-12-27T20:54:55-05:00",
       "url": "/events/burlington-festival-of-lights-2026/"
     },
     {
@@ -1554,7 +1554,7 @@
       "series": "winter-wonders-rbg-2026",
       "weight": 8,
       "feed": "winter",
-      "verifiedAt": "2026-12-27T20:52:49-05:00",
+      "verifiedAt": "2026-12-27T20:54:55-05:00",
       "url": "/events/winter-wonders-rbg-2026/"
     },
     {
@@ -1579,7 +1579,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17626806",
@@ -1603,7 +1603,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17696179",
@@ -1627,7 +1627,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17704651",
@@ -1651,7 +1651,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17792152",
@@ -1675,7 +1675,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-18121350",
@@ -1699,7 +1699,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-18184148",
@@ -1723,7 +1723,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17681516",
@@ -1747,7 +1747,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17681573",
@@ -1771,7 +1771,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17707710",
@@ -1795,7 +1795,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17792013",
@@ -1819,7 +1819,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17941800",
@@ -1843,7 +1843,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17626873",
@@ -1867,7 +1867,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17648522",
@@ -1891,7 +1891,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17696819",
@@ -1915,7 +1915,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17703323",
@@ -1939,7 +1939,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17627044",
@@ -1963,7 +1963,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-18132255",
@@ -1987,7 +1987,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17615575",
@@ -2011,7 +2011,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17094067",
@@ -2035,7 +2035,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17791966",
@@ -2059,7 +2059,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17811247",
@@ -2083,7 +2083,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17815753",
@@ -2107,7 +2107,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17869967",
@@ -2131,7 +2131,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17437670",
@@ -2155,7 +2155,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17627076",
@@ -2179,7 +2179,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17691431",
@@ -2203,7 +2203,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17717276",
@@ -2227,7 +2227,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17722742",
@@ -2251,7 +2251,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17705146",
@@ -2275,7 +2275,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17732936",
@@ -2299,7 +2299,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17875713",
@@ -2323,7 +2323,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17812202",
@@ -2347,7 +2347,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17029018",
@@ -2371,7 +2371,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17697044",
@@ -2395,7 +2395,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17705450",
@@ -2419,7 +2419,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17889521",
@@ -2443,7 +2443,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-18121450",
@@ -2467,7 +2467,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17718689",
@@ -2491,7 +2491,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17501895",
@@ -2515,7 +2515,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17437869",
@@ -2539,7 +2539,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17697270",
@@ -2563,7 +2563,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17705552",
@@ -2587,7 +2587,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17726517",
@@ -2611,7 +2611,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17730688",
@@ -2635,7 +2635,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17764311",
@@ -2659,7 +2659,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-18064987",
@@ -2683,7 +2683,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-18100712",
@@ -2707,7 +2707,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17015098",
@@ -2731,7 +2731,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17648653",
@@ -2755,7 +2755,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17730681",
@@ -2779,7 +2779,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17865038",
@@ -2803,7 +2803,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17873849",
@@ -2827,7 +2827,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17928079",
@@ -2851,7 +2851,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17438004",
@@ -2875,7 +2875,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17627205",
@@ -2899,7 +2899,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17648593",
@@ -2923,7 +2923,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17682158",
@@ -2947,7 +2947,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17697604",
@@ -2971,7 +2971,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17705674",
@@ -2995,7 +2995,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17627259",
@@ -3019,7 +3019,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17685652",
@@ -3043,7 +3043,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-18121565",
@@ -3067,7 +3067,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17627325",
@@ -3091,7 +3091,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17438395",
@@ -3115,7 +3115,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17648696",
@@ -3139,7 +3139,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17697882",
@@ -3163,7 +3163,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17706633",
@@ -3187,7 +3187,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17741595",
@@ -3211,7 +3211,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17781073",
@@ -3235,7 +3235,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17962808",
@@ -3259,7 +3259,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-18050546",
@@ -3283,7 +3283,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17791679",
@@ -3307,7 +3307,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17696097",
@@ -3331,7 +3331,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17626757",
@@ -3355,7 +3355,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17704551",
@@ -3379,7 +3379,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17437434",
@@ -3403,7 +3403,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17626807",
@@ -3427,7 +3427,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17696180",
@@ -3451,7 +3451,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17704652",
@@ -3475,7 +3475,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17792153",
@@ -3499,7 +3499,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-18121351",
@@ -3523,7 +3523,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-18184149",
@@ -3547,7 +3547,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17681517",
@@ -3571,7 +3571,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17681574",
@@ -3595,7 +3595,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17707711",
@@ -3619,7 +3619,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17792014",
@@ -3643,7 +3643,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17941801",
@@ -3667,7 +3667,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17928088",
@@ -3691,7 +3691,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17626874",
@@ -3715,7 +3715,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17648523",
@@ -3739,7 +3739,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17696820",
@@ -3763,7 +3763,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17703324",
@@ -3787,7 +3787,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17627045",
@@ -3811,7 +3811,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-18132641",
@@ -3835,7 +3835,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17682562",
@@ -3859,7 +3859,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17029054",
@@ -3883,7 +3883,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17051799",
@@ -3907,7 +3907,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17094136",
@@ -3931,7 +3931,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17791967",
@@ -3955,7 +3955,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17811248",
@@ -3979,7 +3979,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17815754",
@@ -4003,7 +4003,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "budget-2027-01-12",
@@ -4021,7 +4021,7 @@
       "summary": "Ask questions about the proposed 2027 budget in person or online.",
       "details": "Bring a question about spending or property taxes. For the online meeting, follow the City’s link to Get Involved Burlington.",
       "feed": "budget",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17437671",
@@ -4045,7 +4045,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17627077",
@@ -4069,7 +4069,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17691432",
@@ -4093,7 +4093,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17717277",
@@ -4117,7 +4117,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17722743",
@@ -4141,7 +4141,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-18121695",
@@ -4165,7 +4165,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17705147",
@@ -4189,7 +4189,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17732937",
@@ -4213,7 +4213,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17875714",
@@ -4237,7 +4237,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17697045",
@@ -4261,7 +4261,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17705451",
@@ -4285,7 +4285,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17735056",
@@ -4309,7 +4309,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17889522",
@@ -4333,7 +4333,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-18121451",
@@ -4357,7 +4357,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-18130631",
@@ -4381,7 +4381,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-18159902",
@@ -4405,7 +4405,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17718690",
@@ -4429,7 +4429,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17501896",
@@ -4453,7 +4453,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17437870",
@@ -4477,7 +4477,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17697271",
@@ -4501,7 +4501,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17705553",
@@ -4525,7 +4525,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17726518",
@@ -4549,7 +4549,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17730689",
@@ -4573,7 +4573,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17849881",
@@ -4597,7 +4597,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-18142644",
@@ -4621,7 +4621,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17764312",
@@ -4645,7 +4645,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-18064988",
@@ -4669,7 +4669,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17059166",
@@ -4693,7 +4693,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17648654",
@@ -4717,7 +4717,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17730682",
@@ -4741,7 +4741,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17865039",
@@ -4765,7 +4765,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17873850",
@@ -4789,7 +4789,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17888005",
@@ -4813,7 +4813,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "budget-2027-01-14",
@@ -4831,7 +4831,7 @@
       "summary": "Ask questions about the proposed 2027 budget in person or online.",
       "details": "Bring a question about spending or property taxes. For the online meeting, follow the City’s link to Get Involved Burlington.",
       "feed": "budget",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17438005",
@@ -4855,7 +4855,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17627206",
@@ -4879,7 +4879,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17648594",
@@ -4903,7 +4903,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17682159",
@@ -4927,7 +4927,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17697605",
@@ -4951,7 +4951,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17705675",
@@ -4975,7 +4975,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17627260",
@@ -4999,7 +4999,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17685653",
@@ -5023,7 +5023,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17481893",
@@ -5047,7 +5047,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17627326",
@@ -5071,7 +5071,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17648697",
@@ -5095,7 +5095,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17697883",
@@ -5119,7 +5119,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17706634",
@@ -5143,7 +5143,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17741596",
@@ -5167,7 +5167,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-18122945",
@@ -5191,7 +5191,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17781074",
@@ -5215,7 +5215,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-16975460",
@@ -5239,7 +5239,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17691518",
@@ -5263,7 +5263,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17792011",
@@ -5287,7 +5287,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17696098",
@@ -5311,7 +5311,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17626758",
@@ -5335,7 +5335,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17704552",
@@ -5359,7 +5359,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17437435",
@@ -5383,7 +5383,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17626808",
@@ -5407,7 +5407,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17696181",
@@ -5431,7 +5431,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17704653",
@@ -5455,7 +5455,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17792154",
@@ -5479,7 +5479,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-18121352",
@@ -5503,7 +5503,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-18184150",
@@ -5527,7 +5527,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17681518",
@@ -5551,7 +5551,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17789456",
@@ -5575,7 +5575,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17681575",
@@ -5599,7 +5599,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17707712",
@@ -5623,7 +5623,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17792015",
@@ -5647,7 +5647,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17941802",
@@ -5671,7 +5671,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17626875",
@@ -5695,7 +5695,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17648524",
@@ -5719,7 +5719,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17696821",
@@ -5743,7 +5743,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17703325",
@@ -5767,7 +5767,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17627046",
@@ -5791,7 +5791,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-18132793",
@@ -5815,7 +5815,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17615576",
@@ -5839,7 +5839,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17888028",
@@ -5863,7 +5863,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17051756",
@@ -5887,7 +5887,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17791968",
@@ -5911,7 +5911,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17811249",
@@ -5935,7 +5935,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17815755",
@@ -5959,7 +5959,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17938653",
@@ -5983,7 +5983,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-18002361",
@@ -6007,7 +6007,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17437672",
@@ -6031,7 +6031,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17627078",
@@ -6055,7 +6055,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17691433",
@@ -6079,7 +6079,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17717278",
@@ -6103,7 +6103,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17722744",
@@ -6127,7 +6127,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17888058",
@@ -6151,7 +6151,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17705148",
@@ -6175,7 +6175,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17732938",
@@ -6199,7 +6199,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17875715",
@@ -6223,7 +6223,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17878056",
@@ -6247,7 +6247,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-16995387",
@@ -6271,7 +6271,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17697046",
@@ -6295,7 +6295,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17705452",
@@ -6319,7 +6319,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17889523",
@@ -6343,7 +6343,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-18121452",
@@ -6367,7 +6367,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-18159911",
@@ -6391,7 +6391,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17718691",
@@ -6415,7 +6415,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17501897",
@@ -6439,7 +6439,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17437871",
@@ -6463,7 +6463,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17697272",
@@ -6487,7 +6487,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17705554",
@@ -6511,7 +6511,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17726519",
@@ -6535,7 +6535,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17730690",
@@ -6559,7 +6559,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-18142683",
@@ -6583,7 +6583,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17764313",
@@ -6607,7 +6607,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17965597",
@@ -6631,7 +6631,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-18064989",
@@ -6655,7 +6655,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-16956015",
@@ -6679,7 +6679,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17648655",
@@ -6703,7 +6703,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17730683",
@@ -6727,7 +6727,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17865040",
@@ -6751,7 +6751,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17873851",
@@ -6775,7 +6775,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17888075",
@@ -6799,7 +6799,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-18100828",
@@ -6823,7 +6823,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17438006",
@@ -6847,7 +6847,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17627207",
@@ -6871,7 +6871,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17648595",
@@ -6895,7 +6895,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17682160",
@@ -6919,7 +6919,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17697606",
@@ -6943,7 +6943,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17705676",
@@ -6967,7 +6967,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17627261",
@@ -6991,7 +6991,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17685654",
@@ -7015,7 +7015,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17481894",
@@ -7039,7 +7039,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bia-62259",
@@ -7058,7 +7058,7 @@
       "details": "Elvira Kurt hosts a night of stand-up and improv in the Main Theatre. Confirm tickets and the running time with the organizer.",
       "booking": "Confirm tickets and the running time with the organizer.",
       "feed": "downtown",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17627327",
@@ -7082,7 +7082,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17438397",
@@ -7106,7 +7106,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17648698",
@@ -7130,7 +7130,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17697884",
@@ -7154,7 +7154,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17741597",
@@ -7178,7 +7178,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-18133828",
@@ -7202,7 +7202,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17781075",
@@ -7226,7 +7226,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-18123468",
@@ -7250,7 +7250,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-18124678",
@@ -7274,7 +7274,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-18124722",
@@ -7298,7 +7298,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-18127219",
@@ -7322,7 +7322,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17696099",
@@ -7346,7 +7346,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17626759",
@@ -7370,7 +7370,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17704553",
@@ -7394,7 +7394,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17437436",
@@ -7418,7 +7418,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17626809",
@@ -7442,7 +7442,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17696182",
@@ -7466,7 +7466,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17704654",
@@ -7490,7 +7490,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17792155",
@@ -7514,7 +7514,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-18121353",
@@ -7538,7 +7538,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-18184151",
@@ -7562,7 +7562,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17681519",
@@ -7586,7 +7586,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17681576",
@@ -7610,7 +7610,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17707713",
@@ -7634,7 +7634,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17792016",
@@ -7658,7 +7658,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17941803",
@@ -7682,7 +7682,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17626876",
@@ -7706,7 +7706,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17648525",
@@ -7730,7 +7730,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17696822",
@@ -7754,7 +7754,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17703326",
@@ -7778,7 +7778,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17627047",
@@ -7802,7 +7802,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-18132953",
@@ -7826,7 +7826,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17876228",
@@ -7850,7 +7850,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17876749",
@@ -7874,7 +7874,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-18135171",
@@ -7898,7 +7898,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17791969",
@@ -7922,7 +7922,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17792249",
@@ -7946,7 +7946,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17811250",
@@ -7970,7 +7970,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17815756",
@@ -7994,7 +7994,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     },
     {
       "id": "bpl-17716141",
@@ -8018,7 +8018,7 @@
       "isFree": true,
       "price": "Free",
       "feed": "bpl",
-      "verifiedAt": "2026-12-27T20:52:49-05:00"
+      "verifiedAt": "2026-12-27T20:54:55-05:00"
     }
   ],
   "boredIdeas": [

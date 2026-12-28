@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-27T20:52:49-05:00",
+  "updated": "2026-12-27T20:54:55-05:00",
   "sources": {
     "budget": {
       "ok": true,
@@ -46,7 +46,7 @@
   ],
   "expired": 0,
   "merged": 0,
-  "added": 2,
+  "added": 0,
   "cancelled": 0,
   "active": 334
 }
