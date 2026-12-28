@@ -42,7 +42,9 @@ The writer completes this list. A second pass—human or automated—must be abl
 
 ## Visual and rights pass
 
-- [ ] Each visual advances the story rather than decorating it.
+- [ ] Looked for a verified photograph of the subject. If unavailable, considered a relevant file photo of the place or a specific detail.
+- [ ] The photo, caption, thumbnail and social preview identify the right subject. A reader can tell when an image shows a different location, date or event.
+- [ ] The photo adds information and the mobile crop preserves the important detail.
 - [ ] Copyright status, creator, source URL and required credit are recorded.
 - [ ] No Google Maps, Street View, social-media or website image was copied without an applicable licence or permission.
 - [ ] Generated or reconstructed visuals are source-anchored and prominently labelled.
@@ -61,7 +63,7 @@ The writer completes this list. A second pass—human or automated—must be abl
 
 - [ ] Internal and external links return successfully.
 - [ ] Canonical URL, title, description, social image and structured data match the story.
-- [ ] Search index, homepage/Latest, sitemap and editorial archive are updated.
+- [ ] Search index, homepage/Latest, sitemap, RSS feed and editorial archive are updated. Rebuild the feed with `python scripts/search_indexing_hygiene.py --feed-only` if the full index pass was skipped.
 - [ ] Desktop light, mobile light and mobile dark were visually reviewed.
 - [ ] Keyboard focus, headings, landmarks and contrast were checked.
 - [ ] The page was tested at 375 px, 768 px and desktop width.

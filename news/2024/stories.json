@@ -17,8 +17,8 @@
     "label": "Around Town",
     "coverage": "2024-04-10",
     "coverageLabel": "April 10, 2024",
-    "image": "",
-    "alt": "",
+    "image": "/assets/archive/glasses-sm.webp",
+    "alt": "Two pairs of cardboard eclipse glasses with dark filters rest on a black tabletop.",
     "topic": "city"
   },
   {
@@ -28,8 +28,8 @@
     "label": "City Hall",
     "coverage": "2024-07-19",
     "coverageLabel": "July 19, 2024",
-    "image": "/assets/editorial/dec26/storm-drain.webp",
-    "alt": "Illustration of rainwater rushing into a storm drain",
+    "image": "/assets/archive/drain-sm.webp",
+    "alt": "Water flows between the metal slats of a street drain.",
     "topic": "public-safety"
   },
   {
@@ -39,8 +39,8 @@
     "label": "The Commute",
     "coverage": "2024-09-25",
     "coverageLabel": "September 25, 2024",
-    "image": "/assets/editorial/dec26/red-light.webp",
-    "alt": "Illustration of a red-light camera beside an intersection",
+    "image": "/assets/archive/camera-sm.webp",
+    "alt": "Two round lenses sit one above the other inside the grey housing of a roadside camera in Markham.",
     "topic": "roads"
   },
   {
@@ -50,8 +50,8 @@
     "label": "Hidden Burlington",
     "coverage": "2024-10",
     "coverageLabel": "October 2024",
-    "image": "/assets/editorial/dec26/powder.webp",
-    "alt": "Illustration of a wooden barrel outside a powder magazine",
+    "image": "/assets/archive/bootmaker-sm.webp",
+    "alt": "A leather strap holds a boot steady across a craftsman’s knees as he works on the sole.",
     "topic": "history"
   },
   {
@@ -61,8 +61,8 @@
     "label": "After Hours",
     "coverage": "2024-12-19",
     "coverageLabel": "December 19, 2024",
-    "image": "",
-    "alt": "",
+    "image": "/assets/archive/promenade-sm.webp",
+    "alt": "The pier curves towards the waterfront path and the trees of Spencer Smith Park at sunset.",
     "topic": "food"
   }
 ]

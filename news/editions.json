@@ -17,8 +17,8 @@
     "label": "Around Town",
     "coverage": "2024-04-10",
     "coverageLabel": "April 10, 2024",
-    "image": "",
-    "alt": "",
+    "image": "/assets/archive/glasses-sm.webp",
+    "alt": "Two pairs of cardboard eclipse glasses with dark filters rest on a black tabletop.",
     "topic": "city"
   },
   {
@@ -28,8 +28,8 @@
     "label": "City Hall",
     "coverage": "2024-07-19",
     "coverageLabel": "July 19, 2024",
-    "image": "/assets/editorial/dec26/storm-drain.webp",
-    "alt": "Illustration of rainwater rushing into a storm drain",
+    "image": "/assets/archive/drain-sm.webp",
+    "alt": "Water flows between the metal slats of a street drain.",
     "topic": "public-safety"
   },
   {
@@ -39,8 +39,8 @@
     "label": "The Commute",
     "coverage": "2024-09-25",
     "coverageLabel": "September 25, 2024",
-    "image": "/assets/editorial/dec26/red-light.webp",
-    "alt": "Illustration of a red-light camera beside an intersection",
+    "image": "/assets/archive/camera-sm.webp",
+    "alt": "Two round lenses sit one above the other inside the grey housing of a roadside camera in Markham.",
     "topic": "roads"
   },
   {
@@ -50,8 +50,8 @@
     "label": "Hidden Burlington",
     "coverage": "2024-10",
     "coverageLabel": "October 2024",
-    "image": "/assets/editorial/dec26/powder.webp",
-    "alt": "Illustration of a wooden barrel outside a powder magazine",
+    "image": "/assets/archive/bootmaker-sm.webp",
+    "alt": "A leather strap holds a boot steady across a craftsman’s knees as he works on the sole.",
     "topic": "history"
   },
   {
@@ -61,8 +61,8 @@
     "label": "After Hours",
     "coverage": "2024-12-19",
     "coverageLabel": "December 19, 2024",
-    "image": "",
-    "alt": "",
+    "image": "/assets/archive/promenade-sm.webp",
+    "alt": "The pier curves towards the waterfront path and the trees of Spencer Smith Park at sunset.",
     "topic": "food"
   },
   {
@@ -85,7 +85,9 @@
     "coverage": "2025-02-22",
     "coverageLabel": "February 22, 2025",
     "topic": "city",
-    "keywords": "Burlington South Open Doors St Christopher’s Church Coldest Night of the Year Guelph Line food bank Community Market"
+    "keywords": "Burlington South Open Doors St Christopher’s Church Coldest Night of the Year Guelph Line food bank Community Market",
+    "image": "/assets/archive/carton-sm.webp",
+    "alt": "Brown eggs nestle between the dividers of a blue carton."
   },
   {
     "url": "/news/2025/around-the-bay-three-starting-lines/",
@@ -107,7 +109,9 @@
     "coverage": "2025-04-15",
     "coverageLabel": "April 15, 2025",
     "topic": "city",
-    "keywords": "Burlington Public Library BPL Community Access Pass Royal Botanical Gardens Conservation Halton board games video games jigsaw puzzles holds"
+    "keywords": "Burlington Public Library BPL Community Access Pass Royal Botanical Gardens Conservation Halton board games video games jigsaw puzzles holds",
+    "image": "/assets/archive/puzzle-sm.webp",
+    "alt": "Loose pieces of a sky-blue jigsaw puzzle sit on a wooden table."
   },
   {
     "url": "/news/2025/louise-stone-sofa-spencer-smith-park/",
@@ -141,7 +145,9 @@
     "coverage": "2025-07-28",
     "coverageLabel": "July 28, 2025",
     "topic": "history",
-    "keywords": "Central Library town hall fire headquarters 1255 Fairview Street Elizabeth Street Central Park New Street William Gilbert Warren Corp town bell"
+    "keywords": "Central Library town hall fire headquarters 1255 Fairview Street Elizabeth Street Central Park New Street William Gilbert Warren Corp town bell",
+    "image": "/assets/archive/library-west-sm.webp",
+    "alt": "Snow covers the path and benches outside Central Library’s glass doors."
   },
   {
     "url": "/news/2025/timothy-billington-burlington-canada-games-swim/",
@@ -151,7 +157,9 @@
     "coverage": "2025-08-14",
     "coverageLabel": "August 14, 2025",
     "topic": "sports",
-    "keywords": "Timothy Billington Canada Games St John’s swimming Special Olympics freestyle Tansley Woods karate Team Ontario"
+    "keywords": "Timothy Billington Canada Games St John’s swimming Special Olympics freestyle Tansley Woods karate Team Ontario",
+    "image": "/assets/archive/swim-start-sm.webp",
+    "alt": "A starting block faces a blue pool lane marked by floating red and yellow ropes."
   },
   {
     "url": "/news/2025/skyway-community-centre-concrete-icebergs/",
@@ -173,7 +181,9 @@
     "coverage": "2025-10-16",
     "coverageLabel": "October 16, 2025",
     "topic": "city",
-    "keywords": "Royal Botanical Gardens RBG Hendrie Park Hendrie Valley Great Pumpkin Trail Halloween carving volunteers jack o lanterns"
+    "keywords": "Royal Botanical Gardens RBG Hendrie Park Hendrie Valley Great Pumpkin Trail Halloween carving volunteers jack o lanterns",
+    "image": "/assets/archive/jack-o-lanterns-sm.webp",
+    "alt": "A row of carved pumpkins glows in the dark, one with a star for an eye."
   },
   {
     "url": "/news/2025/southwest-burlington-school-boundary-map/",
@@ -183,7 +193,9 @@
     "coverage": "2025-11-27",
     "coverageLabel": "November 27, 2025",
     "topic": "schools",
-    "keywords": "HDSB Halton southwest Burlington boundaries French immersion enrolment Central Tom Thomson Tecumseh Lakeshore Clarksdale Rolling Meadows QEW"
+    "keywords": "HDSB Halton southwest Burlington boundaries French immersion enrolment Central Tom Thomson Tecumseh Lakeshore Clarksdale Rolling Meadows QEW",
+    "image": "/assets/archive/downtown-aerial-sm.webp",
+    "alt": "Aerial panorama of Burlington’s downtown neighbourhoods with Spencer Smith Park and Brant Street Pier in the foreground."
   },
   {
     "url": "/news/2025/burlington-backyards-hamilton-christmas-bird-count/",
@@ -205,7 +217,9 @@
     "coverage": "2026-01-31",
     "coverageLabel": "January 31, 2026",
     "topic": "city",
-    "keywords": "RBG Plains Road West Bloomland in Oz Royal Botanical Gardens Of Wonders Wild and New wooden sculptures woodworking Aldershot"
+    "keywords": "RBG Plains Road West Bloomland in Oz Royal Botanical Gardens Of Wonders Wild and New wooden sculptures woodworking Aldershot",
+    "image": "/assets/archive/gardens-sm.webp",
+    "alt": "Ferns and trailing plants cover a freestanding wall in a sunlit room."
   },
   {
     "url": "/news/2026/renata-fast-emma-maltais-olympic-silver-milan/",
@@ -227,7 +241,9 @@
     "coverage": "2026-03-23",
     "coverageLabel": "March 23, 2026",
     "topic": "roads",
-    "keywords": "Aldershot Park Avenue East West Park Ave LaSalle Park Aldershot Place Glenview Public School sidewalk traffic construction storm sewer"
+    "keywords": "Aldershot Park Avenue East West Park Ave LaSalle Park Aldershot Place Glenview Public School sidewalk traffic construction storm sewer",
+    "image": "/assets/archive/aldershot-sm.webp",
+    "alt": "A fan of metal rods rises from a sidewalk at the intersection of Plains Road East and Waterdown Road."
   },
   {
     "url": "/news/2026/battle-of-the-books-forty-years/",
@@ -249,7 +265,9 @@
     "coverage": "2026-05-22",
     "coverageLabel": "May 22, 2026",
     "topic": "roads",
-    "keywords": "GO train Lakeshore West railway Oakville underpass Burlington Harvester Wyecroft Prince William Superior Court road closure detour Metrolinx"
+    "keywords": "GO train Lakeshore West railway Oakville underpass Burlington Harvester Wyecroft Prince William Superior Court road closure detour Metrolinx",
+    "image": "/assets/archive/appleby-sm.webp",
+    "alt": "Railway tracks run alongside the covered platform at Appleby GO Station."
   },
   {
     "url": "/news/2026/summer-music-parade-changes-direction/",
@@ -271,7 +289,9 @@
     "coverage": "2026-07-09",
     "coverageLabel": "July 9, 2026",
     "topic": "sports",
-    "keywords": "World Cup FIFA France Morocco soccer Spencer Smith Park waterfront storm Mbappé football quarter final Canada Celebrates"
+    "keywords": "World Cup FIFA France Morocco soccer Spencer Smith Park waterfront storm Mbappé football quarter final Canada Celebrates",
+    "image": "/assets/archive/waterfront-sm.webp",
+    "alt": "Aerial view of the compass on Burlington’s waterfront path, with the park stretching along Lake Ontario."
   },
   {
     "url": "/news/2026/burlington-canal-lighthouse-fire/",

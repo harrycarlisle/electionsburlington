@@ -125,7 +125,12 @@ The same rule applies to year-over-year category changes.
 ## Visual standard
 
 - Plan at least one meaningful visual every 500–700 words where the reporting allows it.
-- Prefer licensed archival photographs, original reporting photography, maps, documents and diagrams.
+- Look for a real photograph for every story. Start with the person, object or place at the centre of the reporting. Check newsroom files, local archives, municipal open data and openly licensed collections.
+- If the exact subject is unavailable, choose a natural-looking file photograph of the setting or a detail from the story. A swimming lane can illustrate a race. A photo of a different athlete would misidentify the subject.
+- Check the original file at full size. Match the season and tone when possible. Keep relevant maps, diagrams and documents beside the passages they explain.
+- Identify the actual date and location in the caption when a photograph comes from another event. Mark illustrative file photos clearly, especially for crime, emergencies and historic events. Never imply a stock image depicts a specific incident.
+- Give a subject room to breathe on narrow screens. Use responsive dimensions and a lighter thumbnail for listings. Reserve eager loading for the lead photo and load other photos as readers reach them.
+- If a key image cannot be reused, link to its original source. An accurate map or document is preferable to an unrelated photograph.
 - An illustration must be anchored to source material, labelled “editorial illustration” or “reconstruction,” and kept separate from evidence.
 - Never recreate a copyrighted photograph to evade its licence.
 - A caption states what is known, what is interpreted, the creator, and the licence or permission basis.
