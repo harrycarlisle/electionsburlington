@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T09:20:03-05:00",
+  "updated": "2026-12-28T16:32:55-05:00",
   "sources": {
     "budget": {
       "ok": true,
@@ -18,7 +18,7 @@
     },
     "skating": {
       "ok": true,
-      "count": 12,
+      "count": 11,
       "cancellationsSeen": 0
     },
     "lights": {
@@ -44,9 +44,9 @@
       "reason": "Conflicting BIA and performing arts centre dates. Confirm before listing."
     }
   ],
-  "expired": 2,
+  "expired": 1,
   "merged": 0,
-  "added": 15,
+  "added": 0,
   "cancelled": 0,
-  "active": 347
+  "active": 346
 }
