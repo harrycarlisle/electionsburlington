@@ -1,0 +1,106 @@
+{
+ "id": "2027-01-04",
+ "label": "Monday, January 4, 2027",
+ "title": "Lakeshore Mini № 9",
+ "grid": [
+  "FLAT#OAT",
+  "#A#A##L#",
+  "#N#P##D#",
+  "NEW##TEW",
+  "O###P#R#",
+  "RAPTORS#",
+  "T###O#H#",
+  "HAMILTON",
+  "######T#"
+ ],
+ "words": [
+  {
+   "n": 1,
+   "row": 0,
+   "col": 0,
+   "dir": "across",
+   "answer": "FLAT",
+   "clue": "What a punctured tire may go"
+  },
+  {
+   "n": 2,
+   "row": 0,
+   "col": 1,
+   "dir": "down",
+   "answer": "LANE",
+   "clue": "Marked strip of road"
+  },
+  {
+   "n": 3,
+   "row": 0,
+   "col": 3,
+   "dir": "down",
+   "answer": "TAP",
+   "clue": "What a PRESTO user does on and off a GO train"
+  },
+  {
+   "n": 4,
+   "row": 0,
+   "col": 5,
+   "dir": "across",
+   "answer": "OAT",
+   "clue": "Grain in porridge"
+  },
+  {
+   "n": 5,
+   "row": 0,
+   "col": 6,
+   "dir": "down",
+   "answer": "ALDERSHOT",
+   "clue": "Burlington GO stop on Waterdown Road"
+  },
+  {
+   "n": 6,
+   "row": 3,
+   "col": 0,
+   "dir": "across",
+   "answer": "NEW",
+   "clue": "Street with Burlington library branches at 2331 and 5151"
+  },
+  {
+   "n": 6,
+   "row": 3,
+   "col": 0,
+   "dir": "down",
+   "answer": "NORTH",
+   "clue": "Direction opposite south"
+  },
+  {
+   "n": 7,
+   "row": 3,
+   "col": 5,
+   "dir": "across",
+   "answer": "TEW",
+   "clue": "Three-letter waterfall often visited with Webster Falls"
+  },
+  {
+   "n": 8,
+   "row": 4,
+   "col": 4,
+   "dir": "down",
+   "answer": "POOL",
+   "clue": "What you’d do laps in at Tansley Woods"
+  },
+  {
+   "n": 9,
+   "row": 5,
+   "col": 0,
+   "dir": "across",
+   "answer": "RAPTORS",
+   "clue": "Toronto’s NBA team with a prehistoric name"
+  },
+  {
+   "n": 10,
+   "row": 7,
+   "col": 0,
+   "dir": "across",
+   "answer": "HAMILTON",
+   "clue": "City home to Dundurn Castle and the Tiger-Cats"
+  }
+ ]
+}
