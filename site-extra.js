@@ -659,6 +659,66 @@
     })
     .catch(() => {});
 
+
+  // Keep the article's headline, summary, date and text together on every template.
+  function prepareReading() {
+    const article = document.querySelector('main.article, main#main .year-story, main#main.lakeshore article, main#main.budget article');
+    const head = article?.querySelector('.article-head') || article;
+    const meta = article?.querySelector('.article-byline, .byline, .year-credit, .dateline, .by');
+    if (!meta || !head || article.querySelector('.reader-switch')) return;
+    const oldMeta = meta.closest('.article-post-hero-meta');
+    if (oldMeta) {
+      head.append(meta);
+      if (!oldMeta.children.length) oldMeta.remove();
+    }
+    // Keep attribution available next to the photo, without several lines of
+    // licensing information between the headline and the opening paragraph.
+    for (const credit of article.querySelectorAll('figcaption > span, figcaption > small')) {
+      if (!credit.querySelector('a') || !/photo|licen[cs]e|CC BY|public domain/i.test(credit.textContent)) continue;
+      const details = document.createElement('details');
+      details.className = 'picture-credit';
+      const summary = document.createElement('summary');
+      summary.textContent = 'Photo credit';
+      details.append(summary);
+      credit.replaceWith(details);
+      details.append(credit);
+    }
+
+    const row = document.createElement('div');
+    row.className = 'reader-row';
+    meta.before(row);
+    const control = document.createElement('button');
+    control.type = 'button';
+    control.className = 'reader-switch';
+    row.append(meta, control);
+    const key = 'bn-reader-view';
+    const apply = active => {
+      article.classList.toggle('reading-only', active);
+      control.textContent = active ? 'Exit reader' : 'Reader view';
+    };
+    let active = false;
+    try { active = localStorage.getItem(key) === 'on'; } catch (_) {}
+    apply(active);
+    control.addEventListener('click', () => {
+      active = !active;
+      apply(active);
+      try { localStorage.setItem(key, active ? 'on' : 'off'); } catch (_) {}
+    });
+  }
+
+  // Use dates with an explicit Toronto offset. Evergreen copy works without JS.
+  function refreshStoryNotices() {
+    for (const el of document.querySelectorAll('.article-body [data-until-local]')) {
+      const until = Date.parse(el.dataset.untilLocal);
+      function refresh() {
+        const left = until - Date.now();
+        el.hidden = !(left > 0);
+        if (left > 0) setTimeout(refresh, Math.min(left, 2147483647));
+      }
+      refresh();
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     document.body.classList.add('publication-shell');
     if (isHome()) document.body.classList.add('home-shell');
@@ -684,6 +744,8 @@
         sources.replaceWith(details);
       }
     }
+    prepareReading();
+    refreshStoryNotices();
     ensureUtilityBar();
     addSeo();
     prepareHeader();
