@@ -360,50 +360,14 @@
     });
   }
 
-  function bindShareButtons(root) {
-    const copy = root.querySelector('[data-copy-link]');
-    const share = root.querySelector('[data-share-end], [data-share-link]');
-    const url = () => location.href.split('#')[0];
-    if (copy) {
-      copy.addEventListener('click', async () => {
-        track('copy_click');
-        try {
-          await navigator.clipboard.writeText(url());
-          copy.textContent = 'Copied';
-          setTimeout(() => { copy.textContent = 'Copy link'; }, 1400);
-        } catch (_) {
-          const t = document.createElement('textarea');
-          t.value = url();
-          document.body.appendChild(t);
-          t.select();
-          document.execCommand('copy');
-          t.remove();
-          copy.textContent = 'Copied';
-          setTimeout(() => { copy.textContent = 'Copy link'; }, 1400);
-        }
-      });
-    }
-    if (share) {
-      if (!navigator.share) share.hidden = true;
-      else share.addEventListener('click', () => {
-        track('share_click');
-        navigator.share({
-          title: document.title,
-          text: document.querySelector('meta[name="description"]')?.content || '',
-          url: url()
-        }).catch(() => {});
-      });
-    }
-  }
-
   function addEndCopy() {
     const body = document.querySelector('.article-body');
     if (!body || document.querySelector('.article-share-end')) return;
     const wrap = document.createElement('div');
-    wrap.className = 'article-share-tools article-share-end';
-    wrap.innerHTML = '<button type="button" data-copy-link>Copy link</button><button type="button" data-share-end>Share</button>';
+    wrap.className = 'article-share-tools article-share-end story-actions';
+    wrap.setAttribute('role', 'group');
+    wrap.setAttribute('aria-label', 'Share this story');
     body.appendChild(wrap);
-    bindShareButtons(wrap);
   }
 
   function addReadTime() {

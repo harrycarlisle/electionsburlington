@@ -392,22 +392,11 @@
 }
 
 .bn-story-page .article-share-tools{display:none}
-.bn-story-page .article-share-end{
-  display:flex;
-  gap:8px;
-  margin:1.8em 0 0;
-}
-.bn-story-page .article-share-end button{
-  appearance:none;
-  border:1px solid color-mix(in srgb,currentColor 16%,transparent);
-  border-radius:999px;
-  background:transparent;
-  color:var(--muted,#68737b);
-  font:700 .7rem/1 Arial,Helvetica,sans-serif;
-  letter-spacing:.04em;
-  padding:7px 11px;
-  cursor:pointer;
-}
+.bn-story-page .article-share-end.story-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:32px 0 0;padding:0;color:inherit}
+.bn-story-page .story-actions :is(button,a){display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;cursor:pointer;appearance:none;color:inherit;background:transparent;padding:10px 15px;font:700 14px/1.35 Arial,sans-serif;letter-spacing:0;text-decoration:none;border:1px solid color-mix(in srgb,currentColor 33%,transparent);border-radius:50px}
+.bn-story-page .story-actions :is(button,a):is(:hover,:focus-visible){outline:2px solid #ed542e;outline-offset:2px}
+.bn-story-page .story-actions span{font:14px/1.4 Arial,sans-serif}
+.bn-story-page .story-actions input{box-sizing:border-box;width:100%;padding:10px;font-size:16px}
 
 .bn-story-page .article-detail-rail,
 .bn-story-page .article-detail-card,

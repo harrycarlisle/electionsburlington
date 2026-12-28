@@ -73,7 +73,9 @@
     "coverage": "2025-01-17",
     "coverageLabel": "January 17, 2025",
     "topic": "city",
-    "keywords": "Lakeshore Road AGB ceramics pottery studio gallery Heather Kuzyk exhibition Time Isn’t Real"
+    "keywords": "Lakeshore Road AGB ceramics pottery studio gallery Heather Kuzyk exhibition Time Isn’t Real",
+    "image": "/assets/archive/lee-chin-gallery-sm.webp",
+    "alt": "Sunlight comes through the long bank of windows in the timber-roofed gallery lobby."
   },
   {
     "url": "/news/2025/open-doors-guelph-line-walk/",
@@ -93,7 +95,9 @@
     "coverage": "2025-03-30",
     "coverageLabel": "March 30, 2025",
     "topic": "sports",
-    "keywords": "Around the Bay road race Hamilton North Shore Boulevard LaSalle Park lift bridge Liuna Station running 10K 15K 30K"
+    "keywords": "Around the Bay road race Hamilton North Shore Boulevard LaSalle Park lift bridge Liuna Station running 10K 15K 30K",
+    "image": "/assets/archive/around-the-bay-1912-sm.webp",
+    "alt": "A runner and cyclists follow a street with tracks during the 1912 Around the Bay race."
   },
   {
     "url": "/news/2025/burlington-library-borrowing-limits-games-passes/",
@@ -113,7 +117,9 @@
     "coverage": "2025-05-24",
     "coverageLabel": "May 24, 2025",
     "topic": "history",
-    "keywords": "Louise stone sofa couch Spencer Smith Park Naval Memorial Apeldoorn Park Elgin Street Netherlands twin cities tulips LaSalle Park"
+    "keywords": "Louise stone sofa couch Spencer Smith Park Naval Memorial Apeldoorn Park Elgin Street Netherlands twin cities tulips LaSalle Park",
+    "image": "/assets/archive/louise-sm.webp",
+    "alt": "Louise, a grey granite sofa with rounded arms, sits beside red flowers and the lake. A dedication from the citizens of Apeldoorn is carved into the backrest."
   },
   {
     "url": "/news/2025/sound-of-music-brant-street-parade/",
@@ -123,7 +129,9 @@
     "coverage": "2025-06-14",
     "coverageLabel": "June 14, 2025",
     "topic": "history",
-    "keywords": "Brant Street Grahams Lane Prospect Street Elgin downtown Teen Tour Band Laurie Marilyn Branch Spencer Smith Park music festival parade Locust Street Lakeshore Road"
+    "keywords": "Brant Street Grahams Lane Prospect Street Elgin downtown Teen Tour Band Laurie Marilyn Branch Spencer Smith Park music festival parade Locust Street Lakeshore Road",
+    "image": "/assets/archive/teen-tour-banner-sm.webp",
+    "alt": "A red Burlington Teen Tour Band banner leads musicians in scarlet jackets in St. Catharines in 2024."
   },
   {
     "url": "/news/2025/central-library-town-bell-fire-headquarters/",
@@ -153,7 +161,9 @@
     "coverage": "2025-09-20",
     "coverageLabel": "September 20, 2025",
     "topic": "city",
-    "keywords": "Skyway Community Centre Park 129 Kenwood Avenue skating public art Xiaojing Yan Ephemeral Reverie icebergs geothermal heating NEXXICE"
+    "keywords": "Skyway Community Centre Park 129 Kenwood Avenue skating public art Xiaojing Yan Ephemeral Reverie icebergs geothermal heating NEXXICE",
+    "image": "/assets/archive/skyway-icebergs-sm.webp",
+    "alt": "Tall, angular slabs of coloured concrete and a low faceted boulder frame the path to Skyway’s glass doors."
   },
   {
     "url": "/news/2025/royal-botanical-gardens-pumpkin-carving-assembly-line/",
@@ -183,7 +193,9 @@
     "coverage": "2025-12-26",
     "coverageLabel": "December 26, 2025",
     "topic": "city",
-    "keywords": "Aldershot Hamilton Harbour Christmas Bird Count LaSalle Park Spencer Smith Park bird feeders birds Dundurn Castle naturalists"
+    "keywords": "Aldershot Hamilton Harbour Christmas Bird Count LaSalle Park Spencer Smith Park bird feeders birds Dundurn Castle naturalists",
+    "image": "/assets/archive/chickadee-sm.webp",
+    "alt": "A black-capped chickadee perches on a branch among sunlit leaves."
   },
   {
     "url": "/news/2026/royal-botanical-gardens-oz-fighting-trees/",
@@ -203,7 +215,9 @@
     "coverage": "2026-02-19",
     "coverageLabel": "February 19, 2026",
     "topic": "sports",
-    "keywords": "Burlington Olympic hockey Milano Cortina Canada USA Renata Fast Emma Maltais Toronto Sceptres silver medal overtime"
+    "keywords": "Burlington Olympic hockey Milano Cortina Canada USA Renata Fast Emma Maltais Toronto Sceptres silver medal overtime",
+    "image": "/assets/archive/renata-fast-sm.webp",
+    "alt": "Renata Fast leans over her stick on the ice in a white Team Canada jersey."
   },
   {
     "url": "/news/2026/aldershot-park-avenue-east-sidewalk-count/",
@@ -223,7 +237,9 @@
     "coverage": "2026-04-23",
     "coverageLabel": "April 23, 2026",
     "topic": "schools",
-    "keywords": "Central Branch library BPL junior senior school literary trivia reading competition Halton Milton"
+    "keywords": "Central Branch library BPL junior senior school literary trivia reading competition Halton Milton",
+    "image": "/assets/archive/central-library-sm.webp",
+    "alt": "A cleared walkway crosses the snow in front of Central Library’s glass façade."
   },
   {
     "url": "/news/2026/burloak-rail-bridge-crossing-gates/",
@@ -243,7 +259,9 @@
     "coverage": "2026-06-20",
     "coverageLabel": "June 20, 2026",
     "topic": "food",
-    "keywords": "Burlington Teen Tour Band Caroline Street Brant Baldwin Drury Lane Lakeshore Music Arts festival Saturday Sound of Music route parade map"
+    "keywords": "Burlington Teen Tour Band Caroline Street Brant Baldwin Drury Lane Lakeshore Music Arts festival Saturday Sound of Music route parade map",
+    "image": "/assets/archive/teen-tour-band-sm.webp",
+    "alt": "The Burlington Teen Tour Band marches past spectators in St. Catharines in 2024."
   },
   {
     "url": "/news/2026/spencer-smith-world-cup-storm/",
@@ -263,6 +281,8 @@
     "coverage": "2026-08-03",
     "coverageLabel": "August 3, 2026",
     "topic": "history",
-    "keywords": "Heritage Week lighthouse steamship Ranger Burlington Canal George Thompson lighthouse keeper cottage Hamilton Beach harbour Lake Ontario lift bridge"
+    "keywords": "Heritage Week lighthouse steamship Ranger Burlington Canal George Thompson lighthouse keeper cottage Hamilton Beach harbour Lake Ontario lift bridge",
+    "image": "/assets/archive/canal-light-sm.webp",
+    "alt": "A round limestone lighthouse and its iron lantern rise beside the steel lift bridge."
   }
 ]

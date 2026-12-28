@@ -1,0 +1,52 @@
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:atom="http://www.w3.org/2005/Atom" version="2.0">
+  <channel>
+    <title>Burlington News</title>
+    <link>https://burlingtonnews.ca/news/</link>
+    <description>Local reporting and guides for Burlington, Ontario.</description>
+    <language>en-CA</language>
+    <atom:link href="https://burlingtonnews.ca/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>How long does the Burlington Canal Lift Bridge stay up?</title>
+      <link>https://burlingtonnews.ca/stories/burlington-canal-lift-bridge-wait-times/</link>
+      <guid isPermaLink="true">https://burlingtonnews.ca/stories/burlington-canal-lift-bridge-wait-times/</guid>
+      <description>A Burlington Canal Lift Bridge opening typically lasts five to 10 minutes for pleasure boats and 30 to 60 for commercial vessels. Here’s how to check for ships.</description>
+      <pubDate>Sun, 27 Dec 2026 17:52:00 -0500</pubDate>
+    </item>
+    <item>
+      <title>When will Burlington plow your sidewalk?</title>
+      <link>https://burlingtonnews.ca/stories/burlington-sidewalk-snow-clearing/</link>
+      <guid isPermaLink="true">https://burlingtonnews.ca/stories/burlington-sidewalk-snow-clearing/</guid>
+      <description>Burlington aims to plow sidewalks within 48 hours after snowfall ends. Here’s how to check the plow tracker and report a missed sidewalk.</description>
+      <pubDate>Sun, 27 Dec 2026 17:52:00 -0500</pubDate>
+    </item>
+    <item>
+      <title>Is the Burlington bus free if you take the GO train?</title>
+      <link>https://burlingtonnews.ca/stories/burlington-transit-go-train-one-fare/</link>
+      <guid isPermaLink="true">https://burlingtonnews.ca/stories/burlington-transit-go-train-one-fare/</guid>
+      <description>Burlington Transit connections to GO are free with an eligible transfer. Which card to tap, when the clock starts and which tickets count.</description>
+      <pubDate>Sun, 27 Dec 2026 17:52:00 -0500</pubDate>
+    </item>
+    <item>
+      <title>Where can you skate outdoors for free in Burlington?</title>
+      <link>https://burlingtonnews.ca/stories/free-outdoor-skating-burlington/</link>
+      <guid isPermaLink="true">https://burlingtonnews.ca/stories/free-outdoor-skating-burlington/</guid>
+      <description>Find free outdoor skating at Spencer Smith Park in Burlington, including ice conditions, skate lending hours and when the rink closes for flooding.</description>
+      <pubDate>Sun, 27 Dec 2026 17:52:00 -0500</pubDate>
+    </item>
+    <item>
+      <title>Who rides Burlington Transit for free?</title>
+      <link>https://burlingtonnews.ca/stories/who-rides-free-burlington-transit/</link>
+      <guid isPermaLink="true">https://burlingtonnews.ca/stories/who-rides-free-burlington-transit/</guid>
+      <description>Who rides for free, when youth fares apply and how to set up a PRESTO card for children, teens and seniors on Burlington Transit.</description>
+      <pubDate>Sun, 27 Dec 2026 17:52:00 -0500</pubDate>
+    </item>
+    <item>
+      <title>Why does Burlington’s Brant Street Pier turn red?</title>
+      <link>https://burlingtonnews.ca/stories/why-brant-street-pier-turns-red/</link>
+      <guid isPermaLink="true">https://burlingtonnews.ca/stories/why-brant-street-pier-turns-red/</guid>
+      <description>The Brant Street Pier beacon turns red automatically in bad weather, even when fog is invisible from shore. Here’s how to check the lighting schedule.</description>
+      <pubDate>Sun, 27 Dec 2026 17:52:00 -0500</pubDate>
+    </item>
+  </channel>
+</rss>

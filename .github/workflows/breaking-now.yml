@@ -43,4 +43,4 @@ jobs:
           --name "burlington-news-breaking"
           --message "Update Burlington breaking now"
           data/breaking-now.json data/breaking-archive.json data/discovery-queue.json index.html stories articles
-          sitemap.xml news-sitemap.xml
+          sitemap.xml news-sitemap.xml feed.xml

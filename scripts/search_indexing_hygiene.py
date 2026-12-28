@@ -13,7 +13,9 @@ import html as html_lib
 import json
 import re
 import xml.etree.ElementTree as ET
+from email.utils import format_datetime
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 BASE = "https://burlingtonnews.ca"
@@ -512,6 +514,54 @@ def date_part(value: str) -> dt.date | None:
         return None
 
 
+def build_news_feed(stories: list[dict]) -> None:
+    """Offer recent reporting from canonical stories, without resurfacing old alerts."""
+    local = ZoneInfo("America/Toronto")
+    now = dt.datetime.now(local)
+    eligible = []
+    for row in stories:
+        if row["type"] != "NewsArticle" or not row["title"] or not re.fullmatch(r"/stories/[^/]+/", row["path"]):
+            continue
+        try:
+            published = dt.datetime.fromisoformat(row["published"].replace("Z", "+00:00"))
+        except ValueError:
+            continue
+        # A date-only record can be ordered, but has no time suitable for pubDate.
+        sort_time = published.astimezone(local) if published.tzinfo else published.replace(tzinfo=local)
+        if sort_time <= now:
+            eligible.append((sort_time, published, row))
+    if not eligible:
+        raise ValueError("Refusing to replace RSS with an empty feed")
+
+    rss = ET.Element("rss", version="2.0", attrib={"xmlns:atom": "http://www.w3.org/2005/Atom"})
+    channel = ET.SubElement(rss, "channel")
+    ET.SubElement(channel, "title").text = "Burlington News"
+    ET.SubElement(channel, "link").text = BASE + "/news/"
+    ET.SubElement(channel, "description").text = "Local reporting and guides for Burlington, Ontario."
+    ET.SubElement(channel, "language").text = "en-CA"
+    ET.SubElement(channel, "atom:link", href=BASE + "/feed.xml", rel="self", type="application/rss+xml")
+    eligible.sort(key=lambda entry: entry[0], reverse=True)
+    cutoff = eligible[0][0] - dt.timedelta(days=30)
+    seen = set()
+    for sort_time, published, row in eligible:
+        if sort_time < cutoff or len(seen) >= 20:
+            break
+        url = BASE + row["path"]
+        if url in seen:
+            continue
+        seen.add(url)
+        doc = (STORIES / Path(row["path"]).name / "index.html").read_text(encoding="utf-8")
+        item = ET.SubElement(channel, "item")
+        ET.SubElement(item, "title").text = row["title"]
+        ET.SubElement(item, "link").text = url
+        ET.SubElement(item, "guid", isPermaLink="true").text = url
+        ET.SubElement(item, "description").text = story_description(doc)
+        if published.tzinfo:
+            ET.SubElement(item, "pubDate").text = format_datetime(published)
+    ET.indent(rss)
+    (ROOT / "feed.xml").write_bytes(ET.tostring(rss, encoding="utf-8", xml_declaration=True) + b"\n")
+
+
 def build_news_sitemap(stories: list[dict]) -> None:
     today = dt.datetime.now(dt.timezone.utc).date()
     cutoff = today - dt.timedelta(days=2)
@@ -596,8 +646,11 @@ def validate(stories: list[dict]) -> list[str]:
     return errors
 
 
-def main(site_search_only: bool = False) -> int:
+def main(site_search_only: bool = False, feed_only: bool = False) -> int:
     hints = load_date_hints()
+    if feed_only:
+        build_news_feed(story_records(hints))
+        return 0
     if site_search_only:
         records = story_records(hints)
         build_site_search(records)
@@ -619,6 +672,7 @@ def main(site_search_only: bool = False) -> int:
     records = story_records(hints)
     build_sitemap(records)
     build_news_sitemap(records)
+    build_news_feed(records)
     build_site_search(records)
     from story_navigation import build_navigation
     build_navigation(ROOT, existing_news_schema, replace_news_schema)
@@ -634,5 +688,7 @@ def main(site_search_only: bool = False) -> int:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--site-search-only", action="store_true", help="Just refresh the on-site story index")
-    raise SystemExit(main(parser.parse_args().site_search_only))
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--site-search-only", action="store_true", help="Just refresh the on-site story index")
+    mode.add_argument("--feed-only", action="store_true", help="Just refresh the RSS feed")
+    raise SystemExit(main(**vars(parser.parse_args())))
