@@ -1,0 +1,27 @@
+name: Public page and calendar checks
+on:
+  schedule:
+    - cron: '47 8 * * 0'
+      timezone: 'America/Toronto'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/public-checks.yml'
+      - 'scripts/check_public_pages.py'
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check every indexed page, image reference and listing
+        run: python scripts/check_public_pages.py
+      - name: Verify public responses and calendar freshness
+        if: github.event_name != 'push'
+        run: python scripts/check_public_pages.py --live
