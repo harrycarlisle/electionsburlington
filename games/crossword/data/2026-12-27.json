@@ -1,0 +1,106 @@
+{
+ "id": "2026-12-27",
+ "label": "Sunday, December 27, 2026",
+ "title": "Across the bay",
+ "grid": [
+  "###L##H##",
+  "R#MILTON#",
+  "E##G##L##",
+  "D##HULL##",
+  "SEAT##O##",
+  "#A#SKYWAY",
+  "#S###A#S#",
+  "#T##ARCH#",
+  "#####D###"
+ ],
+ "words": [
+  {
+   "n": 1,
+   "row": 0,
+   "col": 3,
+   "dir": "down",
+   "answer": "LIGHTS",
+   "clue": "What draws winter crowds to Spencer Smith Park’s annual festival"
+  },
+  {
+   "n": 2,
+   "row": 0,
+   "col": 6,
+   "dir": "down",
+   "answer": "HOLLOW",
+   "clue": "Smokey ___, the Waterdown falls on Grindstone Creek"
+  },
+  {
+   "n": 3,
+   "row": 1,
+   "col": 0,
+   "dir": "down",
+   "answer": "REDS",
+   "clue": "Colourful nickname of Toronto FC"
+  },
+  {
+   "n": 4,
+   "row": 1,
+   "col": 2,
+   "dir": "across",
+   "answer": "MILTON",
+   "clue": "Halton town with the Mattamy National Cycling Centre"
+  },
+  {
+   "n": 5,
+   "row": 3,
+   "col": 3,
+   "dir": "across",
+   "answer": "HULL",
+   "clue": "Body of a ship"
+  },
+  {
+   "n": 6,
+   "row": 4,
+   "col": 0,
+   "dir": "across",
+   "answer": "SEAT",
+   "clue": "What a ticket may assign"
+  },
+  {
+   "n": 7,
+   "row": 4,
+   "col": 1,
+   "dir": "down",
+   "answer": "EAST",
+   "clue": "Direction of sunrise"
+  },
+  {
+   "n": 8,
+   "row": 5,
+   "col": 3,
+   "dir": "across",
+   "answer": "SKYWAY",
+   "clue": "High bridge in the view from Spencer Smith Park"
+  },
+  {
+   "n": 9,
+   "row": 5,
+   "col": 5,
+   "dir": "down",
+   "answer": "YARD",
+   "clue": "Three feet, as a measure"
+  },
+  {
+   "n": 10,
+   "row": 5,
+   "col": 7,
+   "dir": "down",
+   "answer": "ASH",
+   "clue": "What a campfire leaves behind"
+  },
+  {
+   "n": 11,
+   "row": 7,
+   "col": 4,
+   "dir": "across",
+   "answer": "ARCH",
+   "clue": "Curve over a doorway"
+  }
+ ]
+}

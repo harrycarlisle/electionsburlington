@@ -1,0 +1,106 @@
+{
+ "id": "2026-12-28",
+ "label": "Monday, December 28, 2026",
+ "title": "Up the escarpment",
+ "grid": [
+  "####C#####",
+  "#M#BRIDGE#",
+  "TIM#O##A##",
+  "#M##S##RBG",
+  "HIT#SLED##",
+  "#C###E#E##",
+  "MOUNTAIN##",
+  "#####F####",
+  "#HILLS####"
+ ],
+ "words": [
+  {
+   "n": 1,
+   "row": 0,
+   "col": 4,
+   "dir": "down",
+   "answer": "CROSS",
+   "clue": "Avenue in the address of Oakville GO"
+  },
+  {
+   "n": 2,
+   "row": 1,
+   "col": 1,
+   "dir": "down",
+   "answer": "MIMICO",
+   "clue": "Toronto GO station on Royal York Road"
+  },
+  {
+   "n": 3,
+   "row": 1,
+   "col": 3,
+   "dir": "across",
+   "answer": "BRIDGE",
+   "clue": "Structure spanning two banks"
+  },
+  {
+   "n": 4,
+   "row": 1,
+   "col": 7,
+   "dir": "down",
+   "answer": "GARDEN",
+   "clue": "Burlington’s old agricultural nickname, “___ of Canada”"
+  },
+  {
+   "n": 5,
+   "row": 2,
+   "col": 0,
+   "dir": "across",
+   "answer": "TIM",
+   "clue": "First name on the coffee chain that got its start in east Hamilton"
+  },
+  {
+   "n": 6,
+   "row": 3,
+   "col": 7,
+   "dir": "across",
+   "answer": "RBG",
+   "clue": "Three letters for the gardens shared by Burlington and Hamilton"
+  },
+  {
+   "n": 7,
+   "row": 4,
+   "col": 0,
+   "dir": "across",
+   "answer": "HIT",
+   "clue": "Single, double or triple in baseball"
+  },
+  {
+   "n": 8,
+   "row": 4,
+   "col": 4,
+   "dir": "across",
+   "answer": "SLED",
+   "clue": "Vehicle pulled by huskies"
+  },
+  {
+   "n": 9,
+   "row": 4,
+   "col": 5,
+   "dir": "down",
+   "answer": "LEAFS",
+   "clue": "Unusual plural on a Toronto hockey sweater"
+  },
+  {
+   "n": 10,
+   "row": 6,
+   "col": 0,
+   "dir": "across",
+   "answer": "MOUNTAIN",
+   "clue": "What Hamiltonians call the upper city"
+  },
+  {
+   "n": 11,
+   "row": 8,
+   "col": 1,
+   "dir": "across",
+   "answer": "HILLS",
+   "clue": "Second half of the library branch name at 2255 Brant Street"
+  }
+ ]
+}

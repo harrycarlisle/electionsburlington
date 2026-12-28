@@ -26,6 +26,7 @@ ARTICLES = ROOT / "articles"
 STATIC_CANONICAL_PATHS = [
     "/",
     "/news/",
+    "/games/",
     "/explore/",
     "/explore/weekend/",
     "/neighbourhoods/",
@@ -40,6 +41,8 @@ STATIC_CANONICAL_PATHS = [
     "/go/which-station/",
     "/development/",
     "/taxes/",
+    "/taxes/2027/",
+    "/development/2076-old-lakeshore-road/",
     "/parking/",
     "/beach/",
     "/safety/",
@@ -495,6 +498,8 @@ def build_sitemap(stories: list[dict]) -> None:
     for page in sorted((ROOT / "news").glob("20[0-9][0-9]/**/index.html")):
         rows.append({"path": "/" + page.parent.relative_to(ROOT).as_posix() + "/"})
     rows.extend({"path": row["path"], "lastmod": row.get("modified") or row.get("published")} for row in stories)
+    for game in sorted((ROOT / "games/crossword").rglob("index.html")):
+        rows.append({"path": "/" + game.parent.relative_to(ROOT).as_posix() + "/"})
     for event in sorted((ROOT / "events").glob("*/index.html")):
         if "noindex" not in event.read_text():
             rows.append({"path": f"/events/{event.parent.name}/"})
@@ -533,6 +538,12 @@ def build_news_feed(stories: list[dict]) -> None:
         sort_time = published.astimezone(local) if published.tzinfo else published.replace(tzinfo=local)
         if sort_time <= now:
             eligible.append((sort_time, published, row))
+    # Dedicated reporting pages also appear in the main news grid.
+    for entry in read_json(ROOT / "data/story-catalog.json", {}).get("items",[]):
+        if entry.get("url") in ("/taxes/2027/", "/development/2076-old-lakeshore-road/"):
+            published = dt.datetime.fromisoformat(entry["publishedAt"])
+            if published <= now:
+                eligible.append((published, published, {"path":entry["url"], "title":entry["headline"]}))
     if not eligible:
         raise ValueError("Refusing to replace RSS with an empty feed")
 
@@ -553,7 +564,7 @@ def build_news_feed(stories: list[dict]) -> None:
         if url in seen:
             continue
         seen.add(url)
-        doc = (STORIES / Path(row["path"]).name / "index.html").read_text(encoding="utf-8")
+        doc = (ROOT / row["path"].strip("/") / "index.html").read_text(encoding="utf-8")
         item = ET.SubElement(channel, "item")
         ET.SubElement(item, "title").text = row["title"]
         ET.SubElement(item, "link").text = url

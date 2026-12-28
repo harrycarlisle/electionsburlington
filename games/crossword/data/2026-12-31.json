@@ -1,0 +1,106 @@
+{
+ "id": "2026-12-31",
+ "label": "Thursday, December 31, 2026",
+ "title": "At the water’s edge",
+ "grid": [
+  "#######C#",
+  "######FOX",
+  "##CATS#U#",
+  "#####K#R#",
+  "#B##FIFTY",
+  "#E##E#L#Y",
+  "ONTARIO#Z",
+  "#C##R#O##",
+  "#H##YORK#"
+ ],
+ "words": [
+  {
+   "n": 1,
+   "row": 0,
+   "col": 7,
+   "dir": "down",
+   "answer": "COURT",
+   "clue": "Place to play tennis"
+  },
+  {
+   "n": 2,
+   "row": 1,
+   "col": 6,
+   "dir": "across",
+   "answer": "FOX",
+   "clue": "Terry honoured by a monument in Spencer Smith Park"
+  },
+  {
+   "n": 3,
+   "row": 2,
+   "col": 2,
+   "dir": "across",
+   "answer": "CATS",
+   "clue": "Second half of Hamilton’s hyphenated CFL team name"
+  },
+  {
+   "n": 4,
+   "row": 2,
+   "col": 5,
+   "dir": "down",
+   "answer": "SKI",
+   "clue": "Glide down Glen Eden’s slopes on two boards"
+  },
+  {
+   "n": 5,
+   "row": 4,
+   "col": 1,
+   "dir": "down",
+   "answer": "BENCH",
+   "clue": "Park seat with room for two"
+  },
+  {
+   "n": 6,
+   "row": 4,
+   "col": 4,
+   "dir": "across",
+   "answer": "FIFTY",
+   "clue": "Number in the name of a conservation area near Winona"
+  },
+  {
+   "n": 6,
+   "row": 4,
+   "col": 4,
+   "dir": "down",
+   "answer": "FERRY",
+   "clue": "Boat carrying passengers across water"
+  },
+  {
+   "n": 7,
+   "row": 4,
+   "col": 6,
+   "dir": "down",
+   "answer": "FLOOR",
+   "clue": "What a mop cleans"
+  },
+  {
+   "n": 8,
+   "row": 4,
+   "col": 8,
+   "dir": "down",
+   "answer": "YYZ",
+   "clue": "Three letters on a luggage tag for Pearson"
+  },
+  {
+   "n": 9,
+   "row": 6,
+   "col": 0,
+   "dir": "across",
+   "answer": "ONTARIO",
+   "clue": "Lake beneath the Brant Street Pier"
+  },
+  {
+   "n": 10,
+   "row": 8,
+   "col": 4,
+   "dir": "across",
+   "answer": "YORK",
+   "clue": "Union Station concourse that’s also a former Toronto name"
+  }
+ ]
+}

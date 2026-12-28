@@ -3047,7 +3047,7 @@
         "rail"
       ],
       "headline": "Can you park on a Burlington street overnight?",
-      "deck": "A friend is staying over. You’ve got one driveway spot and two cars. What are your options?",
+      "deck": "On most Burlington streets, you need a permit or exemption to park between 1 and 6 a.m. Neither applies during a declared snow event.",
       "label": "Parking",
       "labelEssential": true,
       "url": "articles/can-you-park-overnight-burlington.html",
@@ -3174,7 +3174,7 @@
         "rail"
       ],
       "headline": "Do you need a permit for a shed in Burlington?",
-      "deck": "A shed can be small enough to skip one city approval and still run into another.",
+      "deck": "You generally don’t need a building permit for a detached, one-storey storage shed of 15 m² or less without plumbing. Zoning rules still apply.",
       "label": "Home rules",
       "labelEssential": true,
       "url": "articles/do-you-need-permit-shed-burlington.html",

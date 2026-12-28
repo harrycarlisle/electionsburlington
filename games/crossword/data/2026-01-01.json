@@ -1,0 +1,107 @@
+{
+ "id": "2026-01-01",
+ "label": "January 2026",
+ "title": "Westbound",
+ "grid": [
+  "#######C##",
+  "###I#L#R#W",
+  "C##NIAGARA",
+  "EDEN#K#W#V",
+  "R####E#F#E",
+  "ALDERSHOT#",
+  "M####H#R##",
+  "I###POND##",
+  "CARD#R####",
+  "S####ECHO#"
+ ],
+ "words": [
+  {
+   "n": 1,
+   "row": 0,
+   "col": 7,
+   "dir": "down",
+   "answer": "CRAWFORD",
+   "clue": "Halton lake whose sediment preserves a record year by year"
+  },
+  {
+   "n": 2,
+   "row": 1,
+   "col": 3,
+   "dir": "down",
+   "answer": "INN",
+   "clue": "Brant ___, Burlington’s former big-band venue"
+  },
+  {
+   "n": 3,
+   "row": 1,
+   "col": 5,
+   "dir": "down",
+   "answer": "LAKESHORE",
+   "clue": "Burlington road with waterfront parks at 1100 and 1400"
+  },
+  {
+   "n": 4,
+   "row": 1,
+   "col": 9,
+   "dir": "down",
+   "answer": "WAVE",
+   "clue": "Swell on a lake or a greeting"
+  },
+  {
+   "n": 5,
+   "row": 2,
+   "col": 0,
+   "dir": "down",
+   "answer": "CERAMICS",
+   "clue": "Fired works collected by the Art Gallery of Burlington"
+  },
+  {
+   "n": 6,
+   "row": 2,
+   "col": 3,
+   "dir": "across",
+   "answer": "NIAGARA",
+   "clue": "Escarpment that divides Hamilton in two"
+  },
+  {
+   "n": 7,
+   "row": 3,
+   "col": 0,
+   "dir": "across",
+   "answer": "EDEN",
+   "clue": "Second half of the ski hill name at Kelso"
+  },
+  {
+   "n": 8,
+   "row": 5,
+   "col": 0,
+   "dir": "across",
+   "answer": "ALDERSHOT",
+   "clue": "Burlington GO stop on Waterdown Road"
+  },
+  {
+   "n": 9,
+   "row": 7,
+   "col": 4,
+   "dir": "across",
+   "answer": "POND",
+   "clue": "Small body of water Burlington’s Rotary Centennial skaters use"
+  },
+  {
+   "n": 10,
+   "row": 8,
+   "col": 0,
+   "dir": "across",
+   "answer": "CARD",
+   "clue": "What you might pick from a deck"
+  },
+  {
+   "n": 11,
+   "row": 9,
+   "col": 5,
+   "dir": "across",
+   "answer": "ECHO",
+   "clue": "Sound that comes back"
+  }
+ ]
+}

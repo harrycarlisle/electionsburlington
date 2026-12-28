@@ -20,12 +20,14 @@
     if (points.length) map.fitBounds(points,{padding:[21,21],maxZoom:15,animate:false});
     $('mapText').textContent = points.length ? 'Choose a marker to open a record. Zoom in to separate nearby sites.' : 'No matches. Clear filters to see all locations.';
   }
+  const short = {road:'rd',street:'st',drive:'dr',boulevard:'blvd',ave:'ave',avenue:'ave',court:'ct',crescent:'cres',north:'n',east:'e',west:'w',south:'s',center:'centre'};
+  const terms = value => (value.toLowerCase().match(/[a-z0-9]+/g) || []).map(w=>short[w] || w);
   function filter() {
-    const words = query.value.trim().toLowerCase().split(/\s+/);
+    const words = terms(query.value);
     for (const card of cards) {
-      const text = [card.dataset.name, card.dataset.place, card.querySelector(".street")?.textContent].join(" ").toLowerCase();
+      const text = terms([card.dataset.name, card.dataset.place, ...Array.from(card.querySelectorAll("p:not(.file-date)"),p=>p.textContent)].join(" "));
       card.hidden = !!((area.value && card.dataset.place !== area.value) ||
-        (stage.value && card.dataset.stage !== stage.value) || !words.every(w => text.includes(w)));
+        (stage.value && card.dataset.stage !== stage.value) || !words.every(w => text.some(t => w.length < 3 ? t === w : t.startsWith(w))));
     }
     const n = cards.filter(c => !c.hidden).length;
     $('resultCount').textContent = n ? n + ' of ' + cards.length + ' records' : 'No matching records';

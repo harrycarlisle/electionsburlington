@@ -1,0 +1,105 @@
+{
+ "id": "2026-04-01",
+ "label": "April 2026",
+ "title": "Up in the air",
+ "grid": [
+  "###J#COAT#",
+  "##CASH####",
+  "###P#I####",
+  "#PEARSON##",
+  "#O#N#H#O##",
+  "NOTE#OAR##",
+  "#L#S#L#TAP",
+  "##TEAM#H##"
+ ],
+ "words": [
+  {
+   "n": 1,
+   "row": 0,
+   "col": 3,
+   "dir": "down",
+   "answer": "JAPANESE",
+   "clue": "National style of garden in Spencer Smith Park"
+  },
+  {
+   "n": 2,
+   "row": 0,
+   "col": 5,
+   "dir": "across",
+   "answer": "COAT",
+   "clue": "Something to hang by the door"
+  },
+  {
+   "n": 2,
+   "row": 0,
+   "col": 5,
+   "dir": "down",
+   "answer": "CHISHOLM",
+   "clue": "Colonel William who bought land at the mouth of Sixteen Mile Creek in 1827"
+  },
+  {
+   "n": 3,
+   "row": 1,
+   "col": 2,
+   "dir": "across",
+   "answer": "CASH",
+   "clue": "Bills and coins"
+  },
+  {
+   "n": 4,
+   "row": 3,
+   "col": 1,
+   "dir": "across",
+   "answer": "PEARSON",
+   "clue": "Toronto-area airport served by the 900 Airport Express"
+  },
+  {
+   "n": 4,
+   "row": 3,
+   "col": 1,
+   "dir": "down",
+   "answer": "POOL",
+   "clue": "What you’d do laps in at Tansley Woods"
+  },
+  {
+   "n": 5,
+   "row": 3,
+   "col": 7,
+   "dir": "down",
+   "answer": "NORTH",
+   "clue": "Direction opposite south"
+  },
+  {
+   "n": 6,
+   "row": 5,
+   "col": 0,
+   "dir": "across",
+   "answer": "NOTE",
+   "clue": "One sound on a musical scale"
+  },
+  {
+   "n": 7,
+   "row": 5,
+   "col": 5,
+   "dir": "across",
+   "answer": "OAR",
+   "clue": "Blade used by a rower"
+  },
+  {
+   "n": 8,
+   "row": 6,
+   "col": 7,
+   "dir": "across",
+   "answer": "TAP",
+   "clue": "What a PRESTO user does on and off a GO train"
+  },
+  {
+   "n": 9,
+   "row": 7,
+   "col": 2,
+   "dir": "across",
+   "answer": "TEAM",
+   "clue": "Players on the same side"
+  }
+ ]
+}

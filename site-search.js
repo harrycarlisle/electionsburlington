@@ -34,6 +34,10 @@
     {title:'Burlington food passport',url:'/food-passport/',section:'Food',keywords:'best food tacos burger sandwich banh mi coffee restaurants passport'},
     {title:'Burlington 2026 Election Guide',url:'/elections/',section:'Election',keywords:'vote mayor candidates ward ballot'},
     {title:'Burlington sports',url:'/sports/',section:'Sports',keywords:'soccer hockey lacrosse ultimate ringette golf'},
+    {title:'Daily Burlington crossword',url:'/games/crossword/',section:'Puzzles',keywords:'mini Hamilton Toronto crossword word game puzzle daily'},
+    {title:'Crossword archive',url:'/games/crossword/archive/',section:'Puzzles',keywords:'past puzzles monthly crossword'},
+    {title:'How much more would you pay under Burlington’s 2027 budget?',url:'/taxes/2027/',section:'Taxes',keywords:'property tax calculator assessed value forecast'},
+    {title:'Is the tower at 2076 Old Lakeshore Road 23 storeys or 25?',url:'/development/2076-old-lakeshore-road/',section:'Development',keywords:'hotel shoreline waterfront trail tribunal'},
     {title:'Puzzles about Burlington',url:'/games/',section:'Puzzles',keywords:'quiz puzzle trivia swipe games'},
     {title:'Give feedback',url:'/feedback/',section:'About',keywords:'correction error accessibility feedback'},
     {title:'Work with Burlington News',url:'/work-with-us/',section:'About',keywords:'partner sponsor expertise pitch advertising story tip source community work with us'},
@@ -71,6 +75,10 @@
     if (/^(parking|overnight parking)$/.test(q)) return '/parking/';
     if (/^(beach|swim)$/.test(q)) return '/beach/';
     if (/^(tax|taxes|property tax)$/.test(q)) return '/taxes/';
+    if (/^(daily crossword|crossword|mini crossword)$/.test(q)) return '/games/crossword/';
+    if (/^(2027 taxes|2027 budget|tax calculator|budget)$/.test(q)) return '/taxes/2027/';
+    if (/^(free skating|free skates|free indoor skating)$/.test(q)) return '/explore/?view=all&q=skat&free=1';
+    if (/^skating today$/.test(q)) return '/explore/?view=today&q=skat';
     if (/^(events|calendar|upcoming events)$/.test(q)) return '/explore/?view=all';
     if (/^(events today|today|tonight)$/.test(q)) return '/explore/?view=today';
     if (/^(events tomorrow|tomorrow)$/.test(q)) return '/explore/?view=tomorrow';

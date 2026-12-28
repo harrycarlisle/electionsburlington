@@ -116,6 +116,52 @@
   ],
   "rail": [
     {
+      "id": "2076-old-lakeshore-road",
+      "url": "/development/2076-old-lakeshore-road/",
+      "headline": "Is the tower at 2076 Old Lakeshore Road 23 storeys or 25?",
+      "label": "Development",
+      "deck": "The City used both numbers in one notice. The tribunal’s order also changes when the waterfront trail can move ahead.",
+      "subjects": [
+        "planning",
+        "waterfront trail",
+        "shoreline",
+        "Old Lakeshore Road",
+        "Ontario Land Tribunal"
+      ],
+      "image": "/assets/archive/downtown-aerial.webp",
+      "alt": "Aerial view of downtown Burlington and the Lake Ontario shoreline.",
+      "publishedAt": "2026-12-27T21:00:25-05:00",
+      "kind": "explainer",
+      "topic": "city",
+      "surfaces": [
+        "latest",
+        "archive"
+      ]
+    },
+    {
+      "id": "burlington-2027-budget",
+      "url": "/taxes/2027/",
+      "headline": "How much more would you pay under Burlington’s 2027 budget?",
+      "label": "Tax calculator",
+      "deck": "The City projects an increase of $44.58 per $100,000 of assessed value. Enter your assessment for an estimate.",
+      "subjects": [
+        "budget",
+        "property tax",
+        "calculator",
+        "assessed value",
+        "Halton"
+      ],
+      "image": "/assets/reporting/burlington-city-hall.webp",
+      "alt": "Burlington City Hall on Brant Street.",
+      "publishedAt": "2026-12-27T21:00:25-05:00",
+      "kind": "explainer",
+      "topic": "city",
+      "surfaces": [
+        "latest",
+        "archive"
+      ]
+    },
+    {
       "id": "burlington-canal-lift-bridge-wait-times",
       "kind": "feature",
       "headline": "How long does the Burlington Canal Lift Bridge stay up?",
@@ -141,66 +187,57 @@
       "publishedAt": "2026-12-27T17:52:00-05:00",
       "datePublished": "2026-12-27T17:52:00-05:00",
       "placementScore": 88,
-      "status": "normal"
-    },
-    {
-      "id": "free-outdoor-skating-burlington",
-      "kind": "explainer",
-      "headline": "Where can you skate outdoors for free in Burlington?",
-      "deck": "Spencer Smith Park lends skates for free. You can borrow a pair at noon on a school break, but on a regular school day you’ll have to wait until 5 p.m.",
-      "label": "Winter recreation",
-      "labelEssential": true,
-      "topic": "sports",
-      "subjects": [
-        "skating",
-        "Spencer Smith Park",
-        "sports",
-        "skate lending",
-        "Centennial Pond",
-        "free skates"
-      ],
-      "url": "stories/free-outdoor-skating-burlington/",
-      "image": "assets/reporting/harbourfront-skating.webp",
-      "alt": "Skaters silhouetted against a winter sunset at Toronto’s waterfront rink.",
-      "credit": "Irina929 · CC BY-SA 3.0",
-      "published": "2026-12-27",
-      "activeFrom": "2026-12-27",
-      "storyGoal": "Find free outdoor skating at Spencer Smith Park in Burlington, including ice conditions, skate lending hours and when the rink closes for flooding.",
-      "publishedAt": "2026-12-27T17:52:00-05:00",
-      "datePublished": "2026-12-27T17:52:00-05:00",
-      "placementScore": 87,
-      "status": "normal"
-    },
-    {
-      "id": "burlington-sidewalk-snow-clearing",
-      "kind": "explainer",
-      "headline": "When will Burlington plow your sidewalk?",
-      "deck": "The road, the sidewalk and the path to your bus stop can all be on different plowing schedules.",
-      "label": "Winter maintenance",
-      "labelEssential": true,
-      "topic": "city",
-      "subjects": [
-        "snow removal",
-        "sidewalks",
-        "plow tracker",
-        "winter",
-        "windrow"
-      ],
-      "url": "stories/burlington-sidewalk-snow-clearing/",
-      "image": "assets/reporting/ottawa-sidewalk-plow.webp",
-      "alt": "A small red plow clears a snow-covered Ottawa sidewalk in front of a brick house.",
-      "credit": "SimonP · CC BY-SA 3.0",
-      "published": "2026-12-27",
-      "activeFrom": "2026-12-27",
-      "storyGoal": "Burlington aims to plow sidewalks within 48 hours after snowfall ends. Here’s how to check the plow tracker and report a missed sidewalk.",
-      "publishedAt": "2026-12-27T17:52:00-05:00",
-      "datePublished": "2026-12-27T17:52:00-05:00",
-      "placementScore": 84,
       "status": "normal"
     }
   ],
   "latest": [
     {
+      "id": "2076-old-lakeshore-road",
+      "url": "/development/2076-old-lakeshore-road/",
+      "headline": "Is the tower at 2076 Old Lakeshore Road 23 storeys or 25?",
+      "label": "Development",
+      "deck": "The City used both numbers in one notice. The tribunal’s order also changes when the waterfront trail can move ahead.",
+      "subjects": [
+        "planning",
+        "waterfront trail",
+        "shoreline",
+        "Old Lakeshore Road",
+        "Ontario Land Tribunal"
+      ],
+      "image": "/assets/archive/downtown-aerial.webp",
+      "alt": "Aerial view of downtown Burlington and the Lake Ontario shoreline.",
+      "publishedAt": "2026-12-27T21:00:25-05:00",
+      "kind": "explainer",
+      "topic": "city",
+      "surfaces": [
+        "latest",
+        "archive"
+      ]
+    },
+    {
+      "id": "burlington-2027-budget",
+      "url": "/taxes/2027/",
+      "headline": "How much more would you pay under Burlington’s 2027 budget?",
+      "label": "Tax calculator",
+      "deck": "The City projects an increase of $44.58 per $100,000 of assessed value. Enter your assessment for an estimate.",
+      "subjects": [
+        "budget",
+        "property tax",
+        "calculator",
+        "assessed value",
+        "Halton"
+      ],
+      "image": "/assets/reporting/burlington-city-hall.webp",
+      "alt": "Burlington City Hall on Brant Street.",
+      "publishedAt": "2026-12-27T21:00:25-05:00",
+      "kind": "explainer",
+      "topic": "city",
+      "surfaces": [
+        "latest",
+        "archive"
+      ]
+    },
+    {
       "id": "burlington-canal-lift-bridge-wait-times",
       "kind": "feature",
       "headline": "How long does the Burlington Canal Lift Bridge stay up?",
@@ -232,7 +269,7 @@
       "id": "free-outdoor-skating-burlington",
       "kind": "explainer",
       "headline": "Where can you skate outdoors for free in Burlington?",
-      "deck": "Spencer Smith Park lends skates for free. You can borrow a pair at noon on a school break, but on a regular school day you’ll have to wait until 5 p.m.",
+      "deck": "Skate for free at Burlington Rotary Centennial Pond in Spencer Smith Park, 1400 Lakeshore Rd. Winter hours are 10 a.m. to 10 p.m., weather permitting.",
       "label": "Winter recreation",
       "labelEssential": true,
       "topic": "sports",
@@ -260,7 +297,7 @@
       "id": "burlington-sidewalk-snow-clearing",
       "kind": "explainer",
       "headline": "When will Burlington plow your sidewalk?",
-      "deck": "The road, the sidewalk and the path to your bus stop can all be on different plowing schedules.",
+      "deck": "Burlington starts plowing sidewalks at 5 cm of snow and aims to finish within 48 hours after the snow stops. Heavy storms can delay clearing.",
       "label": "Winter maintenance",
       "labelEssential": true,
       "topic": "city",

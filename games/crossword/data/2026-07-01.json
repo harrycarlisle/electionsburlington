@@ -1,0 +1,107 @@
+{
+ "id": "2026-07-01",
+ "label": "July 2026",
+ "title": "A day by the lake",
+ "grid": [
+  "#######TTC",
+  "#O#MAPLE##",
+  "#A#I#U#E##",
+  "#K#WINONA#",
+  "#R#A#C####",
+  "#I#Y#H#L##",
+  "#D###BLADE",
+  "#G#I#O#D##",
+  "BEACHWAY##",
+  "###E#L####"
+ ],
+ "words": [
+  {
+   "n": 1,
+   "row": 0,
+   "col": 7,
+   "dir": "across",
+   "answer": "TTC",
+   "clue": "Toronto’s streetcar operator, for short"
+  },
+  {
+   "n": 1,
+   "row": 0,
+   "col": 7,
+   "dir": "down",
+   "answer": "TEEN",
+   "clue": "Word before “Tour Band” on a Burlington parade banner"
+  },
+  {
+   "n": 2,
+   "row": 1,
+   "col": 1,
+   "dir": "down",
+   "answer": "OAKRIDGE",
+   "clue": "Farm where the Ireland family built their house in the 1830s"
+  },
+  {
+   "n": 3,
+   "row": 1,
+   "col": 3,
+   "dir": "across",
+   "answer": "MAPLE",
+   "clue": "Tree tapped for Bronte Creek’s March syrup festival"
+  },
+  {
+   "n": 3,
+   "row": 1,
+   "col": 3,
+   "dir": "down",
+   "answer": "MIWAY",
+   "clue": "Mississauga’s transit service with a name that sounds like “my way”"
+  },
+  {
+   "n": 4,
+   "row": 1,
+   "col": 5,
+   "dir": "down",
+   "answer": "PUNCHBOWL",
+   "clue": "Devil’s ___, a multicoloured gorge in Stoney Creek"
+  },
+  {
+   "n": 5,
+   "row": 3,
+   "col": 3,
+   "dir": "across",
+   "answer": "WINONA",
+   "clue": "Hamilton community that celebrates a certain fuzzy fruit"
+  },
+  {
+   "n": 6,
+   "row": 5,
+   "col": 7,
+   "dir": "down",
+   "answer": "LADY",
+   "clue": "First word of the bronze sculpture “___ of the Lake”"
+  },
+  {
+   "n": 7,
+   "row": 6,
+   "col": 5,
+   "dir": "across",
+   "answer": "BLADE",
+   "clue": "Metal edge under a skate"
+  },
+  {
+   "n": 8,
+   "row": 7,
+   "col": 3,
+   "dir": "down",
+   "answer": "ICE",
+   "clue": "What a Burlington hockey team rents by the hour"
+  },
+  {
+   "n": 9,
+   "row": 8,
+   "col": 0,
+   "dir": "across",
+   "answer": "BEACHWAY",
+   "clue": "Burlington park with a sandy shore at number 1100 on Lakeshore"
+  }
+ ]
+}

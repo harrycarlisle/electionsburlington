@@ -1,0 +1,37 @@
+#main.budget{--line:#d5e0ea;--tint:#f3f8fc;--primary:#122840;--sub:#455e76;--link:#135c99;--paper:#fff;--error:#9b2631;max-width:720px;width:calc(100% - 36px);margin:clamp(24px,5vw,58px) auto 64px;color:var(--primary);font:18px/1.55 Georgia,serif}
+html[data-theme=dark] #main.budget{--line:#475f79;--tint:#172d41;--primary:#f3f6fa;--sub:#bbcee0;--link:#99d4ff;--paper:#0e2030;--error:#ffb0af}
+.budget [hidden]{display:none!important}
+#main.budget h1,#main.budget h2{font-family:Georgia,serif;letter-spacing:-.03em;text-wrap:balance;line-height:1.08;color:inherit}
+#main.budget h1{font-size:clamp(33px,6.7vw,49px);margin:0 0 16px}
+#main.budget h2{font-size:clamp(25px,4.5vw,33px);margin:34px 0 12px}
+.budget .standfirst{font-size:clamp(18px,3.8vw,21px);line-height:1.4}
+.budget p{margin:0 0 15px}
+.budget a{color:var(--link);text-decoration:underline;text-underline-offset:3px}
+.budget a:focus-visible,.budget input:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+.budget :is(.estimate,.dateline,.jump,.hint,.dates,.related,.source,table,#reviewNote){font-family:var(--sans,Arial,sans-serif)}
+.budget :is(.dateline,.hint,.source,#reviewNote){font-size:14px;line-height:1.5;color:var(--sub)}
+.budget .estimate{background:var(--tint);border:1px solid var(--line);border-radius:14px;padding:clamp(16px,3.3vw,26px);margin:20px 0 12px}
+.budget .estimate label{display:block;font-weight:750;line-height:1.28;margin-bottom:5px}
+.budget .estimate .hint{margin:0}
+.budget .moneyInput{display:flex;align-items:center;gap:5px;background:var(--paper);border:1px solid var(--sub);border-radius:8px;padding:0 12px;margin:14px 0 0;min-height:48px;font-size:20px}
+.budget .moneyInput input{width:100%;min-width:0;box-shadow:none;margin:0;padding:9px 0;border:0;line-height:1.25;font:inherit;background:transparent;color:inherit}
+.budget .moneyInput:focus-within{box-shadow:0 0 0 2px var(--link)}
+.budget .moneyInput input:focus{outline:none}
+.budget #error{color:var(--error);margin:9px 0;font-size:15px}
+.budget .figures{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,123px),1fr));gap:12px;margin:16px 0 8px}
+.budget .figures div{min-width:0}
+.budget .figures span{display:block;font-size:clamp(12px,2.8vw,15px);font-weight:600;color:var(--sub);line-height:1.35;margin-bottom:2px}
+.budget .figures strong{display:block;font-size:clamp(21px,5.6vw,35px);line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;letter-spacing:-.035em}
+.budget #comparison,.budget .jump,.budget .related{font-size:16px;line-height:1.5}
+.budget #comparison{border-top:1px solid var(--line);padding-top:11px;margin:14px 0 8px}
+.budget table{width:100%;border-collapse:collapse;font-size:clamp(12px,2.95vw,16px);line-height:1.35;font-variant-numeric:tabular-nums;margin:22px 0 11px}
+.budget caption{font-weight:650;margin-bottom:8px;text-align:left}
+.budget :is(th,td){padding:10px 1%;border-width:0 0 1px;border-style:solid;border-color:var(--line);text-align:right}
+.budget th:first-child{text-align:left}
+.budget tfoot{font-weight:750;background:var(--tint)}
+.budget .dates{padding:0;list-style:none;font-size:16px}
+.budget .dates li{border-top:1px solid var(--line);padding:14px 0}
+.budget .dates strong{display:block}
+.budget #have-a-say{scroll-margin-top:92px}
+.budget .related{padding-top:20px;margin-top:26px;border-top:1px solid var(--line)}
+@media(max-width:360px){.budget :is(th,td){padding:9px 1px}.budget .figures{grid-template-columns:1fr 1fr}}

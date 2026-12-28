@@ -1,0 +1,211 @@
+ALARM|Morning noise you can snooze
+ANKLE|Joint supported by a high skate boot
+APRON|What the cook ties on
+ARCH|Curve over a doorway
+ARROW|One might point you to an exit
+ASH|What a campfire leaves behind
+AUNT|Mother’s sister
+AXLE|Rod joining a pair of wheels
+BAGEL|Breakfast ring often topped with sesame seeds
+BAIT|What a fish might bite
+BARN|Farm building with a hayloft
+BAT|Animal that hangs upside down to sleep
+BENCH|Park seat with room for two
+BIKE|Two-wheeler with pedals, for short
+BLADE|Metal edge under a skate
+BOAT|Vessel you might row
+BOOK|What a library patron might renew
+BOOT|Footwear that can reach the knee
+BOW|Front of a ship
+BREAD|What a toaster takes in
+BRIDGE|Structure spanning two banks
+BROOM|A curler sweeps with one
+BUS|Vehicle with a stop request button
+CAB|Ride with a meter
+CAKE|Birthday treat under candles
+CAMP|Pitch a tent for the night
+CAR|One unit of a train
+CARD|What you might pick from a deck
+CASH|Bills and coins
+CAT|Pet that purrs
+CHALK|Sidewalk drawing stick
+CHIP|Short golf shot near the green
+CLAY|Material on a potter’s wheel
+CLUB|One of up to 14 in a golfer’s bag
+COAT|Something to hang by the door
+COIN|A nickel or dime
+CONE|Traffic marker or ice cream holder
+COST|Price tag figure
+COURT|Place to play tennis
+CREW|People working aboard a ship
+CROW|Black bird with a loud caw
+CUBE|Solid with six square faces
+CURB|Edge of the sidewalk
+DART|Small projectile thrown at a board
+DAWN|First light of day
+DAY|Span of 24 hours
+DECK|Outdoor platform behind a house
+DEER|Animal that might have antlers
+DIME|Ten-cent piece
+DOG|Pet on a leash
+DOOR|Where a knocker might hang
+DROP|Tiny amount from an eyedropper
+DRUM|Instrument struck with sticks
+EAST|Direction of sunrise
+ECHO|Sound that comes back
+EDGE|Outer limit of a surface
+EGG|What hatches in a nest
+ELM|Tree threatened by Dutch ___ disease
+END|Finish line, figuratively
+EXIT|Way out
+FAN|Someone who cheers from the stands
+FERRY|Boat carrying passengers across water
+FIELD|Place to play baseball
+FILE|Folder’s contents on a computer
+FIN|Part of a fish that helps it steer
+FISH|Catch from a lake
+FLAG|Fabric flying from a pole
+FLAT|What a punctured tire may go
+FLOOR|What a mop cleans
+FLY|Insect or a ball hit high into the outfield
+FOAM|Bubbles atop a latte
+FOOT|Unit equal to 12 inches
+FORK|Utensil with tines
+GATE|Opening in a fence
+GEAR|What you shift on a hill
+GOAL|A puck crossing the line can score one
+GOLF|Sport played with a putter
+GRASS|What a lawn mower cuts
+GREEN|Colour that tells a driver to go
+GRIP|Part of a club you hold
+GULL|Bird often seen above a fishing boat
+GYM|Room with a bench press
+HAT|Headwear you might tip
+HELM|Steering position on a ship
+HIKE|Long walk on a trail
+HILL|What a sled goes down
+HIT|Single, double or triple in baseball
+HORN|What a driver might honk
+HOSE|Garden tube on a reel
+HULL|Body of a ship
+INK|What fills a pen
+ISLAND|Land surrounded by water
+JAM|Traffic snarl or toast topping
+JET|Airliner with turbine engines
+JOG|Run at an easy pace
+KAYAK|Boat paddled with a double blade
+KEY|One might be cut for a lock
+KITE|What a child might fly on a string
+KNOT|Unit of speed at sea
+LAKE|Body of water larger than a pond
+LANE|Marked strip of road
+LAP|One trip around a track
+LATE|Behind schedule
+LAWN|Patch of grass by a house
+LEAF|What falls from a maple in autumn
+LEFT|Opposite of right
+LENS|Glass in a camera
+LIFT|Raise, as a bridge
+LINE|Queue outside a theatre
+LOCK|A canal chamber that changes water level
+LOON|Bird on a Canadian dollar coin
+LOT|Parking area
+MAIL|What a postal carrier brings
+MAP|A folded one can cover a city
+MASK|What a goalie wears over the face
+MAT|Welcome sign under your feet
+MILE|Distance of 1,760 yards
+MINT|Herb or a place that makes coins
+MIST|Very fine spray
+MITT|A catcher wears one
+MOON|Earth’s natural satellite
+MUG|Cup with a handle
+NAIL|What a hammer drives
+NEAR|Close by
+NEST|Home for hatchlings
+NET|What a goalie guards
+NOON|Midday
+NORTH|Direction opposite south
+NOTE|One sound on a musical scale
+OAR|Blade used by a rower
+OAT|Grain in porridge
+OFF|Switch setting opposite on
+OPEN|Ready for customers
+OVEN|Where a loaf bakes
+OWL|Bird known for hooting
+PAD|Stack of paper for taking notes
+PARK|Leave the car in a space
+PASS|Send the puck to a teammate
+PATH|Route for walkers
+PEN|Writing tool with a nib
+PICK|Small tool for plucking guitar strings
+PIE|Dessert with a crust
+PINE|Evergreen with needles in bundles
+PITCH|A throw to a batter
+PLAN|Drawing an architect makes
+PLATE|Home, to a batter
+PLOW|Truck attachment that clears snow
+POLE|One end of Earth’s axis
+PORT|Left side of a ship facing forward
+POST|Support for a street sign
+PUCK|Rubber disc on the ice
+RAIL|Steel strip under a train
+RAIN|What an umbrella keeps off
+RAMP|Sloping way onto a highway
+READ|Take in the words on a page
+REEL|Part of a fishing rod that winds the line
+RIDE|Trip on a bike
+ROAD|Route for cars
+ROOF|Where a chimney sticks out
+ROPE|Thick cord for tying up a boat
+ROW|Line of theatre seats
+RUN|What a baseball player scores
+SAIL|Fabric that catches the wind
+SAND|What fills a beach bucket
+SAVE|Stop a shot on goal
+SEAT|What a ticket may assign
+SHED|Small building for tools
+SHIP|Large vessel in a harbour
+SHOE|Footwear that may have laces
+SIGN|Roadside marker
+SKATE|Glide on ice
+SLED|Vehicle pulled by huskies
+SNOW|Precipitation that falls in flakes
+SOCK|Layer between foot and shoe
+SOIL|What a gardener digs
+SONG|A tune with lyrics
+SOUTH|Direction opposite north
+STAR|What the sun is
+STOP|Word on a red octagon
+SUN|Source of daylight
+SWIM|Do laps in a pool
+TAX|Charge added to many purchases
+TEAM|Players on the same side
+TEE|Small peg on a golf course
+TENT|Shelter held up by poles
+TIDE|Rise and fall of the sea
+TIME|What a clock tells
+TIRE|Rubber around a wheel
+TOAST|Bread browned for breakfast
+TORCH|Flame carried in an Olympic relay
+TOWN|Small urban community
+TRACK|Oval for runners
+TRAIL|Marked route through woods
+TRAIN|Vehicle with a locomotive
+TREE|Plant with a trunk and branches
+TRIP|Journey away from home
+TURN|Change direction
+VAN|Vehicle with sliding doors
+VIEW|What you get from a lookout
+VOTE|Cast a ballot
+WALK|Travel on foot
+WALL|Surface for a mural
+WATER|What fills a swimming pool
+WAVE|Swell on a lake or a greeting
+WEST|Direction of sunset
+WIND|What turns a weather vane
+WING|Part of a plane that generates lift
+WOOD|Material cut at a sawmill
+YARD|Three feet, as a measure
+ZIP|Fasten a jacket with a slider
+ZONE|Area with its own parking rules

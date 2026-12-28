@@ -1,0 +1,106 @@
+{
+ "id": "2026-12-01",
+ "label": "December 2026",
+ "title": "East end",
+ "grid": [
+  "SHOE######",
+  "E###N#####",
+  "APPLEBY###",
+  "W#E#L#O###",
+  "A#A#S#N###",
+  "L#C#O#G##P",
+  "L#HUNTER#A",
+  "#######END",
+  "###FIELD##"
+ ],
+ "words": [
+  {
+   "n": 1,
+   "row": 0,
+   "col": 0,
+   "dir": "across",
+   "answer": "SHOE",
+   "clue": "Footwear that may have laces"
+  },
+  {
+   "n": 1,
+   "row": 0,
+   "col": 0,
+   "dir": "down",
+   "answer": "SEAWALL",
+   "clue": "Barrier built in 1939 to keep waves off Lakeshore Road"
+  },
+  {
+   "n": 2,
+   "row": 1,
+   "col": 4,
+   "dir": "down",
+   "answer": "NELSON",
+   "clue": "Port ___, one of the villages that merged to form Burlington"
+  },
+  {
+   "n": 3,
+   "row": 2,
+   "col": 0,
+   "dir": "across",
+   "answer": "APPLEBY",
+   "clue": "GO stop at 5111 Fairview Street"
+  },
+  {
+   "n": 4,
+   "row": 2,
+   "col": 2,
+   "dir": "down",
+   "answer": "PEACH",
+   "clue": "Fruit that gets its own festival in Winona"
+  },
+  {
+   "n": 5,
+   "row": 2,
+   "col": 6,
+   "dir": "down",
+   "answer": "YONGE",
+   "clue": "Street paired with University on Toronto’s Line 1"
+  },
+  {
+   "n": 6,
+   "row": 5,
+   "col": 9,
+   "dir": "down",
+   "answer": "PAD",
+   "clue": "Stack of paper for taking notes"
+  },
+  {
+   "n": 7,
+   "row": 6,
+   "col": 2,
+   "dir": "across",
+   "answer": "HUNTER",
+   "clue": "Street outside Hamilton GO Centre"
+  },
+  {
+   "n": 8,
+   "row": 6,
+   "col": 7,
+   "dir": "down",
+   "answer": "RED",
+   "clue": "Warning colour of the Brant Street Pier light in fog"
+  },
+  {
+   "n": 9,
+   "row": 7,
+   "col": 7,
+   "dir": "across",
+   "answer": "END",
+   "clue": "Finish line, figuratively"
+  },
+  {
+   "n": 10,
+   "row": 8,
+   "col": 3,
+   "dir": "across",
+   "answer": "FIELD",
+   "clue": "Place to play baseball"
+  }
+ ]
+}

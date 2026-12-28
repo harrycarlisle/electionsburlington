@@ -1,0 +1,107 @@
+{
+ "id": "2027-01-01",
+ "label": "Friday, January 1, 2027",
+ "title": "Down to the marina",
+ "grid": [
+  "C##C##M#R",
+  "LAKESHORE",
+  "U##R##O#A",
+  "BREAD#N#D",
+  "###M#####",
+  "##NIAGARA",
+  "###C#O#E#",
+  "#LASALLE#",
+  "#O###F#L#",
+  "#T#######"
+ ],
+ "words": [
+  {
+   "n": 1,
+   "row": 0,
+   "col": 0,
+   "dir": "down",
+   "answer": "CLUB",
+   "clue": "One of up to 14 in a golfer’s bag"
+  },
+  {
+   "n": 2,
+   "row": 0,
+   "col": 3,
+   "dir": "down",
+   "answer": "CERAMICS",
+   "clue": "Pottery and porcelain, collectively"
+  },
+  {
+   "n": 3,
+   "row": 0,
+   "col": 6,
+   "dir": "down",
+   "answer": "MOON",
+   "clue": "Earth’s natural satellite"
+  },
+  {
+   "n": 4,
+   "row": 0,
+   "col": 8,
+   "dir": "down",
+   "answer": "READ",
+   "clue": "Take in the words on a page"
+  },
+  {
+   "n": 5,
+   "row": 1,
+   "col": 0,
+   "dir": "across",
+   "answer": "LAKESHORE",
+   "clue": "Road along the north edge of Spencer Smith Park"
+  },
+  {
+   "n": 6,
+   "row": 3,
+   "col": 0,
+   "dir": "across",
+   "answer": "BREAD",
+   "clue": "What a toaster takes in"
+  },
+  {
+   "n": 7,
+   "row": 5,
+   "col": 2,
+   "dir": "across",
+   "answer": "NIAGARA",
+   "clue": "___ Falls, home of the Horseshoe Falls"
+  },
+  {
+   "n": 8,
+   "row": 5,
+   "col": 5,
+   "dir": "down",
+   "answer": "GOLF",
+   "clue": "Sport played with a putter"
+  },
+  {
+   "n": 9,
+   "row": 5,
+   "col": 7,
+   "dir": "down",
+   "answer": "REEL",
+   "clue": "Part of a fishing rod that winds the line"
+  },
+  {
+   "n": 10,
+   "row": 7,
+   "col": 1,
+   "dir": "across",
+   "answer": "LASALLE",
+   "clue": "Burlington park with a community marina and a French explorer’s name"
+  },
+  {
+   "n": 10,
+   "row": 7,
+   "col": 1,
+   "dir": "down",
+   "answer": "LOT",
+   "clue": "Parking area"
+  }
+ ]
+}

@@ -156,9 +156,9 @@
   });
 
   function addSeo() {
-    if (isHome()) document.title = 'Burlington News | Local news, events and election coverage';
+    if (isHome()) document.title = 'Burlington News | Local news, events and neighbourhood guides';
     const description = document.querySelector('meta[name="description"]');
-    if (isHome() && description) description.content = 'Independent Burlington, Ontario news, things to do, food, sports, local discoveries and clear municipal election coverage.';
+    if (isHome() && description) description.content = 'Independent Burlington, Ontario news, things to do, food, sports, local discoveries and neighbourhood guides.';
     if (!document.querySelector('link[rel="canonical"]')) {
       const canonical = document.createElement('link');
       canonical.rel = 'canonical';
@@ -167,7 +167,7 @@
     }
     const canonical = document.querySelector('link[rel="canonical"]')?.href || location.href;
     const metas = [
-      ['og:type', isArticle() || /^\/news\/\d{4}\/[^/]+\//.test(path) ? 'article' : 'website'],
+      ['og:type', document.querySelector('meta[property="og:type"]')?.content === 'article' || isArticle() || /^\/news\/\d{4}\/[^/]+\//.test(path) ? 'article' : 'website'],
       ['og:site_name', 'Burlington News'],
       ['og:locale', 'en_CA'],
       ['og:title', document.title || 'Burlington News'],

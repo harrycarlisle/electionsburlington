@@ -39,6 +39,8 @@ def card(p):
     if p.get('checkNote'):
         foot = p['checkNote'] + ' Last checked ' + checked
     links = [link(p['source'], p['sourceName'])] + [link(a['source'], a['name']) for a in p['support']]
+    if key == 'old-lakeshore':
+        links.append(link('/development/2076-old-lakeshore-road/', 'Why 23 storeys or 25?'))
     if p.get('article'):
         links.append(link(p['article'], 'Background'))
     if zone.lower() in ('aldershot','downtown'):
@@ -89,7 +91,7 @@ def render(data, report):
 <link rel="stylesheet" href="/authority.css?v=20260826dev">
 <link rel="stylesheet" href="/development/tracker.css?v=1">
 <script src="/site-extra.js?v=20261227c" defer></script>
-<script src="/development/tracker.js?v=1" defer></script>
+<script src="/development/tracker.js?v=2" defer></script>
 <script type="application/ld+json">{ld}</script>
 </head>
 <body class="authority-page dev-tracker">

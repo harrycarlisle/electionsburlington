@@ -3,6 +3,52 @@
   "scale": "Each placement signal is scored from 0 to 5. Evidence and image rights are gates, not engagement points.",
   "items": [
     {
+      "id": "2076-old-lakeshore-road",
+      "url": "/development/2076-old-lakeshore-road/",
+      "headline": "Is the tower at 2076 Old Lakeshore Road 23 storeys or 25?",
+      "label": "Development",
+      "deck": "The City used both numbers in one notice. The tribunal’s order also changes when the waterfront trail can move ahead.",
+      "subjects": [
+        "planning",
+        "waterfront trail",
+        "shoreline",
+        "Old Lakeshore Road",
+        "Ontario Land Tribunal"
+      ],
+      "image": "/assets/archive/downtown-aerial.webp",
+      "alt": "Aerial view of downtown Burlington and the Lake Ontario shoreline.",
+      "publishedAt": "2026-12-27T21:00:25-05:00",
+      "kind": "explainer",
+      "topic": "city",
+      "surfaces": [
+        "latest",
+        "archive"
+      ]
+    },
+    {
+      "id": "burlington-2027-budget",
+      "url": "/taxes/2027/",
+      "headline": "How much more would you pay under Burlington’s 2027 budget?",
+      "label": "Tax calculator",
+      "deck": "The City projects an increase of $44.58 per $100,000 of assessed value. Enter your assessment for an estimate.",
+      "subjects": [
+        "budget",
+        "property tax",
+        "calculator",
+        "assessed value",
+        "Halton"
+      ],
+      "image": "/assets/reporting/burlington-city-hall.webp",
+      "alt": "Burlington City Hall on Brant Street.",
+      "publishedAt": "2026-12-27T21:00:25-05:00",
+      "kind": "explainer",
+      "topic": "city",
+      "surfaces": [
+        "latest",
+        "archive"
+      ]
+    },
+    {
       "id": "why-brant-street-pier-turns-red",
       "kind": "feature",
       "surfaces": [
@@ -69,7 +115,7 @@
         "rail"
       ],
       "headline": "When will Burlington plow your sidewalk?",
-      "deck": "The road, the sidewalk and the path to your bus stop can all be on different plowing schedules.",
+      "deck": "Burlington starts plowing sidewalks at 5 cm of snow and aims to finish within 48 hours after the snow stops. Heavy storms can delay clearing.",
       "label": "Winter maintenance",
       "labelEssential": true,
       "url": "stories/burlington-sidewalk-snow-clearing/",
@@ -187,7 +233,7 @@
         "rail"
       ],
       "headline": "Where can you skate outdoors for free in Burlington?",
-      "deck": "Spencer Smith Park lends skates for free. You can borrow a pair at noon on a school break, but on a regular school day you’ll have to wait until 5 p.m.",
+      "deck": "Skate for free at Burlington Rotary Centennial Pond in Spencer Smith Park, 1400 Lakeshore Rd. Winter hours are 10 a.m. to 10 p.m., weather permitting.",
       "label": "Winter recreation",
       "labelEssential": true,
       "url": "stories/free-outdoor-skating-burlington/",
@@ -820,7 +866,7 @@
         "rail"
       ],
       "headline": "Can you park on a Burlington street overnight?",
-      "deck": "A friend is staying over. You’ve got one driveway spot and two cars. What are your options?",
+      "deck": "On most Burlington streets, you need a permit or exemption to park between 1 and 6 a.m. Neither applies during a declared snow event.",
       "label": "Parking",
       "labelEssential": true,
       "url": "articles/can-you-park-overnight-burlington.html",
@@ -981,7 +1027,7 @@
         "rail"
       ],
       "headline": "Do you need a permit for a shed in Burlington?",
-      "deck": "A shed can be small enough to skip one city approval and still run into another.",
+      "deck": "You generally don’t need a building permit for a detached, one-storey storage shed of 15 m² or less without plumbing. Zoning rules still apply.",
       "label": "Home rules",
       "labelEssential": true,
       "url": "articles/do-you-need-permit-shed-burlington.html",

@@ -1,0 +1,107 @@
+{
+ "id": "2026-08-01",
+ "label": "August 2026",
+ "title": "The next stop east",
+ "grid": [
+  "R###W#ROSE",
+  "ANKLE#O#N#",
+  "P###LAYTON",
+  "T###L#A#W#",
+  "OAKVILLE##",
+  "R###N###V#",
+  "####G###A#",
+  "####TRAIN#",
+  "##ZOO#####",
+  "####N#####"
+ ],
+ "words": [
+  {
+   "n": 1,
+   "row": 0,
+   "col": 0,
+   "dir": "down",
+   "answer": "RAPTOR",
+   "clue": "Type of bird cared for at Mountsberg’s namesake centre"
+  },
+  {
+   "n": 2,
+   "row": 0,
+   "col": 4,
+   "dir": "down",
+   "answer": "WELLINGTON",
+   "clue": "___ Square, the village that joined Port Nelson in 1873"
+  },
+  {
+   "n": 3,
+   "row": 0,
+   "col": 6,
+   "dir": "across",
+   "answer": "ROSE",
+   "clue": "Flower with a showpiece garden at Hendrie Park"
+  },
+  {
+   "n": 3,
+   "row": 0,
+   "col": 6,
+   "dir": "down",
+   "answer": "ROYAL",
+   "clue": "First word on the sign at the Botanical Gardens on Plains Road"
+  },
+  {
+   "n": 4,
+   "row": 0,
+   "col": 8,
+   "dir": "down",
+   "answer": "SNOW",
+   "clue": "Precipitation that falls in flakes"
+  },
+  {
+   "n": 5,
+   "row": 1,
+   "col": 0,
+   "dir": "across",
+   "answer": "ANKLE",
+   "clue": "Joint supported by a high skate boot"
+  },
+  {
+   "n": 6,
+   "row": 2,
+   "col": 4,
+   "dir": "across",
+   "answer": "LAYTON",
+   "clue": "Jack whose name greets Toronto Island ferry passengers"
+  },
+  {
+   "n": 7,
+   "row": 4,
+   "col": 0,
+   "dir": "across",
+   "answer": "OAKVILLE",
+   "clue": "GO stop at 214 Cross Avenue"
+  },
+  {
+   "n": 8,
+   "row": 5,
+   "col": 8,
+   "dir": "down",
+   "answer": "VAN",
+   "clue": "Vehicle with sliding doors"
+  },
+  {
+   "n": 9,
+   "row": 7,
+   "col": 4,
+   "dir": "across",
+   "answer": "TRAIN",
+   "clue": "Vehicle with a locomotive"
+  },
+  {
+   "n": 10,
+   "row": 8,
+   "col": 2,
+   "dir": "across",
+   "answer": "ZOO",
+   "clue": "Toronto attraction where admission gets you a day among animals"
+  }
+ ]
+}

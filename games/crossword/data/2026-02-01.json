@@ -1,0 +1,106 @@
+{
+ "id": "2026-02-01",
+ "label": "February 2026",
+ "title": "Among the blooms",
+ "grid": [
+  "##J##FLAT",
+  "S#O#P#U#A",
+  "W#SHERMAN",
+  "I#E#N#B#S",
+  "MAP###E#L",
+  "##HENDRIE",
+  "#####A##Y",
+  "#####R###",
+  "###BAT###"
+ ],
+ "words": [
+  {
+   "n": 1,
+   "row": 0,
+   "col": 2,
+   "dir": "down",
+   "answer": "JOSEPH",
+   "clue": "First name of the Brant honoured by Burlington’s community museum"
+  },
+  {
+   "n": 2,
+   "row": 0,
+   "col": 5,
+   "dir": "across",
+   "answer": "FLAT",
+   "clue": "What a punctured tire may go"
+  },
+  {
+   "n": 3,
+   "row": 0,
+   "col": 6,
+   "dir": "down",
+   "answer": "LUMBER",
+   "clue": "Burlington’s main export for three decades starting in 1820"
+  },
+  {
+   "n": 4,
+   "row": 0,
+   "col": 8,
+   "dir": "down",
+   "answer": "TANSLEY",
+   "clue": "___ Woods, the library branch on Itabashi Way"
+  },
+  {
+   "n": 5,
+   "row": 1,
+   "col": 0,
+   "dir": "down",
+   "answer": "SWIM",
+   "clue": "Do laps in a pool"
+  },
+  {
+   "n": 6,
+   "row": 1,
+   "col": 4,
+   "dir": "down",
+   "answer": "PEN",
+   "clue": "Writing tool with a nib"
+  },
+  {
+   "n": 7,
+   "row": 2,
+   "col": 2,
+   "dir": "across",
+   "answer": "SHERMAN",
+   "clue": "Hamilton falls also known as Fairy Falls or Angel Falls"
+  },
+  {
+   "n": 8,
+   "row": 4,
+   "col": 0,
+   "dir": "across",
+   "answer": "MAP",
+   "clue": "A folded one can cover a city"
+  },
+  {
+   "n": 9,
+   "row": 5,
+   "col": 2,
+   "dir": "across",
+   "answer": "HENDRIE",
+   "clue": "Burlington park with the Rose Garden and Teahouse"
+  },
+  {
+   "n": 10,
+   "row": 5,
+   "col": 5,
+   "dir": "down",
+   "answer": "DART",
+   "clue": "Small projectile thrown at a board"
+  },
+  {
+   "n": 11,
+   "row": 8,
+   "col": 3,
+   "dir": "across",
+   "answer": "BAT",
+   "clue": "Animal that hangs upside down to sleep"
+  }
+ ]
+}

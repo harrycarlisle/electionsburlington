@@ -94,7 +94,7 @@
       ? value <= torontoDay.format(Date.now()) : Date.parse(value) <= Date.now()));
   const isOwnedStory = item => {
     const raw = String(item?.url || item?.path || '');
-    return /^(\/?stories\/|\/?articles\/)/.test(raw) || raw.startsWith(location.origin);
+    return ["/development/2076-old-lakeshore-road/", "/taxes/2027/"].includes(raw) || /^(\/?stories\/|\/?articles\/)/.test(raw) || raw.startsWith(location.origin);
   };
   const mergedItem = (item, overrides) => ({...item,...(overrides?.[String(item?.id || '')] || {})});
 

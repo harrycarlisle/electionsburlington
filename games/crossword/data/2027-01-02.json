@@ -1,0 +1,107 @@
+{
+ "id": "2027-01-02",
+ "label": "Saturday, January 2, 2027",
+ "title": "In the reeds",
+ "grid": [
+  "#P#####S",
+  "COOTES#O",
+  "#N#A###U",
+  "EDEN###T",
+  "###SMITH",
+  "###L##R#",
+  "#SHERMAN",
+  "#O#Y##C#",
+  "INN#CAKE",
+  "#G######"
+ ],
+ "words": [
+  {
+   "n": 1,
+   "row": 0,
+   "col": 1,
+   "dir": "down",
+   "answer": "POND",
+   "clue": "Small cousin of a lake"
+  },
+  {
+   "n": 2,
+   "row": 0,
+   "col": 7,
+   "dir": "down",
+   "answer": "SOUTH",
+   "clue": "Direction opposite north"
+  },
+  {
+   "n": 3,
+   "row": 1,
+   "col": 0,
+   "dir": "across",
+   "answer": "COOTES",
+   "clue": "___ Paradise, a wetland at the west end of Lake Ontario"
+  },
+  {
+   "n": 4,
+   "row": 1,
+   "col": 3,
+   "dir": "down",
+   "answer": "TANSLEY",
+   "clue": "___ Woods, home to a library on Itabashi Way"
+  },
+  {
+   "n": 5,
+   "row": 3,
+   "col": 0,
+   "dir": "across",
+   "answer": "EDEN",
+   "clue": "Glen ___, Milton’s ski area"
+  },
+  {
+   "n": 6,
+   "row": 4,
+   "col": 3,
+   "dir": "across",
+   "answer": "SMITH",
+   "clue": "Surname on the park sign at 1400 Lakeshore Road"
+  },
+  {
+   "n": 7,
+   "row": 4,
+   "col": 6,
+   "dir": "down",
+   "answer": "TRACK",
+   "clue": "Oval for runners"
+  },
+  {
+   "n": 8,
+   "row": 6,
+   "col": 1,
+   "dir": "across",
+   "answer": "SHERMAN",
+   "clue": "___ Falls, a cascade on Ancaster Creek"
+  },
+  {
+   "n": 8,
+   "row": 6,
+   "col": 1,
+   "dir": "down",
+   "answer": "SONG",
+   "clue": "A tune with lyrics"
+  },
+  {
+   "n": 9,
+   "row": 8,
+   "col": 0,
+   "dir": "across",
+   "answer": "INN",
+   "clue": "Small alternative to a hotel"
+  },
+  {
+   "n": 10,
+   "row": 8,
+   "col": 4,
+   "dir": "across",
+   "answer": "CAKE",
+   "clue": "Birthday treat under candles"
+  }
+ ]
+}

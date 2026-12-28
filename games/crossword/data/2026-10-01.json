@@ -1,0 +1,106 @@
+{
+ "id": "2026-10-01",
+ "label": "October 2026",
+ "title": "Along the waterfront",
+ "grid": [
+  "CUP######",
+  "##L##U##R",
+  "FOAM#NEMO",
+  "O#I##I##T",
+  "RUN##O##A",
+  "G#SPENCER",
+  "E##A##U#Y",
+  "###T##B##",
+  "###H##E##"
+ ],
+ "words": [
+  {
+   "n": 1,
+   "row": 0,
+   "col": 0,
+   "dir": "across",
+   "answer": "CUP",
+   "clue": "Stanley’s prize at Toronto’s Hockey Hall of Fame"
+  },
+  {
+   "n": 2,
+   "row": 0,
+   "col": 2,
+   "dir": "down",
+   "answer": "PLAINS",
+   "clue": "Road to RBG Centre, just west of downtown Burlington"
+  },
+  {
+   "n": 3,
+   "row": 1,
+   "col": 5,
+   "dir": "down",
+   "answer": "UNION",
+   "clue": "Toronto rail hub with Bay and York concourses"
+  },
+  {
+   "n": 4,
+   "row": 1,
+   "col": 8,
+   "dir": "down",
+   "answer": "ROTARY",
+   "clue": "Service club name on Burlington’s Centennial Pond"
+  },
+  {
+   "n": 5,
+   "row": 2,
+   "col": 0,
+   "dir": "across",
+   "answer": "FOAM",
+   "clue": "Bubbles atop a latte"
+  },
+  {
+   "n": 5,
+   "row": 2,
+   "col": 0,
+   "dir": "down",
+   "answer": "FORGE",
+   "clue": "Hamilton soccer club that shares a stadium with the Tiger-Cats"
+  },
+  {
+   "n": 6,
+   "row": 2,
+   "col": 5,
+   "dir": "across",
+   "answer": "NEMO",
+   "clue": "Burlington’s Mount ___, home to the Brock Harris Lookout"
+  },
+  {
+   "n": 7,
+   "row": 4,
+   "col": 0,
+   "dir": "across",
+   "answer": "RUN",
+   "clue": "What a baseball player scores"
+  },
+  {
+   "n": 8,
+   "row": 5,
+   "col": 2,
+   "dir": "across",
+   "answer": "SPENCER",
+   "clue": "First name on the sign for ___ Smith Park"
+  },
+  {
+   "n": 9,
+   "row": 5,
+   "col": 3,
+   "dir": "down",
+   "answer": "PATH",
+   "clue": "Route for walkers"
+  },
+  {
+   "n": 10,
+   "row": 5,
+   "col": 6,
+   "dir": "down",
+   "answer": "CUBE",
+   "clue": "Solid with six square faces"
+  }
+ ]
+}

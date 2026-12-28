@@ -129,6 +129,7 @@ GUIDES={
  'downtown':('Downtown Burlington','Start at Brant Street and Lakeshore Road. The pier is on the water side. North along Brant, a redevelopment file predates the 2026 fire. East along the lake, the storey count for a single proposal depends on which document you read.',
     'louise',[('/news/2025/louise-stone-sofa-spencer-smith-park/','Who put a granite sofa in Spencer Smith Park?'),
     ('/stories/why-brant-street-pier-turns-red/','Why does the pier turn red?'),
+    ('/development/2076-old-lakeshore-road/','One waterfront tower, two storey counts'),
     ('/stories/730-brant-vacant-building/','The history of the empty building on Brant Street')],
     'Downtown')}
 def neighbourhoods():
@@ -175,11 +176,15 @@ def rebuild():
     # Avoid loading the monthly event feed on every visit to the front page.
     picks=[]
     names=set()
-    for e in data['events']:
+    per_source=defaultdict(int)
+    for i,e in enumerate(data['events']*2):
+        if i<len(data['events']) and per_source[e.get('feed')]>=4: continue
         if e.get('status') == 'check-needed' or e['title'] in names: continue
         names.add(e['title'])
+        per_source[e.get('feed')]+=1
         picks.append({k:e[k] for k in ('id','title','start','end','feed','verifiedAt','venue','booking','summary','dateLabel','isFree') if k in e})
         if len(picks)>=16: break
+    picks.sort(key=lambda e:e['start'])
     put(ROOT/'data/calendar-highlights.json',json.dumps({'events':picks},ensure_ascii=False)+'\n')
     explore=ROOT/'explore/index.html'
     doc=re.sub(r'<!-- scheduled -->.*?<!-- /scheduled -->','',explore.read_text(),flags=re.S)
@@ -190,7 +195,8 @@ def rebuild():
     live=sorted('/'+p.parent.relative_to(ROOT).as_posix()+'/' for d in ('events','neighbourhoods') for p in (ROOT/d).rglob('index.html') if 'noindex' not in p.read_text())
     site=ROOT/'sitemap.xml'
     doc=re.sub(r'^  <url><loc>https://burlingtonnews.ca/(?:events|neighbourhoods)/.*?\n','',site.read_text(),flags=re.M)
-    put(site,doc.replace('</urlset>',''.join(f'  <url><loc>{BASE}{p}</loc></url>\n' for p in live)+'</urlset>'))
+    anchor='  <url><loc>https://burlingtonnews.ca/games/</loc></url>' if 'https://burlingtonnews.ca/games/</loc>' in doc else '</urlset>'
+    put(site,doc.replace(anchor,''.join(f'  <url><loc>{BASE}{p}</loc></url>\n' for p in live)+anchor))
     print('Indexed',len(live),'current guides including',sum(bool(buckets[x]) for x in SERIES),'event series')
 
 if __name__=='__main__': rebuild()

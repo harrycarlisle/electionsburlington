@@ -1,0 +1,42 @@
+name: Burlington daily crossword
+on:
+  # A rolling supply of validated boards means the switch at 06:00 does not depend on job latency.
+  schedule:
+    - cron: '39 7 * * *'
+      timezone: 'America/Toronto'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/crossword.yml'
+      - 'scripts/crossword*'
+      - 'scripts/test_crossword.py'
+      - 'games/index.html'
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: burlington-news-main-writers
+  cancel-in-progress: false
+jobs:
+  next:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Generate the next board and archive yesterday’s edition
+        run: python scripts/crossword.py
+      - name: Check intersections, dates, numbering, layout and links
+        run: |
+          python scripts/test_crossword.py
+          python scripts/check_public_pages.py
+      - name: Publish validated boards
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: bash scripts/publish_directory.sh games/crossword sitemap.xml

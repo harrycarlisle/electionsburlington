@@ -1,0 +1,105 @@
+{
+ "id": "2026-05-01",
+ "label": "May 2026",
+ "title": "A day at the castle",
+ "grid": [
+  "K#####JANE",
+  "I#AGH###E#",
+  "L###A#MAT#",
+  "BLOOR#A###",
+  "R#V#BARN##",
+  "I#E#O#I###",
+  "DUNDURN###",
+  "E###R#A###"
+ ],
+ "words": [
+  {
+   "n": 1,
+   "row": 0,
+   "col": 0,
+   "dir": "down",
+   "answer": "KILBRIDE",
+   "clue": "Burlington library branch on Panton Street"
+  },
+  {
+   "n": 2,
+   "row": 0,
+   "col": 6,
+   "dir": "across",
+   "answer": "JANE",
+   "clue": "Toronto subway stop between Old Mill and Runnymede"
+  },
+  {
+   "n": 3,
+   "row": 0,
+   "col": 8,
+   "dir": "down",
+   "answer": "NET",
+   "clue": "What a goalie guards"
+  },
+  {
+   "n": 4,
+   "row": 1,
+   "col": 2,
+   "dir": "across",
+   "answer": "AGH",
+   "clue": "Three letters for Hamilton’s art gallery, founded in 1914"
+  },
+  {
+   "n": 5,
+   "row": 1,
+   "col": 4,
+   "dir": "down",
+   "answer": "HARBOUR",
+   "clue": "West ___, Hamilton’s GO station on James Street North"
+  },
+  {
+   "n": 6,
+   "row": 2,
+   "col": 6,
+   "dir": "across",
+   "answer": "MAT",
+   "clue": "Welcome sign under your feet"
+  },
+  {
+   "n": 6,
+   "row": 2,
+   "col": 6,
+   "dir": "down",
+   "answer": "MARINA",
+   "clue": "Where to find docks and a public boat launch at LaSalle Park"
+  },
+  {
+   "n": 7,
+   "row": 3,
+   "col": 0,
+   "dir": "across",
+   "answer": "BLOOR",
+   "clue": "Street paired with Danforth in the name of Line 2"
+  },
+  {
+   "n": 8,
+   "row": 3,
+   "col": 2,
+   "dir": "down",
+   "answer": "OVEN",
+   "clue": "Where a loaf bakes"
+  },
+  {
+   "n": 9,
+   "row": 4,
+   "col": 4,
+   "dir": "across",
+   "answer": "BARN",
+   "clue": "Farm building with a hayloft"
+  },
+  {
+   "n": 10,
+   "row": 6,
+   "col": 0,
+   "dir": "across",
+   "answer": "DUNDURN",
+   "clue": "Hamilton castle once home to Sir Allan MacNab"
+  }
+ ]
+}

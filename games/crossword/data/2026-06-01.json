@@ -1,0 +1,107 @@
+{
+ "id": "2026-06-01",
+ "label": "June 2026",
+ "title": "On the border",
+ "grid": [
+  "####DOCKS#",
+  "########U#",
+  "###GOLDEN#",
+  "##W#T##D##",
+  "WHEAT##G##",
+  "##S#ANGELA",
+  "##T#W##W#L",
+  "###HAIDA#A",
+  "#######L#R",
+  "#BURLOAK#M"
+ ],
+ "words": [
+  {
+   "n": 1,
+   "row": 0,
+   "col": 4,
+   "dir": "across",
+   "answer": "DOCKS",
+   "clue": "What LaSalle’s floating breakwater shields from waves"
+  },
+  {
+   "n": 2,
+   "row": 0,
+   "col": 8,
+   "dir": "down",
+   "answer": "SUN",
+   "clue": "Source of daylight"
+  },
+  {
+   "n": 3,
+   "row": 2,
+   "col": 3,
+   "dir": "across",
+   "answer": "GOLDEN",
+   "clue": "___ Horseshoe, the region curving around western Lake Ontario"
+  },
+  {
+   "n": 4,
+   "row": 2,
+   "col": 4,
+   "dir": "down",
+   "answer": "OTTAWA",
+   "clue": "Hamilton’s historic fabric street with a capital name"
+  },
+  {
+   "n": 5,
+   "row": 2,
+   "col": 7,
+   "dir": "down",
+   "answer": "EDGEWALK",
+   "clue": "Harnessed stroll around the outside of the CN Tower"
+  },
+  {
+   "n": 6,
+   "row": 3,
+   "col": 2,
+   "dir": "down",
+   "answer": "WEST",
+   "clue": "Direction of sunset"
+  },
+  {
+   "n": 7,
+   "row": 4,
+   "col": 0,
+   "dir": "across",
+   "answer": "WHEAT",
+   "clue": "Grain Burlington shipped to Europe after the timber boom"
+  },
+  {
+   "n": 8,
+   "row": 5,
+   "col": 4,
+   "dir": "across",
+   "answer": "ANGELA",
+   "clue": "First name on Burlington’s Coughlan pool"
+  },
+  {
+   "n": 9,
+   "row": 5,
+   "col": 9,
+   "dir": "down",
+   "answer": "ALARM",
+   "clue": "Morning noise you can snooze"
+  },
+  {
+   "n": 10,
+   "row": 7,
+   "col": 3,
+   "dir": "across",
+   "answer": "HAIDA",
+   "clue": "HMCS ___, the museum ship at Hamilton’s Pier 9"
+  },
+  {
+   "n": 11,
+   "row": 9,
+   "col": 1,
+   "dir": "across",
+   "answer": "BURLOAK",
+   "clue": "Drive leading to Bronte Creek’s day-use area"
+  }
+ ]
+}

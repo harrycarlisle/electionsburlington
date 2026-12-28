@@ -6,6 +6,7 @@ import {
   selectNewest,
   uniqueCameraCount
 } from '../lib/homepage-ranking.js';
+import {runInNewContext} from 'node:vm';
 import {readFileSync} from 'node:fs';
 
 let failed = 0;
@@ -95,7 +96,17 @@ assert(/<footer class="site-legal-footer">/.test(homepage), 'homepage uses the s
 assert(!/<footer class="site-footer">/.test(homepage), 'legacy homepage footer is absent');
 
 const exploreLive = readFileSync(new URL('../homepage-explore-live.js', import.meta.url), 'utf8');
-assert(/class="pick-card"/.test(exploreLive), 'live Explore cards preserve Top Picks markup');
+// Exercise the live renderer so the test covers both the class and the destination.
+const grid = {children:[{},{ }],replaceChildren(...rows){this.children=rows}};
+const sample = {id:'free-skate',feed:'city',end:new Date(Date.now()+3600000).toISOString(),verifiedAt:new Date().toISOString(),title:'Free skate',venue:'Arena'};
+runInNewContext(exploreLive, {
+  document:{querySelector:()=>grid, createElement:tag=>({tag,append(){}}),addEventListener(){}},
+  fetch:async()=>({ok:true,json:async()=>({events:[sample, sample, {...sample,feed:'library',id:'books'}]})}),
+  setInterval(){}
+});
+await new Promise(resolve=>setImmediate(resolve));
+assert(grid.children.length===2 && grid.children.every(a=>a.tag==='a' && a.className.split(' ').includes('pick-card')), 'live Explore cards preserve Top Picks markup');
+assert(grid.children[0].href==='/explore/?event=free-skate' && grid.children[1].href==='/explore/?event=books','live Explore cards link to different sources');
 
 const siteExtra = readFileSync(new URL('../site-extra.js', import.meta.url), 'utf8');
 const footerFunction = siteExtra.match(/function ensureFooter\(\)[\s\S]*?\n  }/)?.[0] || '';
