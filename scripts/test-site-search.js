@@ -13,9 +13,15 @@ assert.deepEqual([...urls].sort(), canonical.sort(), 'Every canonical story inde
 for (const url of urls) readFileSync('.' + url + 'index.html');
 
 const window = {setTimeout, clearTimeout};
+const historical = JSON.parse(readFileSync('news/editions.json', 'utf8'));
+let editionCalls = 0;
 let calls = 0;
 let response;
 const fetch = async path => {
+  if (path === '/news/editions.json') {
+    editionCalls++;
+    return {ok:true, json:async () => historical};
+  }
   calls++;
   assert.equal(path, '/stories/search-index.json');
   return {ok:true, json:async () => response};
@@ -50,11 +56,14 @@ assert.equal(search.ranked('PRESTO').length >= 2, true);
 assert.equal(search.ranked('zzzzzzzzzz').length, 0);
 console.log('PASS site search', stories.length, 'canonical stories, title and alias ranking, retries and utility links');
 
-const historical = JSON.parse(readFileSync('news/2024/stories.json', 'utf8'));
-const editionLinks = search.ranked('2024').map(item => item.url);
+assert.equal(editionCalls, 1, 'The news grid and search share a single edition request');
+const historicalPaths = [...readFileSync('sitemap.xml', 'utf8')
+  .matchAll(/<loc>https:\/\/burlingtonnews\.ca(\/news\/20\d{2}\/[^/]+\/)<\/loc>/g)].map(match => match[1]);
+assert.deepEqual(historicalPaths.sort(), historical.map(item => item.url).sort());
+for (const year of ['2024','2025','2026']) assert.equal(search.ranked(year)[0].url, '/news/' + year + '/');
 for (const record of historical) {
   assert.equal(search.ranked(record.headline)[0].url, record.url);
-  assert.ok(editionLinks.includes(record.url));
+  assert.ok(search.ranked(record.coverage.slice(0,4)).some(item => item.url === record.url));
   const cached = readFileSync('.' + record.url + 'index.html', 'utf8');
   assert.ok(cached.includes('"temporalCoverage":"' + record.coverage + '"'));
   assert.doesNotMatch(cached, /datePublished|dateModified|article:published_time/);

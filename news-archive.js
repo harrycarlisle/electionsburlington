@@ -136,7 +136,7 @@
         loadJson('/data/breaking-archive.json'),
         loadJson('/data/auto-published.json'),
         loadJson('/stories/search-index.json'),
-        loadJson('/news/2024/stories.json')
+        window.BurlingtonSearch?.loadEditions?.() ?? loadJson('/news/editions.json')
       ]);
       const catalog = catalogResult.status === 'fulfilled' ? catalogResult.value : {items:[]};
       const overrides = overridesResult.status === 'fulfilled' ? overridesResult.value : {};
@@ -195,8 +195,8 @@
       });
 
       if (Array.isArray(historyResult.value)) historyResult.value.forEach(item => {
-        if (!/^\/news\/2024\/[a-z0-9-]+\/$/.test(item?.url) || !item.headline || !item.coverageLabel ||
-            !/^2024-\d{2}(-\d{2})?$/.test(item.coverage) || !eligible(item)) return;
+        if (!/^\/news\/20\d{2}\/[a-z0-9-]+\/$/.test(item?.url) || !item.headline || !item.coverageLabel ||
+            !/^20\d{2}-\d{2}(-\d{2})?$/.test(item.coverage) || item.url.slice(6,10) !== item.coverage.slice(0,4) || !eligible(item)) return;
         merged.set(item.url, item);
       });
       blocked.forEach(path => merged.delete(path));
@@ -220,6 +220,8 @@
 
   const params = new URLSearchParams(location.search);
   const requestedTopic = params.get('topic');
+  const requestedYear = params.get('year');
+  if (search && /^20[0-9]{2}$/.test(requestedYear)) search.value = requestedYear;
   if (select && requestedTopic && [...select.options].some(option => option.value === requestedTopic)) select.value = requestedTopic;
 
   const isMobile = () => matchMedia('(max-width:760px)').matches;
@@ -239,7 +241,8 @@
     const topic = select?.value || 'all';
     return cards.filter(card => {
       const matchesTopic = topic === 'all' || (card.dataset.topic || '').split(/\s+/).includes(topic);
-      const matchesQuery = !query || hay(card).includes(query);
+      const year = (card.dataset.coverage || card.dataset.published || '').slice(0,4);
+      const matchesQuery = /^20[0-9]{2}$/.test(query) ? year === query : !query || hay(card).includes(query);
       return matchesTopic && matchesQuery;
     });
   }
@@ -276,7 +279,17 @@
     }
   }
 
-  search?.addEventListener('input', () => { expanded = false; paint(); });
+  search?.addEventListener('input', () => {
+    if (requestedYear) {
+      const url = new URL(location.href);
+      if (url.searchParams.has('year')) {
+        url.searchParams.delete('year');
+        history.replaceState(null, '', url.pathname + url.search + url.hash);
+      }
+    }
+    expanded = false;
+    paint();
+  });
   select?.addEventListener('change', () => {
     expanded = false;
     const value = select.value;

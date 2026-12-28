@@ -679,7 +679,7 @@
     if (electionHeading) electionHeading.textContent = 'Meet the mayoral candidates';
     ensureFooter();
     applyBrand();
-    ensureScript('/site-search.js?v=20261227p2', 'site-search');
+    ensureScript('/site-search.js?v=20261227p3', 'site-search');
     if (!isHome() && !isElectionPage() && !isArticle() && !document.body.classList.contains('authority-page') && !document.body.classList.contains('food-passport-page')) {
       ensureScript('/site-bundle.js?v=20261227p1', 'site-bundle');
     }

@@ -1,0 +1,268 @@
+[
+  {
+    "url": "/news/2024/king-road-early-salamander-crossing/",
+    "headline": "Why Burlington is closing King Road 11 days earlier this spring",
+    "deck": "A Jefferson salamander can spend most of its life underground. Then a warm rain sends it across the road.",
+    "label": "Wildlife",
+    "coverage": "2024-03-05",
+    "coverageLabel": "March 5, 2024",
+    "image": "/assets/home/salamander.webp",
+    "alt": "A Jefferson salamander on the forest floor",
+    "topic": "roads"
+  },
+  {
+    "url": "/news/2024/burlington-eclipse-glasses/",
+    "headline": "Where will Burlington’s eclipse glasses go next?",
+    "deck": "McMaster handed out 610,000 pairs across the region. Now it’s asking for some of them back.",
+    "label": "Around Town",
+    "coverage": "2024-04-10",
+    "coverageLabel": "April 10, 2024",
+    "image": "",
+    "alt": "",
+    "topic": "city"
+  },
+  {
+    "url": "/news/2024/cavendish-drive-burlington-flood/",
+    "headline": "Why Burlington’s fire report lists just one storm incident on Tuesday",
+    "deck": "That one entry covers multiple flooded homes on Cavendish Drive. By Friday, the city had received reports of flooding at 680 homes.",
+    "label": "City Hall",
+    "coverage": "2024-07-19",
+    "coverageLabel": "July 19, 2024",
+    "image": "/assets/editorial/dec26/storm-drain.webp",
+    "alt": "Illustration of rainwater rushing into a storm drain",
+    "topic": "public-safety"
+  },
+  {
+    "url": "/news/2024/guelph-line-red-light-cameras/",
+    "headline": "Two cameras on Guelph Line caught 2,814 red-light violations in a year",
+    "deck": "That’s nearly one in five of all the violations Halton’s 23 red-light cameras recorded in 2023.",
+    "label": "The Commute",
+    "coverage": "2024-09-25",
+    "coverageLabel": "September 25, 2024",
+    "image": "/assets/editorial/dec26/red-light.webp",
+    "alt": "Illustration of a red-light camera beside an intersection",
+    "topic": "roads"
+  },
+  {
+    "url": "/news/2024/powder-mill-maple-boot-pegs/",
+    "headline": "Why a gunpowder mill near Burlington needed a factory that made wooden pegs",
+    "deck": "A blast 140 years ago this month killed five men and put a second village’s factory out of business.",
+    "label": "Hidden Burlington",
+    "coverage": "2024-10",
+    "coverageLabel": "October 2024",
+    "image": "/assets/editorial/dec26/powder.webp",
+    "alt": "Illustration of a wooden barrel outside a powder magazine",
+    "topic": "history"
+  },
+  {
+    "url": "/news/2024/burlington-festival-of-lights-rooftop/",
+    "headline": "Two nights left to see Burlington’s Festival of Lights from a museum roof",
+    "deck": "Joseph Brant Museum is opening its roof garden for free on Dec. 19 and Jan. 2.",
+    "label": "After Hours",
+    "coverage": "2024-12-19",
+    "coverageLabel": "December 19, 2024",
+    "image": "",
+    "alt": "",
+    "topic": "food"
+  },
+  {
+    "url": "/news/2025/art-gallery-burlington-garbage-green/",
+    "headline": "How the Art Gallery of Burlington got a glaze called Garbage Green",
+    "deck": "The gallery’s 50th anniversary exhibition reveals what happens to the clay and glazes left behind after class.",
+    "label": "Arts",
+    "coverage": "2025-01-17",
+    "coverageLabel": "January 17, 2025",
+    "topic": "city",
+    "keywords": "Lakeshore Road AGB ceramics pottery studio gallery Heather Kuzyk exhibition Time Isn’t Real"
+  },
+  {
+    "url": "/news/2025/open-doors-guelph-line-walk/",
+    "headline": "A Guelph Line food bank used to serve all of Halton. Now it stops at Burlington’s border.",
+    "deck": "Open Doors says demand forced the change. A winter walk at St. Christopher’s has a $50,000 goal.",
+    "label": "Community",
+    "coverage": "2025-02-22",
+    "coverageLabel": "February 22, 2025",
+    "topic": "city",
+    "keywords": "Burlington South Open Doors St Christopher’s Church Coldest Night of the Year Guelph Line food bank Community Market"
+  },
+  {
+    "url": "/news/2025/around-the-bay-three-starting-lines/",
+    "headline": "Around the Bay had three starting lines at 9:45. Two were in Burlington",
+    "deck": "Runners set off from LaSalle Park, the lift bridge and Hamilton. All three groups finished at a former railway station.",
+    "label": "Sports",
+    "coverage": "2025-03-30",
+    "coverageLabel": "March 30, 2025",
+    "topic": "sports",
+    "keywords": "Around the Bay road race Hamilton North Shore Boulevard LaSalle Park lift bridge Liuna Station running 10K 15K 30K"
+  },
+  {
+    "url": "/news/2025/burlington-library-borrowing-limits-games-passes/",
+    "headline": "Burlington’s library will lend you 10 video games but only two board games",
+    "deck": "The new limits also explain why you can join a waiting list for a puzzle but can’t reserve a parks pass.",
+    "label": "Around Town",
+    "coverage": "2025-04-15",
+    "coverageLabel": "April 15, 2025",
+    "topic": "city",
+    "keywords": "Burlington Public Library BPL Community Access Pass Royal Botanical Gardens Conservation Halton board games video games jigsaw puzzles holds"
+  },
+  {
+    "url": "/news/2025/louise-stone-sofa-spencer-smith-park/",
+    "headline": "The stone sofa in Spencer Smith Park has a name. It’s Louise",
+    "deck": "The Dutch city that gave Burlington a seat by the lake has a little piece of Burlington in return.",
+    "label": "Hidden Burlington",
+    "coverage": "2025-05-24",
+    "coverageLabel": "May 24, 2025",
+    "topic": "history",
+    "keywords": "Louise stone sofa couch Spencer Smith Park Naval Memorial Apeldoorn Park Elgin Street Netherlands twin cities tulips LaSalle Park"
+  },
+  {
+    "url": "/news/2025/sound-of-music-brant-street-parade/",
+    "headline": "Where does Burlington’s Sound of Music parade end? It depends who’s marching",
+    "deck": "The 2025 route splits at Elgin Street. Only the marching bands get the last stretch of Brant to themselves.",
+    "label": "Hidden Burlington",
+    "coverage": "2025-06-14",
+    "coverageLabel": "June 14, 2025",
+    "topic": "history",
+    "keywords": "Brant Street Grahams Lane Prospect Street Elgin downtown Teen Tour Band Laurie Marilyn Branch Spencer Smith Park music festival parade Locust Street Lakeshore Road"
+  },
+  {
+    "url": "/news/2025/central-library-town-bell-fire-headquarters/",
+    "headline": "Burlington’s 1,000-pound town bell just left the library. Why is it going to the fire department?",
+    "deck": "A former fire chief wanted it for a memorial on Fairview Street. His successor has taken up the idea.",
+    "label": "Hidden Burlington",
+    "coverage": "2025-07-28",
+    "coverageLabel": "July 28, 2025",
+    "topic": "history",
+    "keywords": "Central Library town hall fire headquarters 1255 Fairview Street Elizabeth Street Central Park New Street William Gilbert Warren Corp town bell"
+  },
+  {
+    "url": "/news/2025/timothy-billington-burlington-canada-games-swim/",
+    "headline": "How 31.23 seconds earned a Burlington swimmer 50 points for Ontario",
+    "deck": "Timothy Billington is the first athlete from Special Olympics Burlington to qualify for the Canada Games.",
+    "label": "Sports",
+    "coverage": "2025-08-14",
+    "coverageLabel": "August 14, 2025",
+    "topic": "sports",
+    "keywords": "Timothy Billington Canada Games St John’s swimming Special Olympics freestyle Tansley Woods karate Team Ontario"
+  },
+  {
+    "url": "/news/2025/skyway-community-centre-concrete-icebergs/",
+    "headline": "Why are there melting icebergs outside Burlington’s new rink?",
+    "deck": "The artist behind Skyway’s concrete sculptures gave them a second job. They point visitors towards the front door.",
+    "label": "Around Town",
+    "coverage": "2025-09-20",
+    "coverageLabel": "September 20, 2025",
+    "topic": "city",
+    "keywords": "Skyway Community Centre Park 129 Kenwood Avenue skating public art Xiaojing Yan Ephemeral Reverie icebergs geothermal heating NEXXICE"
+  },
+  {
+    "url": "/news/2025/royal-botanical-gardens-pumpkin-carving-assembly-line/",
+    "headline": "How do you carve 350 pumpkins in a day? Give everyone a different job",
+    "deck": "Nearly 100 volunteers turned out at Royal Botanical Gardens to light a kilometre of trail through Hendrie Valley.",
+    "label": "After Hours",
+    "coverage": "2025-10-16",
+    "coverageLabel": "October 16, 2025",
+    "topic": "city",
+    "keywords": "Royal Botanical Gardens RBG Hendrie Park Hendrie Valley Great Pumpkin Trail Halloween carving volunteers jack o lanterns"
+  },
+  {
+    "url": "/news/2025/southwest-burlington-school-boundary-map/",
+    "headline": "Twelve Burlington schools got a boundary notice. Only five are inside the red line.",
+    "deck": "Two schools north of the QEW could gain students even as their own attendance boundaries stay put.",
+    "label": "Schools",
+    "coverage": "2025-11-27",
+    "coverageLabel": "November 27, 2025",
+    "topic": "schools",
+    "keywords": "HDSB Halton southwest Burlington boundaries French immersion enrolment Central Tom Thomson Tecumseh Lakeshore Clarksdale Rolling Meadows QEW"
+  },
+  {
+    "url": "/news/2025/burlington-backyards-hamilton-christmas-bird-count/",
+    "headline": "Why a chickadee in Burlington counts as a Hamilton bird on Boxing Day",
+    "deck": "Draw a circle around Dundurn Castle and the survey reaches across the harbour, well past LaSalle Park.",
+    "label": "Wildlife",
+    "coverage": "2025-12-26",
+    "coverageLabel": "December 26, 2025",
+    "topic": "city",
+    "keywords": "Aldershot Hamilton Harbour Christmas Bird Count LaSalle Park Spencer Smith Park bird feeders birds Dundurn Castle naturalists"
+  },
+  {
+    "url": "/news/2026/royal-botanical-gardens-oz-fighting-trees/",
+    "headline": "Burlington’s new Oz show has 25,000 blooms. It also takes the trees’ side.",
+    "deck": "A fight between the Tin Woodman and a forest inspired a second exhibition inside Royal Botanical Gardens.",
+    "label": "Arts",
+    "coverage": "2026-01-31",
+    "coverageLabel": "January 31, 2026",
+    "topic": "city",
+    "keywords": "RBG Plains Road West Bloomland in Oz Royal Botanical Gardens Of Wonders Wild and New wooden sculptures woodworking Aldershot"
+  },
+  {
+    "url": "/news/2026/renata-fast-emma-maltais-olympic-silver-milan/",
+    "headline": "Burlington’s Renata Fast started the rush that put Canada two minutes from gold",
+    "deck": "Fast and Emma Maltais take home Olympic silver after the U.S. tied the game with its goalie on the bench.",
+    "label": "Sports",
+    "coverage": "2026-02-19",
+    "coverageLabel": "February 19, 2026",
+    "topic": "sports",
+    "keywords": "Burlington Olympic hockey Milano Cortina Canada USA Renata Fast Emma Maltais Toronto Sceptres silver medal overtime"
+  },
+  {
+    "url": "/news/2026/aldershot-park-avenue-east-sidewalk-count/",
+    "headline": "How Park Avenue East qualified for a sidewalk with just 217 vehicles a day",
+    "deck": "Aldershot’s two Park Avenues had very different traffic counts. At the busiest times, they drew about the same foot traffic.",
+    "label": "The Commute",
+    "coverage": "2026-03-23",
+    "coverageLabel": "March 23, 2026",
+    "topic": "roads",
+    "keywords": "Aldershot Park Avenue East West Park Ave LaSalle Park Aldershot Place Glenview Public School sidewalk traffic construction storm sewer"
+  },
+  {
+    "url": "/news/2026/battle-of-the-books-forty-years/",
+    "headline": "Burlington’s first Battle of the Books had no public schools. This year they won both titles.",
+    "deck": "John W. Boich and Charles R. Beaudoin will take on the rest of Halton in Milton in May.",
+    "label": "Schools",
+    "coverage": "2026-04-23",
+    "coverageLabel": "April 23, 2026",
+    "topic": "schools",
+    "keywords": "Central Branch library BPL junior senior school literary trivia reading competition Halton Milton"
+  },
+  {
+    "url": "/news/2026/burloak-rail-bridge-crossing-gates/",
+    "headline": "Why Burloak Drive needs new crossing gates before it can get rid of them",
+    "deck": "Crews have ten days to shift rail traffic onto the bridge. Drivers will have to wait longer to go underneath.",
+    "label": "The Commute",
+    "coverage": "2026-05-22",
+    "coverageLabel": "May 22, 2026",
+    "topic": "roads",
+    "keywords": "GO train Lakeshore West railway Oakville underpass Burlington Harvester Wyecroft Prince William Superior Court road closure detour Metrolinx"
+  },
+  {
+    "url": "/news/2026/summer-music-parade-changes-direction/",
+    "headline": "Burlington’s music parade is going the other way on Brant Street",
+    "deck": "Last year the bands marched towards the lake. This morning they’ll turn up Brant, leaving the waterfront behind.",
+    "label": "Around Town",
+    "coverage": "2026-06-20",
+    "coverageLabel": "June 20, 2026",
+    "topic": "food",
+    "keywords": "Burlington Teen Tour Band Caroline Street Brant Baldwin Drury Lane Lakeshore Music Arts festival Saturday Sound of Music route parade map"
+  },
+  {
+    "url": "/news/2026/spencer-smith-world-cup-storm/",
+    "headline": "A storm cost Burlington fans the opening whistle. They got back in time for both goals.",
+    "deck": "Lightning interrupted the World Cup watch party at Spencer Smith Park with 75 minutes to go before kickoff.",
+    "label": "Sports",
+    "coverage": "2026-07-09",
+    "coverageLabel": "July 9, 2026",
+    "topic": "sports",
+    "keywords": "World Cup FIFA France Morocco soccer Spencer Smith Park waterfront storm Mbappé football quarter final Canada Celebrates"
+  },
+  {
+    "url": "/news/2026/burlington-canal-lighthouse-fire/",
+    "headline": "A passing ship burned down Burlington Canal’s first lighthouse",
+    "deck": "The fire took three buildings. The replacement tower still stands at the Hamilton end of the lift bridge.",
+    "label": "Hidden Burlington",
+    "coverage": "2026-08-03",
+    "coverageLabel": "August 3, 2026",
+    "topic": "history",
+    "keywords": "Heritage Week lighthouse steamship Ranger Burlington Canal George Thompson lighthouse keeper cottage Hamilton Beach harbour Lake Ontario lift bridge"
+  }
+]

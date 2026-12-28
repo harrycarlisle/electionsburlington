@@ -23,13 +23,9 @@
   ];
   // Utility destinations stay instant. Story records come from the sitemap build.
   const index = [
-    {"title":"Burlington in 2024","url":"/news/2024/","section":"News","keywords":"stories archive 2024"},
-    {"title":"Why Burlington is closing King Road 11 days earlier this spring","url":"/news/2024/king-road-early-salamander-crossing/","section":"Wildlife · 2024","keywords":"King Road Mountain Brow Jefferson migration"},
-    {"title":"Where will Burlington’s eclipse glasses go next?","url":"/news/2024/burlington-eclipse-glasses/","section":"Around Town · 2024","keywords":"Burlington Beach solar donation Spencer Smith Park McMaster"},
-    {"title":"Why Burlington’s fire report lists just one storm incident on Tuesday","url":"/news/2024/cavendish-drive-burlington-flood/","section":"City Hall · 2024","keywords":"Cavendish Drive relief flooding Halton grant"},
-    {"title":"Two cameras on Guelph Line caught 2,814 red-light violations in a year","url":"/news/2024/guelph-line-red-light-cameras/","section":"The Commute · 2024","keywords":"Guelph Line Mountainside traffic South Service Road"},
-    {"title":"Why a gunpowder mill near Burlington needed a factory that made wooden pegs","url":"/news/2024/powder-mill-maple-boot-pegs/","section":"Hidden Burlington · 2024","keywords":"Progerston Dakota powder magazine Aldershot Cedar Springs"},
-    {"title":"Two nights left to see Burlington’s Festival of Lights from a museum roof","url":"/news/2024/burlington-festival-of-lights-rooftop/","section":"After Hours · 2024","keywords":"Joseph Brant Museum Spencer Smith Park Christmas terrace"},
+    ...['2024','2025','2026'].map(year => ({
+      title:'Burlington in ' + year, url:'/news/' + year + '/', section:'News', keywords:'stories archive ' + year
+    })),
     {title:'Explore Burlington',url:'/explore/',section:'Explore',keywords:'this weekend bored passport calendar places free farmers market date night things to do'},
     {title:'Burlington Farmers Market',url:'/events/burlington-farmers-market/',section:'Events',keywords:'farmers market lions club wednesday friday saturday evening burlington centre'},
     {title:'Burlington food passport',url:'/food-passport/',section:'Food',keywords:'best food tacos burger sandwich banh mi coffee restaurants passport'},
@@ -78,9 +74,46 @@
     return '';
   }
 
+  // The same catalogue powers the News grid and the header. Load it once, on demand.
+  let archiveRequest = null;
+  let archiveReady = false;
+  function loadEditions() {
+    if (archiveRequest) return archiveRequest;
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 4500);
+    archiveRequest = fetch('/news/editions.json', {signal:controller.signal, cache:'no-cache'})
+      .then(response => {
+        if (!response.ok) throw new Error('Edition catalogue unavailable');
+        return response.json();
+      }).then(rows => {
+        const seen = new Set();
+        if (!Array.isArray(rows) || !rows.length) throw new Error('Edition catalogue empty');
+        for (const item of rows) {
+          const match = /^\/news\/(20[0-9]{2})\/[a-z0-9-]+\/$/.exec(item?.url || '');
+          if (!match || !item.headline || !item.coverageLabel || !item.coverage?.startsWith(match[1] + '-') ||
+              !/^20[0-9]{2}-[0-9]{2}(-[0-9]{2})?$/.test(item.coverage) || seen.has(item.url)) {
+            throw new Error('Invalid edition entry');
+          }
+          seen.add(item.url);
+        }
+        index.push(...rows.map(item => ({
+          title:item.headline, url:item.url, section:item.label + ' · ' + item.coverageLabel,
+          keywords:[item.keywords,item.deck].filter(Boolean).join(' '), coverage:item.coverage
+        })));
+        archiveReady = true;
+        return rows;
+      }).catch(() => {
+        archiveRequest = null;
+        return [];
+      }).finally(() => window.clearTimeout(timer));
+    return archiveRequest;
+  }
+  function loadStories() {
+    return Promise.all([loadCurrent(),loadEditions()]).then(([ok]) => ok && archiveReady);
+  }
   let storiesReady = false;
   let loading = null;
-  function loadStories() {
+  function loadCurrent() {
     if (storiesReady) return Promise.resolve(true);
     if (loading) return loading;
     const controller = new AbortController();
@@ -127,11 +160,11 @@
     const terms = keywords.length ? keywords : words;
     const scores = index.map(item => {
       const title = normalize(item.title);
-      const context = normalize(item.section + ' ' + item.keywords);
+      const context = normalize(item.section + ' ' + item.keywords + ' ' + (item.date || '').slice(0,4));
       // Match complete words or prefixes, so “shed” won't match “finished”.
       let hits = 0;
       // Prefer current guides to older coverage for undated service questions.
-      let score = item.url.startsWith('/news/2024/') && !terms.includes('2024') ? -12 : 0;
+      let score = item.coverage && !terms.includes(item.coverage.slice(0,4)) ? -12 : 0;
       for (const term of terms) {
         if ((' ' + title).includes(' ' + term)) score += 30;
         else if ((' ' + context).includes(' ' + term)) score += 10;
@@ -139,6 +172,7 @@
         hits++;
       }
       if (hits === terms.length) score += 100;
+      if (/^20[0-9]{2}$/.test(phrase) && item.url === '/news/' + phrase + '/') score += 500;
       if (title === phrase) score += 1000;
       else if ((' ' + title).includes(' ' + phrase)) score += 50;
       return {item,score,hits};
@@ -277,7 +311,7 @@
       }
       popover.hidden = false;
       input.setAttribute('aria-expanded','true');
-      if (!storiesReady) {
+      if (!storiesReady || !archiveReady) {
         results.innerHTML = '<p role="status">Searching stories…</p>';
         await loadStories();
         // Ignore a superseded query, a cleared input or a dismissed menu.
@@ -290,8 +324,8 @@
         ...matches.filter(item => item !== direct)] : matches;
       const fallback = '<a href="/news/"><span>Story search unavailable</span><strong>Browse the news archive</strong></a>';
       results.innerHTML = list.slice(0,7).map(item => `<a role="option" href="${esc(item.url)}"><span>${esc(resultLabel(item))}</span><strong>${esc(item.title)}</strong></a>`).join('')
-        + (!storiesReady ? fallback : !list.length ? '<p>No exact match. Try “Skyway,” “events” or “food.”</p>' : '');
-      if (submit && storiesReady && list.length) location.href = list[0].url;
+        + (!storiesReady || !archiveReady ? fallback : !list.length ? '<p>No exact match. Try “Skyway,” “events” or “food.”</p>' : '');
+      if (submit && storiesReady && archiveReady && list.length) location.href = list[0].url;
     }
 
     suggestions?.addEventListener('click', event => {
@@ -352,5 +386,5 @@
     }
   }
 
-  window.BurlingtonSearch = { install, ranked, index, loadStories, intentHref, HOME_PROMPTS, DRAWER_PROMPTS, INNER_PLACEHOLDER, MIN_CHARS };
+  window.BurlingtonSearch = { install, ranked, index, loadStories, loadEditions, intentHref, HOME_PROMPTS, DRAWER_PROMPTS, INNER_PLACEHOLDER, MIN_CHARS };
 })();
