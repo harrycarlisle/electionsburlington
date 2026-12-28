@@ -15,12 +15,12 @@
   <link rel="stylesheet" href="/site-header.css?v=20260831design1" data-style="site-header">
   <link rel="stylesheet" href="/desktop-system.css?v=20260826ta" data-style="desktop-system">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
-  <link rel="stylesheet" href="/traffic-map.css?v=20261227c">
+  <link rel="stylesheet" href="/traffic-map.css?v=20261227d">
   <script src="/theme-boot.js?v=20260826ta"></script>
   <script src="/site-search.js?v=20260826ds" defer></script>
   <script src="/site-extra.js?v=20261227c" defer></script>
   <script id="mapLibrary" async src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-  <script type="module" src="/skyway-traffic.js?v=20261227c"></script>
+  <script type="module" src="/skyway-traffic.js?v=20261227d"></script>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -40,7 +40,10 @@
     <div class="trip-grid">
       <section aria-label="Highway camera" class="viewer">
         <label for="cameraChoice">Camera location</label>
-        <select id="cameraChoice" disabled><option>Loading locations…</option></select>
+        <div class="location-select">
+          <span aria-hidden="true" id="locationText">Loading locations…</span>
+          <select id="cameraChoice" disabled><option>Loading locations…</option></select>
+        </div>
         <div class="road-shot" id="roadShot">
           <p>Checking camera availability…</p>
         </div>
@@ -51,7 +54,7 @@
         </div>
         <div class="image-info"><span id="fetchStatus" role="status"></span>
         <button type="button" id="refreshCam" disabled>Refresh</button></div>
-        <a class="full-cam" id="large" href="https://511on.ca/" target="_blank" rel="noopener">Open Ontario 511 ↗</a>
+        <a class="full-cam" id="large" href="https://511on.ca/" target="_blank" rel="noopener">Open Ontario 511</a>
       </section>
       <section class="trip-geography" aria-label="Route and cameras">
         <h2 id="mapHeading">Route from Burlington</h2>
@@ -60,7 +63,7 @@
         <p class="map-credit">Map © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> and <a href="https://carto.com/attributions">CARTO</a>. Images © King’s Printer for Ontario.</p>
       </section>
     </div>
-    <p class="route-disclaimer">For current closures and delays, check <a href="https://511on.ca/">Ontario 511 ↗</a>.</p>
+    <p class="route-disclaimer">For current closures and delays, check <a href="https://511on.ca/">Ontario 511</a>.</p>
     <noscript>Turn on JavaScript to change cameras, or visit <a href="https://511on.ca/">Ontario 511</a>.</noscript>
   </main>
 </body>

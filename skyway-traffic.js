@@ -92,14 +92,14 @@ function loadPhoto(again = false) {
   state.textContent = again ? 'Refreshing…' : 'Getting image…';
   if (!again) message('Loading camera…');
   el('large').href = cameraURL(cam);
-  el('large').textContent = 'Open full image ↗';
+  el('large').textContent = 'Open full image';
   const fail = () => {
     if (serial !== request) return;
     ++request;
     clearTimeout(deadline);
     message('Camera unavailable. Try another location or refresh this view.');
     state.textContent = 'Image unavailable';
-    el('large').textContent = 'Check Ontario 511 ↗';
+    el('large').textContent = 'Check Ontario 511';
     el('large').href = 'https://511on.ca/';
   };
   img.onerror = () => {
@@ -125,6 +125,7 @@ function choose(i,update=true) {
   if (!cameras.length) return;
   index = (i + cameras.length) % cameras.length;
   choice.selectedIndex = index;
+  el('locationText').textContent = choice.options[index].textContent.replace('Fort Erie', 'Fort\u00a0Erie').replace('-bound', '\u2011bound');
   el('position').textContent = (index+1)+' of '+cameras.length;
   if (update) {
     const url = new URL(location.href);
@@ -158,6 +159,7 @@ function render(preferred,keepSkyway=false) {
     ++request;
     clearTimeout(deadline);
     choice.add(new Option('No cameras available'));
+    el('locationText').textContent = 'No cameras available';
     el('position').textContent = '';
     el('fetchStatus').textContent = '';
     message('Cameras are unavailable for this route. Choose another route or use Ontario 511.');

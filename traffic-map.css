@@ -13,7 +13,16 @@ html[data-theme=dark] #main.traffic-page{--bg:#142330;--sub:#bdcdd9;--hot:#9dd1f
 #main.traffic-page .trip-grid{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:28px}
 #main.traffic-page .trip-grid>section{margin:0;padding:0;min-width:0}
 #main.traffic-page :is(label,h2){display:block;font:700 16px/1.28 Arial,sans-serif;color:inherit;letter-spacing:0;margin:0}
-#main.traffic-page #cameraChoice{width:100%;margin:9px 0 14px}
+/* Let long camera names wrap while keeping the phone's native picker. */
+#main.traffic-page .location-select{position:relative;margin:9px 0 14px}
+#main.traffic-page #locationText{display:none}
+#main.traffic-page #cameraChoice{width:100%;margin:0}
+@media(max-width:960px){
+ #main.traffic-page #locationText{display:flex;align-items:center;min-height:44px;box-sizing:border-box;padding:10px 36px 10px 13px;border:1px solid var(--rule);border-radius:9px;font:600 16px/1.3 Arial,sans-serif;overflow-wrap:anywhere}
+ #main.traffic-page #locationText::after{content:"";position:absolute;right:15px;top:calc(50% - 6px);width:7px;height:7px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg)}
+ #main.traffic-page .location-select:focus-within{outline:3px solid #ea632b;outline-offset:3px;border-radius:9px}
+ #main.traffic-page #cameraChoice{position:absolute;inset:0;height:100%;opacity:0}
+}
 #main.traffic-page .road-shot{display:grid;place-items:center;background:#101d2c;overflow:hidden;border-radius:10px;aspect-ratio:16/9;touch-action:pan-y pinch-zoom;color:white}
 #main.traffic-page .road-shot img{display:block;width:100%;height:100%;max-height:100%;object-fit:contain;min-height:0}
 #main.traffic-page .road-shot p{max-width:34ch;padding:12px;text-align:center;color:#fff;margin:auto;font-size:15px}
