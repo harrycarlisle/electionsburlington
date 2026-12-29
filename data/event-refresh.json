@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29T08:33:26-05:00",
+  "updated": "2026-12-29T13:54:18-05:00",
   "sources": {
     "budget": {
       "ok": true,
@@ -8,7 +8,7 @@
     },
     "bpl": {
       "ok": true,
-      "count": 335,
+      "count": 330,
       "cancellationsSeen": 0
     },
     "downtown": {
@@ -18,7 +18,7 @@
     },
     "skating": {
       "ok": true,
-      "count": 10,
+      "count": 9,
       "cancellationsSeen": 0
     },
     "lights": {
@@ -44,9 +44,9 @@
       "reason": "Conflicting BIA and performing arts centre dates. Confirm before listing."
     }
   ],
-  "expired": 2,
+  "expired": 6,
   "merged": 0,
-  "added": 16,
+  "added": 0,
   "cancelled": 0,
-  "active": 359
+  "active": 353
 }
