@@ -212,3 +212,8 @@ html[data-theme=dark] .weekend-page .event-warning {color:#ffbf80}
   .weekend-hero-copy {position:static;padding:18px;margin-top:auto}
   .weekend-hero {display:flex;flex-direction:column}
 }
+
+.weekend-events-grid .branch-links {margin-top:10px}
+.weekend-events-grid .branch-links a {display:flex;align-items:center;justify-content:space-between;min-height:44px;border-top:1px solid var(--line);font:650 15px/1.35 var(--sans);color:inherit;text-decoration:none}
+.weekend-events-grid .branch-links a:is(:hover,:focus-visible) {text-decoration:underline}
+.weekend-events-grid .branch-links a span {font-size:21px}

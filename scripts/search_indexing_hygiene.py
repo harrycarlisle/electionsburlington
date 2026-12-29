@@ -446,7 +446,7 @@ def story_records(hints: dict[str, str]) -> list[dict]:
 
 
 def build_site_search(stories: list[dict]) -> None:
-    """Index the same canonical stories as the sitemap, including labelled fiction.
+    """Index the same canonical stories as the sitemap, including short stories.
 
     Run with --site-search-only to refresh this file without rewriting any pages.
     Editorial synonyms in data/search-keywords.json are optional per slug.
@@ -462,7 +462,7 @@ def build_site_search(stories: list[dict]) -> None:
         kicker = re.search(r"""<[^>]+class=["'][^"']*\barticle-kicker\b[^"']*["'][^>]*>(.*?)</""", doc, re.I | re.S)
         section = (strip_tags(kicker.group(1)) if kicker else "") or item.get("label") or "News"
         if row["type"] == "ShortStory":
-            section = "Sports fiction" if section.lower() == "sports fiction" else "Fiction"
+            section = "Short story"
         elif section.lower().startswith("breaking"):
             section = "News"
         keywords = " ".join([synonyms.get(slug, ""), slug, *(item.get("subjects") or []), story_description(doc)])

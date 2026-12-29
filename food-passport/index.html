@@ -19,7 +19,7 @@
   <link rel="stylesheet" href="/site-bundle.css?v=20260824z4">
   <link rel="stylesheet" href="/site-shell.css?v=20260824z5">
   <link rel="stylesheet" href="/food-passport.css?v=20260826fp">
-  <link rel="stylesheet" href="/desktop-system.css?v=20260826ds" data-style="desktop-system"><script src="/theme-boot.js?v=20260826ds"></script><script src="/site-extra.js?v=20260826fp" defer></script>
+  <link rel="stylesheet" href="/desktop-system.css?v=20260826ds" data-style="desktop-system"><script src="/theme-boot.js?v=20260826ds"></script><script src="/site-extra.js?v=20261229p1" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Burlington food passport","url":"https://burlingtonnews.ca/food-passport/","numberOfItems":5,"itemListElement":[{"@type":"ListItem","position":1,"name":"Corn Beef Hut","url":"https://burlingtonnews.ca/food-passport/#corn-beef-hut"},{"@type":"ListItem","position":2,"name":"Son of a Peach","url":"https://burlingtonnews.ca/food-passport/#son-of-a-peach"},{"@type":"ListItem","position":3,"name":"D Hot Shoppe","url":"https://burlingtonnews.ca/food-passport/#d-hot-shoppe"},{"@type":"ListItem","position":4,"name":"JC's Hot Bagels","url":"https://burlingtonnews.ca/food-passport/#jcs-hot-bagels"},{"@type":"ListItem","position":5,"name":"Bahn Thai","url":"https://burlingtonnews.ca/food-passport/#bahn-thai"}]}</script>
 </head>
 <body class="food-passport-page">
@@ -27,17 +27,16 @@
 <header class="header"><div class="wrap header-inner"><a class="brand" href="/">Burlington News</a><button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="mainNav">Menu</button><nav class="nav" id="mainNav" aria-label="Primary"></nav></div></header>
 <main id="main" class="food-shell">
   <span class="food-kicker">Burlington food passport</span>
-  <h1>Five local meals to start with.</h1>
-  <p class="food-deck">Try five Burlington spots worth knowing. Mark the ones you’ve been to as you go.</p>
+  <h1>Five local meals to try</h1>
+  <p class="food-deck">Mark the places you’ve tried. Your progress stays on this device.</p>
 
   <div class="food-progress">
-    <h2>Your food passport</h2>
-    <strong id="foodCount">0 of 5 tried</strong>
+    <h2>Your progress</h2>
+    <strong id="foodCount" aria-live="polite" aria-atomic="true">0 of 5 tried</strong>
   </div>
   <div class="food-track" id="foodTrack" role="navigation" aria-label="Passport progress"></div>
 
-  <section class="food-five" aria-label="The five">
-    <h2>The five</h2>
+  <nav class="food-five" aria-label="Jump to a restaurant">
     <ol>
       <li><a href="#corn-beef-hut">1. Corn Beef Hut</a> <span>— Sandwiches</span></li>
       <li><a href="#son-of-a-peach">2. Son of a Peach</a> <span>— Pizza</span></li>
@@ -45,11 +44,11 @@
       <li><a href="#jcs-hot-bagels">4. JC’s Hot Bagels</a> <span>— Breakfast</span></li>
       <li><a href="#bahn-thai">5. Bahn Thai</a> <span>— Thai</span></li>
     </ol>
-  </section>
+  </nav>
 
   <figure class="food-map">
-    <img src="/assets/food/passport-map.svg" alt="Orientation map of the five Food Passport spots, from downtown Burlington toward Fairview." width="720" height="280">
-    <figcaption>Where these five sit. Downtown left, Fairview right. Not a driving map.</figcaption>
+    <img src="/assets/food/passport-map.svg" alt="The five restaurants from downtown Burlington to Fairview Street." width="720" height="280" style="display:block;width:100%;height:auto">
+    <figcaption>Downtown Burlington on the left, Fairview Street on the right.</figcaption>
   </figure>
 
   <article class="food-card" id="corn-beef-hut" data-food="corn-beef-hut">
@@ -62,12 +61,11 @@
     </figure>
     <div class="food-meta">
       <span>476 Brant Street</span>
-      <span>Hours on the official site</span>
       <span>Bánh mì from $6.99 · corned beef from $10.65</span>
       <span>Downtown lots and street parking</span>
     </div>
     <div class="food-actions">
-      <a href="https://banhmicornedbeef.com/menu/" rel="noopener">Official menu</a>
+      <a href="https://banhmicornedbeef.com/menu/" rel="noopener">Corn Beef Hut menu</a>
       <button type="button" data-food="corn-beef-hut">Mark tried</button>
     </div>
   </article>
@@ -82,12 +80,10 @@
     </figure>
     <div class="food-meta">
       <span>2049 Pine Street, unit 62</span>
-      <span>Hours on the official site</span>
-      <span>See menu</span>
       <span>Plaza lot on Pine Street</span>
     </div>
     <div class="food-actions">
-      <a href="https://www.heypeachy.com/" rel="noopener">Official menu</a>
+      <a href="https://www.heypeachy.com/" rel="noopener" aria-label="Restaurant website for Son of a Peach">Restaurant website</a>
       <button type="button" data-food="son-of-a-peach">Mark tried</button>
     </div>
   </article>
@@ -103,11 +99,10 @@
     <div class="food-meta">
       <span>4155 Fairview Street</span>
       <span>Mon–Wed 11 a.m.–7 p.m. · Thu–Sun 11 a.m.–8 p.m.</span>
-      <span>See menu</span>
       <span>Plaza lot on Fairview</span>
     </div>
     <div class="food-actions">
-      <a href="https://www.dhotshoppe.ca/" rel="noopener">Official menu</a>
+      <a href="https://www.dhotshoppe.ca/" rel="noopener" aria-label="Restaurant website for D Hot Shoppe">Restaurant website</a>
       <button type="button" data-food="d-hot-shoppe">Mark tried</button>
     </div>
   </article>
@@ -123,11 +118,10 @@
     <div class="food-meta">
       <span>3011 New Street</span>
       <span>Every day, 7 a.m. to 3 p.m.</span>
-      <span>See menu</span>
       <span>Lot and street parking on New Street</span>
     </div>
     <div class="food-actions">
-      <a href="https://jcshotbagels.com/" rel="noopener">Official menu</a>
+      <a href="https://jcshotbagels.com/" rel="noopener" aria-label="Restaurant website for JC’s Hot Bagels">Restaurant website</a>
       <button type="button" data-food="jcs-hot-bagels">Mark tried</button>
     </div>
   </article>
@@ -143,19 +137,15 @@
     <div class="food-meta">
       <span>4490 Fairview Street</span>
       <span>Lunch specials 11 a.m.–2:30 p.m. weekdays</span>
-      <span>See menu</span>
       <span>Plaza lot on Fairview</span>
     </div>
     <div class="food-actions">
-      <a href="https://www.bahnthaigroup.com/" rel="noopener">Official menu</a>
+      <a href="https://www.bahnthaigroup.com/" rel="noopener" aria-label="Restaurant website for Bahn Thai">Restaurant website</a>
       <button type="button" data-food="bahn-thai">Mark tried</button>
     </div>
   </article>
 
-  <details class="food-about">
-    <summary>About this list</summary>
-    <p>A starting set of five Burlington meals, not a ranking. Hours and prices can change. Official menus were checked Aug. 26, 2026. Progress stays on this device.</p>
-  </details>
+  <p class="food-about">We last checked menus on Aug. 26, 2026. Confirm hours and prices before you go.</p>
 </main>
 <script>
 const spots=['corn-beef-hut','son-of-a-peach','d-hot-shoppe','jcs-hot-bagels','bahn-thai'];
@@ -176,23 +166,34 @@ function paint(){
   const done=spots.filter(id=>(state[id]||{}).done).length;
   count.textContent=`${done} of ${spots.length} tried`;
   const next=spots.find(id=>!(state[id]||{}).done);
-  track.innerHTML=spots.map((id,i)=>{
+  track.replaceChildren(...spots.map((id,i)=>{
     const rec=state[id]||{};
-    const cls=rec.done?'is-done':(id===next?'is-next':'');
-    return `<button type="button" class="${cls}" data-jump="${id}" aria-label="Place ${i+1}">${i+1}</button>`;
-  }).join('');
+    const name=document.getElementById(id).querySelector('h2').textContent;
+    const button=document.createElement('button');
+    button.type='button';
+    button.className=rec.done?'is-done':(id===next?'is-next':'');
+    button.dataset.jump=id;
+    button.textContent=i+1;
+    button.setAttribute('aria-label',`${i+1}. ${name}, ${rec.done?'tried':'not tried'}`);
+    return button;
+  }));
   document.querySelectorAll('.food-card').forEach(card=>{
     const rec=state[card.dataset.food]||{};
     const button=card.querySelector('button[data-food]');
     if(!button)return;
     button.classList.toggle('is-done',Boolean(rec.done));
     button.textContent=rec.done?'Tried ✓':'Mark tried';
+    button.setAttribute('aria-label',`${button.textContent} — ${card.querySelector('h2').textContent}`);
+    button.setAttribute('aria-pressed',String(Boolean(rec.done)));
   });
 }
 document.addEventListener('click',e=>{
   const jump=e.target.closest('[data-jump]');
   if(jump){
-    document.getElementById(jump.dataset.jump)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
+    const card=document.getElementById(jump.dataset.jump);
+    card.tabIndex=-1;
+    card.focus({preventScroll:true});
+    card.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});
     return;
   }
   const food=e.target.closest('button[data-food]');

@@ -257,9 +257,13 @@ Promise.all(['cameras','surface','routes'].map(read)).then(([doc,data,geometry])
   const bridge=skyway || ['10','12'].includes(cam);
   render(cam || (bridge ? (east()?12:10) : null),bridge);
 });
-function refresh(){
-  if (!document.hidden) {
-    loadPhoto(true);
+async function refresh(){
+  if (document.hidden) return;
+  loadPhoto(true);
+  status();
+  const latest = await read('surface');
+  if (latest && (!surface || Date.parse(latest.generatedAt) >= Date.parse(surface.generatedAt))) {
+    surface = latest;
     status();
   }
 }

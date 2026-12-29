@@ -99,7 +99,7 @@
     // scripts/render_live_homepage.py. Only genuinely live utility rails refresh
     // in the browser after first paint.
     loadScript('/mobile-top-panel.js?v=20260828fresh4');
-    loadScript('/local-now.js?v=20261227sync', { module: true });
+    loadScript('/local-now.js?v=20261229p1', { module: true });
     loadScript('/breaking-now.js?v=20261227p1');
   };
 

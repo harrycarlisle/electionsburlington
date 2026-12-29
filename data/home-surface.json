@@ -423,12 +423,12 @@
       "url": "stories/flight-risk-burlington-ultimate/",
       "image": "assets/reporting/flight-risk.webp",
       "alt": "Illustration of a player in a black and purple No. 6 jersey reaching for a white disc above two folding chairs.",
-      "label": "Sports fiction",
+      "label": "Short story",
       "headline": "How Flight Risk won a title from out of bounds",
       "deck": "Twice in eight weeks, Carlisle chased a disc over the sideline with Flight Risk tied 14–14.",
       "id": "flight-risk-burlington-ultimate",
       "topic": "sports",
-      "kind": "fiction",
+      "kind": "short-story",
       "publishedAt": "2026-08-28T17:52:00-04:00"
     },
     {

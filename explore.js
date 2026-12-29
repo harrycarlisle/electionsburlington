@@ -1,5 +1,5 @@
 import {dateKey,shiftKey,dayLabel,dateRange,available,inRange,selectEvents,detailLink,
-  checkedOn,requiresCheck,loadExplore} from './lib/explore-calendar.js';
+  checkedOn,requiresCheck,loadExplore,listingTitle} from './lib/explore-calendar.js?v=20261229p1';
 
 (() => {
   const qs = selector => document.querySelector(selector);
@@ -54,6 +54,8 @@ import {dateKey,shiftKey,dayLabel,dateRange,available,inRange,selectEvents,detai
     qs('#myTab').classList.toggle('is-active', !upcoming);
     qs('#upcomingTab').setAttribute('aria-selected', String(upcoming));
     qs('#myTab').setAttribute('aria-selected', String(!upcoming));
+    qs('#upcomingTab').tabIndex = upcoming ? 0 : -1;
+    qs('#myTab').tabIndex = upcoming ? -1 : 0;
     qs('#upcomingPanel').hidden = !upcoming;
     qs('#myPanel').hidden = upcoming;
     if (!upcoming) paintSavedEvents();
@@ -62,6 +64,19 @@ import {dateKey,shiftKey,dayLabel,dateRange,available,inRange,selectEvents,detai
   const params = new URLSearchParams(location.search);
   const query = qs('#eventQuery'), free = qs('#eventFree'), family = qs('#eventFamily'), view = qs('#calendarView');
   const category = qs('#eventCategory');
+  const filterToggle = qs('#filterToggle'), filters = qs('#eventFilters');
+  function toggleFilters(show) {
+    filters.hidden = !show;
+    filterToggle.setAttribute('aria-expanded',String(show));
+  }
+  function resetFilters() {
+    category.value = '';
+    family.checked = free.checked = false;
+  }
+  function updateSavedCount() {
+    const count = events.filter(event => savedEvents.has(event.id) && available(event)).length;
+    qs('#savedCount').textContent = count ? ' ('+count+')' : '';
+  }
   const choices = [...view.options].map(option => option.value).filter(mode => mode !== 'picked');
   const defaultMode = params.has('category') || params.has('q') || params.has('free') || params.has('family') ? 'all' : 'next-7';
   let calendarMode = choices.includes(params.get('view')) ? params.get('view') : defaultMode;
@@ -105,16 +120,17 @@ import {dateKey,shiftKey,dayLabel,dateRange,available,inRange,selectEvents,detai
   }
 
   function eventCard(event) {
+    const title = listingTitle(event);
     const photo = event.image ? imageMarkup(event,'event-visual') : '';
-    const labels = [event.isFree === true && 'Free',event.familyFriendly === true && 'Family-friendly'].filter(Boolean);
+    const labels = [event.isFree === true && !/\bfree\b/i.test(title) && 'Free',event.familyFriendly === true && 'Family‑friendly'].filter(Boolean);
     const place = event.venue || event.location;
+    const showVenue = !title.toLowerCase().includes(place.toLowerCase());
     const nearby = event.city && event.city !== 'Burlington' && !place.includes(event.city) ? ' · '+event.city : '';
     return `<article class="event-card"><button class="event-open" type="button" data-event="${esc(event.id)}" aria-haspopup="dialog">
       <span class="event-copy">
         <time class="event-meta" datetime="${esc(event.start)}">${esc(event.dateLabel)}</time>
-        <strong>${esc(event.title)}</strong>
-        <span class="event-place">${esc(place+nearby)}</span>
-        ${labels.length ? `<span class="event-tags">${labels.join(' · ')}</span>` : ''}
+        <strong>${esc(title)}</strong>
+        <span class="event-place">${esc([showVenue && place, nearby && event.city, ...labels].filter(Boolean).join(' · '))}</span>
         ${requiresCheck(event) ? '<span class="event-check">Confirm with organizer</span>' : ''}
       </span>
       ${photo}<span class="event-arrow" aria-hidden="true">›</span>
@@ -133,6 +149,11 @@ import {dateKey,shiftKey,dayLabel,dateRange,available,inRange,selectEvents,detai
     const matches = candidates.filter(event => inRange(event,range));
     const list = matches.slice(0,limit);
     paintWeek(candidates,today);
+    const active = [category.value,free.checked,family.checked].filter(Boolean).length;
+    filterToggle.querySelector('span').textContent = active ? 'Filters ('+active+')' : 'Filters';
+    filterToggle.classList.toggle('has-filters',Boolean(active));
+    qs('#clearFilters').disabled = !active;
+    updateSavedCount();
     const count = matches.length;
     qs('#eventCount').textContent = failed ? 'Listings unavailable' : `${count} ${count === 1 ? 'event' : 'events'}`;
     qs('#eventGrid').innerHTML = list.map(eventCard).join('');
@@ -142,7 +163,7 @@ import {dateKey,shiftKey,dayLabel,dateRange,available,inRange,selectEvents,detai
     qs('#resetEvents').hidden = !all.length;
     qs('#resetEvents').textContent = candidates.length ? 'Search all dates' : 'Clear filters and see all dates';
     qs('#showAllEvents').hidden = count <= limit;
-    qs('#showAllEvents').textContent = `Show more events (${count-list.length} left)`;
+    qs('#showAllEvents').textContent = `Show more (${count-list.length} left)`;
   }
 
   function openEvent(id, { updateUrl = true } = {}) {
@@ -155,7 +176,7 @@ import {dateKey,shiftKey,dayLabel,dateRange,available,inRange,selectEvents,detai
     dialogContent.innerHTML = `${event.image ? imageMarkup(event,'dialog-visual') : ''}
       <div class="dialog-body">
         <h2 id="eventTitle">${esc(event.title)}</h2>
-        <div class="dialog-meta">${esc(event.dateLabel)} · Burlington time</div>
+        <div class="dialog-meta">${esc(event.dateLabel)}</div>
         <a class="dialog-map-link" href="${esc(mapsSearchUrl(address))}" target="_blank" rel="noopener">${esc(address)}</a>
         ${requiresCheck(event) ? '<p class="event-check">Confirm the date and time with the organizer before heading out.</p>' : ''}
         ${event.details || event.summary ? `<p>${esc(event.details || event.summary)}</p>` : ''}
@@ -167,7 +188,7 @@ import {dateKey,shiftKey,dayLabel,dateRange,available,inRange,selectEvents,detai
         <div class="dialog-actions">
           <a href="${esc(event.source)}" target="_blank" rel="noopener">Official listing</a>
           <a class="dialog-map-action" href="${esc(mapsSearchUrl(address))}" target="_blank" rel="noopener">Directions</a>
-          <button type="button" id="dialogSave" data-id="${esc(id)}">${saved ? 'Saved ✓' : 'Save event'}</button>
+          <button type="button" id="dialogSave" aria-pressed="${saved}" data-id="${esc(id)}">${saved ? 'Saved ✓' : 'Save event'}</button>
         </div>
         <p class="publication-credit">${esc(event.sourceName || 'Organizer')}${checked ? ' · Checked '+esc(checked) : ''}</p>
         ${link ? `<a class="dialog-map-link" href="${esc(link)}">Read the event guide</a>` : ''}
@@ -183,11 +204,15 @@ import {dateKey,shiftKey,dayLabel,dateRange,available,inRange,selectEvents,detai
     qs('#dialogSave')?.addEventListener('click', () => {
       if (savedEvents.has(id)) savedEvents.delete(id); else savedEvents.add(id);
       writeSet(storage.events, savedEvents);
+      qs('#dialogSave').setAttribute('aria-pressed',String(savedEvents.has(id)));
+      updateSavedCount();
+      if (!qs('#myPanel').hidden) paintSavedEvents();
       qs('#dialogSave').textContent = savedEvents.has(id) ? 'Saved ✓' : 'Save event';
     });
   }
 
   function paintSavedEvents() {
+    updateSavedCount();
     const list = selectEvents(events).filter(event => savedEvents.has(event.id));
     qs('#savedEvents').innerHTML = list.length ? list.map(event => `<div class="saved-event"><time>${esc(event.dateLabel.split('·')[0])}</time><button type="button" class="saved-title" data-event="${esc(event.id)}">${esc(event.title)}</button><button type="button" class="icon-action" data-remove-event="${esc(event.id)}" aria-label="Remove ${esc(event.title)}">${CLOSE_SVG}</button></div>`).join('') : '<p class="empty-note">Save an event and it will appear here.</p>';
   }
@@ -238,12 +263,21 @@ import {dateKey,shiftKey,dayLabel,dateRange,available,inRange,selectEvents,detai
       tab.click();
       tab.focus();
     });
+    filterToggle.addEventListener('click', () => toggleFilters(filters.hidden));
+    filters.addEventListener('keydown', event => {
+      if (event.key === 'Escape') { toggleFilters(false); filterToggle.focus(); }
+    });
+    qs('#clearFilters').addEventListener('click', () => {
+      resetFilters();
+      setCalendarMode(calendarMode);
+      filterToggle.focus();
+    });
     view.addEventListener('change', () => setCalendarMode(view.value));
     for (const control of [query,free,family,category]) control.addEventListener('input', () => setCalendarMode(calendarMode));
     qs('#resetEvents').addEventListener('click', () => {
       if (!selectEvents(events,{query:query.value,free:free.checked,family:family.checked,category:category.value}).length) {
-        query.value = category.value = '';
-        family.checked = free.checked = false;
+        query.value = '';
+        resetFilters();
       }
       setCalendarMode('all');
     });
@@ -332,6 +366,7 @@ import {dateKey,shiftKey,dayLabel,dateRange,available,inRange,selectEvents,detai
     for (const label of categories) category.add(new Option(label,label));
     if (categories.includes(params.get('category'))) category.value = params.get('category');
     category.hidden = categories.length < 2;
+    if (category.value || free.checked || family.checked) toggleFilters(true);
     if (data?.boredIdeas) window.BurlingtonIdeas?.mountExplore(qs('#boredIdea'), qs('#pickAnother'), data.boredIdeas).catch(() => {});
     paintEvents();
     const requested = params.get('event') || (location.hash.startsWith('#event-') ? location.hash.slice(7) : '');

@@ -446,7 +446,7 @@
 
   function normalizeArticleMeta() {
     const description = document.querySelector('meta[name="description"]')?.content || '';
-    const title = document.querySelector('meta[property="article:section"][content="Sports fiction"]') ? document.querySelector('meta[property="og:title"]').content : document.querySelector('.article-head h1')?.textContent?.trim() || document.title.replace(/\s*\|\s*Burlington News.*/, '');
+    const title = document.querySelector('meta[property="article:section"][content="Short story"]') ? document.querySelector('meta[property="og:title"]').content : document.querySelector('.article-head h1')?.textContent?.trim() || document.title.replace(/\s*\|\s*Burlington News.*/, '');
     const hero = document.querySelector('.article-hero img');
     const image = hero?.src || 'https://burlingtonnews.ca/assets/editorial/home-share.webp';
     const canonical = document.querySelector('link[rel="canonical"]');

@@ -1,5 +1,5 @@
 import {dateKey,weekendDays,available,inRange,selectEvents,detailLink,
-  checkedOn,requiresCheck,loadExplore} from './lib/explore-calendar.js';
+  checkedOn,requiresCheck,loadExplore,listingTitle} from './lib/explore-calendar.js?v=20261229p1';
 
 (() => {
   'use strict';
@@ -193,14 +193,26 @@ import {dateKey,weekendDays,available,inRange,selectEvents,detailLink,
     $('#routeMap').href = mapsUrl(stops);
   }
 
-  function eventCard(event) {
+  function eventCard(group) {
+    const [event] = group;
+    const title = listingTitle(event);
     const label = [event.category,event.isFree === true && 'Free',event.familyFriendly === true && 'Family-friendly'].filter(Boolean).join(' · ');
+    if (group.length > 1) {
+      const branches = group.map(row => `<a href="${escapeHtml(eventDeepLink(row))}" data-event-id="${escapeHtml(row.id)}" aria-haspopup="dialog">${escapeHtml(row.venue || row.location)} <span aria-hidden="true">›</span></a>`).join('');
+      return `<article class="visual-card"><div>
+        <small>${escapeHtml(label)}</small>
+        <h3>${escapeHtml(title)}</h3>
+        <p>${escapeHtml(event.dateLabel)}</p>
+        ${requiresCheck(event) ? '<p class="event-warning">Confirm with organizer</p>' : ''}
+        <div class="branch-links">${branches}</div>
+      </div></article>`;
+    }
     return `
       <a class="visual-card" href="${escapeHtml(eventDeepLink(event))}" data-event-id="${escapeHtml(event.id)}" aria-haspopup="dialog">
         ${event.image ? `<img src="${escapeHtml(imagePath(event.image))}" alt="${escapeHtml(event.imageAlt || '')}" loading="lazy" width="800" height="500">` : ''}
         <div>
           <small>${escapeHtml(label)}</small>
-          <h3>${escapeHtml(event.title)}</h3>
+          <h3>${escapeHtml(title)}</h3>
           <p>${escapeHtml(event.dateLabel)}</p>
           <p class="visual-card-place">${escapeHtml(event.venue || event.location)}</p>
           ${requiresCheck(event) ? '<p class="event-warning">Confirm with organizer</p>' : ''}
@@ -220,8 +232,17 @@ import {dateKey,weekendDays,available,inRange,selectEvents,detailLink,
       .filter(event => days.some(day => isLiveOn(event, day, today)))
       .sort((a, b) => new Date(a.start) - new Date(b.start) || eventScore(b) - eventScore(a));
     const host = $('#weekendEvents');
+    // Simultaneous library sessions share a heading, but each branch
+    // keeps its own details, registration link and deep link.
+    const groups = new Map();
+    for (const row of rows) {
+      const key = row.feed === 'bpl' ? JSON.stringify([row.title,row.start,row.end,
+        row.isFree,row.familyFriendly,row.age,requiresCheck(row)]) : row.id;
+      if (!groups.has(key)) groups.set(key,[]);
+      groups.get(key).push(row);
+    }
     host.innerHTML = rows.length
-      ? rows.map(eventCard).join('')
+      ? Array.from(groups.values(),eventCard).join('')
       : emptyWeekend();
     $('#weekendDateRange').textContent = days.length > 1
       ? `${dayLabel(days[0], true)} to ${dayLabel(days[days.length - 1], true)}`

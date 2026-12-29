@@ -85,7 +85,7 @@
     if (isArticle()) ensureStyle('/article-modern.css?v=20261227p4', 'article-modern');
     if (isElectionGuide()) ensureStyle('/elections-guide.css?v=20260826f', 'elections-guide');
     ensureStyle('/type-system.css?v=20260826a', 'type-system');
-    ensureStyle('/site-header.css?v=20261227b', 'site-header');
+    ensureStyle('/site-header.css?v=20261229p1', 'site-header');
     ensureStyle('/desktop-system.css?v=20260826hu', 'desktop-system');
   }
 
@@ -93,28 +93,15 @@
     document.querySelector('.publication-utility')?.remove();
     const label = document.querySelector('h1')?.previousElementSibling;
     if (label?.matches('.news-kicker,.page-kicker,.weekend-kicker,.feedback-kicker,.food-kicker,.authority-kicker,.article-kicker,.kicker') &&
-        !label.querySelector('a,button,time') && !/fiction|opinion|sponsored|election|advertis/i.test(label.textContent)) label.hidden = true;
+        !label.querySelector('a,button,time') && !/short story|opinion|sponsored|election|advertis/i.test(label.textContent)) label.hidden = true;
   }
 
   const BRAND_ICON = '/assets/brand/favicon-32x32.png?v=20260830logo1';
   const BRAND_TOUCH = '/assets/brand/apple-touch-icon.png?v=20260830logo1';
   const BRAND_MARK = '/assets/optimized/bn-logo-transparent.webp';
-  const MOBILE_HEADER = matchMedia('(max-width:720px)');
 
   function brandMarkup() {
     return `<img class="news-brand-logo" src="${BRAND_MARK}" alt="">`;
-  }
-
-  function syncBrandHomeLink(brand) {
-    if (MOBILE_HEADER.matches) {
-      brand.removeAttribute('href');
-      brand.setAttribute('aria-label', 'Burlington News');
-      brand.setAttribute('tabindex', '-1');
-    } else {
-      brand.href = '/';
-      brand.setAttribute('aria-label', 'Burlington News home');
-      brand.removeAttribute('tabindex');
-    }
   }
 
   function ensureHeadLink(rel, href, attrs) {
@@ -135,7 +122,9 @@
       if (brand.querySelector('img.news-brand-logo')?.getAttribute('src') !== BRAND_MARK) {
         brand.innerHTML = brandMarkup();
       }
-      syncBrandHomeLink(brand);
+      brand.setAttribute('href', '/');
+      brand.setAttribute('aria-label', 'Burlington News home');
+      brand.removeAttribute('tabindex');
     });
     ensureHeadLink('icon', BRAND_ICON, { type: 'image/png', sizes: '32x32' });
     ensureHeadLink('icon', '/assets/brand/favicon-16x16.png?v=20260830logo1', { type: 'image/png', sizes: '16x16' });
@@ -150,10 +139,6 @@
     }
     theme.content = '#071b35';
   }
-
-  MOBILE_HEADER.addEventListener?.('change', () => {
-    document.querySelectorAll('.header .brand, .site-header .brand').forEach(syncBrandHomeLink);
-  });
 
   function addSeo() {
     if (isHome()) document.title = 'Burlington News | Local news, events and neighbourhood guides';
@@ -638,7 +623,9 @@
       footer.className = 'site-legal-footer';
       document.body.appendChild(footer);
     }
-    footer.innerHTML = '<div class="site-legal-footer-inner"><div class="footer-news-brand"><span class="news-brand-mark" aria-hidden="true"></span><div><strong>Burlington News</strong><p>Independent news for Burlington, Ontario.</p></div></div><div class="site-footer-columns"><nav aria-label="Explore"><strong>Explore</strong><a href="/news/">News</a><a href="/elections/">Elections</a><a href="/explore/">Explore</a><a href="/traffic/">Traffic</a><a href="/go/">GO</a><a href="/development/">Development</a><a href="/sports/">Sports</a></nav><nav aria-label="About"><strong>About</strong><a href="/about/">About</a><a href="/editorial-standards/">Editorial standards</a><a href="/corrections/">Corrections</a><a href="/methodology.html">Sources</a><a href="/feedback/">Feedback</a><a href="/work-with-us/">Work with us</a></nav></div><p class="preferred-source"><a href="https://www.google.com/preferences/source?q=burlingtonnews.ca">Add Burlington News as a preferred source on Google</a></p></div>';
+    // The legacy bundle respects this marker and leaves the linked wordmark intact.
+    footer.dataset.newsFooter = '3';
+    footer.innerHTML = '<div class="site-legal-footer-inner"><a class="footer-news-brand" href="/" aria-label="Burlington News home"><span class="news-brand-mark" aria-hidden="true"></span><div><strong>Burlington News</strong><p>Independent news for Burlington, Ontario.</p></div></a><div class="site-footer-columns"><nav aria-label="Explore"><strong>Explore</strong><a href="/news/">News</a><a href="/elections/">Elections</a><a href="/explore/">Explore</a><a href="/traffic/">Traffic</a><a href="/go/">GO</a><a href="/development/">Development</a><a href="/sports/">Sports</a></nav><nav aria-label="About"><strong>About</strong><a href="/about/">About</a><a href="/editorial-standards/">Editorial standards</a><a href="/corrections/">Corrections</a><a href="/methodology.html">Sources</a><a href="/feedback/">Feedback</a><a href="/work-with-us/">Work with us</a></nav></div><p class="preferred-source"><a href="https://www.google.com/preferences/source?q=burlingtonnews.ca">Add Burlington News as a preferred source on Google</a></p></div>';
   }
 
   function applyTiming(data) {
@@ -725,7 +712,7 @@
     if (!isHome()) ensureStyles();
     else {
       ensureStyle('/type-system.css?v=20260826a', 'type-system');
-      ensureStyle('/site-header.css?v=20261227b', 'site-header');
+      ensureStyle('/site-header.css?v=20261229p1', 'site-header');
       ensureStyle('/desktop-system.css?v=20260826hu', 'desktop-system');
     }
     ensureScript('/theme-boot.js?v=20260830logo1', 'theme-boot');
@@ -765,7 +752,7 @@
     }
     ensureScript('/weather-alert.js?v=20260826f', 'weather-alert');
     if (isArticle()) {
-      ensureScript('/article-modern.js?v=20261227p5', 'article-modern');
+      ensureScript('/article-modern.js?v=20261229p1', 'article-modern');
       ensureScript('/news/story-actions.js?v=1', 'story-actions');
     }
     setTheme(root.dataset.theme || preferredTheme(), false);

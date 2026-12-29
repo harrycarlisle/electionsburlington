@@ -51,7 +51,7 @@ for (const [query, slug] of [
   ['Nostalgia café', 'nostalgia-games-cafe-closure'],
   ['Shoreacres', 'burlington-road-closures-september-2026']
 ]) assert.equal(search.ranked(query)[0]?.url, '/stories/' + slug + '/', query);
-assert.equal(search.ranked('Flight Risk')[0].section, 'Sports fiction');
+assert.equal(search.ranked('Flight Risk')[0].section, 'Short story');
 assert.equal(search.ranked('PRESTO').length >= 2, true);
 assert.equal(search.ranked('zzzzzzzzzz').length, 0);
 console.log('PASS site search', stories.length, 'canonical stories, title and alias ranking, retries and utility links');

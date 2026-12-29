@@ -33,7 +33,7 @@ def pick_related(current, items, rules):
                 len(fallback) - fallback.index(other) if other in fallback else 0,
                 item['date'], other)
     pool = [slug for slug, r in items.items() if slug != current and slug not in excluded and
-            not r['fiction'] and r['image'] and (slug in fallback or slug in preferred or score(slug)[1])]
+            not r['is_short_story'] and r['image'] and (slug in fallback or slug in preferred or score(slug)[1])]
     return [items[slug] for slug in sorted(pool, key=score, reverse=True)[:3]]
 
 
@@ -63,11 +63,11 @@ def build_navigation(root, existing_schema, replace_schema):
             src = ''
         terms = set(re.findall(r'\w{4,}', row['title'].casefold())) - STOP
         items[slug] = dict(row, file=path, doc=doc, image=src, terms=terms,
-                           fiction=existing_schema(doc).get('@type') == 'ShortStory')
+                           is_short_story=existing_schema(doc).get('@type') == 'ShortStory')
     for slug,row in items.items():
         doc = SOURCE.sub(r'<details class="reporting-links"><summary>\1</summary>\2</details>', row['doc'])
         schema = existing_schema(doc)
-        if schema and not row['fiction']:
+        if schema and not row['is_short_story']:
             sources = [html.unescape(url) for block in DETAILS.findall(doc)
                        for url in re.findall(r"""<a\b[^>]*href=["'](https?://[^"']+)["']""", block)]
             if sources:

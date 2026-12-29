@@ -598,3 +598,15 @@ html body .menu-link:hover,
 html body .menu-link:focus-visible{
   color:#0864c7!important;
 }
+
+/* The brand has the same Home action at every width. Enlarge its hit area
+   without pushing the live card or menu into a second row. */
+html body .header a.brand {position:relative;cursor:pointer}
+html body .header a.brand::after {
+  content:"";position:absolute;top:50%;left:50%;
+  width:44px;height:44px;transform:translate(-50%,-50%)
+}
+html body a.footer-news-brand {color:inherit;text-decoration:none}
+@media(max-width:720px){
+  html body .drawer-search input {font-size:16px!important}
+}

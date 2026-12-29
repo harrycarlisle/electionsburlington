@@ -31,8 +31,10 @@ class StoryNavigationTests(unittest.TestCase):
                 self.assertTrue(set(links) <= urls - {row['url']}, path)
                 self.assertNotIn('<section class="sources">', doc)
                 self.assertNotIn('/stories/flight-risk-burlington-ultimate/', links)
-                if row['section'] == 'Sports fiction':
+                if row['url'] == '/stories/flight-risk-burlington-ultimate/':
+                    self.assertEqual(row['section'], 'Short story')
                     self.assertEqual(h.existing_news_schema(doc)['@type'], 'ShortStory')
+                    self.assertIn('<div class="article-kicker keep-label">Short story</div>', doc)
 
 
 if __name__ == '__main__':

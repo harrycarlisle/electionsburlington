@@ -1,5 +1,5 @@
 import { buildGoModel } from '/lib/go-times.js?v=20261227fresh';
-import { uniqueCameraCount } from '/lib/homepage-ranking.js';
+import { incidentMatchesRoute } from '/lib/traffic-route.js';
 
 (() => {
   const host = document.getElementById('localNow');
@@ -100,68 +100,67 @@ import { uniqueCameraCount } from '/lib/homepage-ranking.js';
     return startHour >= 16 || endHour >= 19 || (torontoHour(nowDate) >= EVENING_START_HOUR && activeNow);
   }
 
-  function routeModel(route, key) {
-    if (!route) return null;
-    const west = key === 'hamilton';
-    const cameras = uniqueCameraCount(route?.cameras || []);
-    const status = route?.status || {};
-    const rawDetail = status.summary || status.detail || '';
-    const estimateMissing = /no current (camera|travel|route) estimate|estimate unavailable|unavailable/i.test(rawDetail);
-    const metric = status.looks || (cameras ? `${cameras} cameras` : 'Live');
-    const detail = estimateMissing
-      ? (cameras ? 'Open live QEW cameras' : 'Check live incidents and road status')
-      : (rawDetail || (cameras ? 'Open live QEW cameras' : 'Live incidents and road status'));
-    return {
-      title: west ? 'QEW → Hamilton' : 'QEW → Toronto',
-      metric,
-      detail,
-      url: `/traffic/?destination=${west ? 'hamilton' : 'toronto'}`
-    };
+  const conditions = {
+    light: 'Moving smoothly', clear: 'Moving smoothly',
+    moderate: 'Some slowing', slow: 'Slow traffic', heavy: 'Heavy traffic',
+    delay: 'Delays likely', closed: 'Road closed'
+  };
+  function currentTraffic(data) {
+    const age = Date.now() - Date.parse(data?.generatedAt);
+    return age >= 0 && age < 15 * 60000 ? data : null;
   }
 
-  function drivingModels(surface) {
+  function drivingModels(surface, flow) {
     const rows = [];
-    const incident = (surface?.incidents || []).find(item => /burlington|oakville|halton|qew|403|skyway/i.test(`${item.municipality || ''} ${item.roadway || ''} ${item.title || ''}`));
-    if (incident && /closed|collision|crash|blocked|closure|incident/i.test(incident.title || '')) {
+    for (const key of ['toronto','hamilton']) {
+      const route = surface?.routes?.[key];
+      const status = route?.status;
+      const measured = flow?.enabled && flow.routes?.[key]?.status;
+      if (!route && !measured && key === 'hamilton') continue;
+      const reports = route?.incidents ?? surface?.incidents ?? [];
+      const incident = reports.find(item => item.title && incidentMatchesRoute(item, key)
+        && (!item.endTime || Date.parse(item.endTime) > Date.now())
+        && (!item.startTime || Date.parse(item.startTime) <= Date.now())
+        && /collision|crash|blocked|closed|closure/i.test(item.title)
+        && !/ramp/i.test(item.title));
+      const params = new URLSearchParams({destination:key});
+      if (incident?.id) params.set('incident', incident.id);
+      // Flow and Ontario 511 have separate timestamps. A new camera list alone
+      // cannot confirm an older flow estimate, or rule out a closure.
+      const level = status?.level === 'delay' || status?.level === 'closed'
+        ? status.level : (measured || (!/HERE/i.test(status?.source) && (status?.looks || status?.level)));
+      const condition = conditions[String(level).toLowerCase()];
       rows.push({
-        title: `${incident.roadway || 'QEW'} traffic`,
-        metric: /closed/i.test(incident.title || '') ? 'Closed' : 'Watch',
-        detail: incident.title || '',
-        url: '/traffic/',
-        alert: true
+        title: key === 'hamilton' ? 'QEW → Hamilton' : 'QEW → Toronto',
+        detail: incident?.title || condition || 'Traffic cameras',
+        alert: Boolean(incident) || ['delay','closed'].includes(level),
+        url: '/traffic/?' + params + (incident ? '#routeStatus' : '')
       });
     }
-    const east = routeModel(surface?.routes?.toronto, 'toronto');
-    const west = routeModel(surface?.routes?.hamilton, 'hamilton');
-    if (east) rows.push(east);
-    if (west) rows.push(west);
-    return rows.length ? rows : [{
-      title: 'QEW → Toronto',
-      metric: '',
-      detail: 'View traffic cameras',
-      url: '/traffic/?destination=toronto'
-    }];
+    return rows.sort((a,b) => Number(b.alert) - Number(a.alert));
   }
 
   function goModel(data) {
     const model = buildGoModel(data || {}, new Date());
-    const unavailable = Boolean(model?.unavailable);
+    const title = model.headline.replace(/^Burlington → /, 'GO → ');
+    const tomorrow = model.journey?.nextServiceDay && model.time;
     return {
-      title: model?.headline || 'Burlington → Union',
-      time: model?.time || '',
-      status: unavailable ? 'Timetable' : (model?.status || ''),
-      detail: unavailable ? 'Open the official GO schedule' : (model?.detail || ''),
-      url: model?.url || '/go/burlington-to-union/',
-      alert: Boolean(model?.alert)
+      title: model.critical ? 'GO service alert' : title,
+      detail: model.critical ? model.headline : (model.time
+        ? (tomorrow ? 'Tomorrow ' : '') + model.time : 'Train schedule'),
+      context: model.time ? [model.status, model.detail].filter(Boolean).join(' · ') : '',
+      url: model.url || '/go/burlington-to-union/',
+      alert: Boolean(model.alert)
     };
   }
 
   function skywayModel(surface) {
-
+    const skyway = surface?.skyway;
     return {
       title: 'Burlington Skyway',
-      metric: '',
-      detail: 'View bridge cameras',
+      detail: skyway?.alert ? (skyway.detail || skyway.value || 'Traffic alert')
+        : conditions[String(skyway?.value).toLowerCase()] || 'Bridge cameras',
+      alert: Boolean(skyway?.alert),
       url: '/traffic/?focus=skyway'
     };
   }
@@ -179,10 +178,16 @@ import { uniqueCameraCount } from '/lib/homepage-ranking.js';
     const item = items.find(candidate => isTonightEvent(candidate, nowDate)) || items[0];
     if (!item) return null;
     const tonight = isTonightEvent(item, nowDate);
+    const started = Date.parse(item.start) <= now;
+    const time = new Intl.DateTimeFormat('en-CA', {
+      timeZone:'America/Toronto',hour:'numeric',minute:'2-digit'
+    }).format(new Date(started && item.end ? item.end : item.start)).replace(':00','');
+    const day = torontoDateKey(item.start) === torontoDateKey(nowDate) ? 'Today' :
+      new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',weekday:'short',month:'short',day:'numeric'}).format(new Date(item.start));
     return {
       title: item.title || item.name,
-      relative: tonight ? 'Tonight' : (item.dateLabel || item.relative || ''),
-      hours: item.venue || item.hours || '',
+      detail: started ? (item.end ? 'Until '+time : 'Happening now') : day+' · '+time,
+      context: item.venue,
       // Event IDs open the matching Explore detail card immediately. A generic
       // event URL would add an unnecessary second tap before the useful detail.
       url: item.id ? `/explore/?event=${encodeURIComponent(item.id)}` : (item.url || '/explore/'),
@@ -192,15 +197,9 @@ import { uniqueCameraCount } from '/lib/homepage-ranking.js';
 
   function compactCard(mode, model) {
     if (mode === 'today' && !model) model = { title: 'What’s on in Burlington', url: '/explore/' };
-    const title = model.title || model.headline;
-    const metric = mode === 'go' ? (model.time || model.status || '') : (mode === 'today' ? '' : (model.metric || ''));
-    const detail = mode === 'go'
-      ? [model.time ? model.status : '', model.detail].filter(Boolean).join(' · ')
-      : (mode === 'today'
-          ? [model.relative, model.hours].filter(Boolean).join(' · ')
-          : (model.extra || model.detail || ''));
-
-    return `<div class="now-card-shell"><a class="now-card now-card-${mode}${model.alert ? ' is-alert' : ''}" href="${esc(model.url || '#')}" data-utility-card="${mode}">${icons[mode]}<span class="now-card-copy"><strong>${esc(title)}</strong>${detail ? `<em>${esc(detail)}</em>` : ''}</span>${metric ? `<b class="now-card-metric">${esc(metric)}</b>` : ''}</a>${pagerDots()}${nextButton()}</div>`;
+    const {title, detail, context} = model;
+    const description = context ? ` title="${esc(context)}" aria-label="${esc([title, detail, context].join(', '))}"` : '';
+    return `<div class="now-card-shell"><a class="now-card now-card-${mode}${model.alert ? ' is-alert' : ''}" href="${esc(model.url || '#')}" data-utility-card="${mode}"${description}>${icons[mode]}<span class="now-card-copy"><strong>${esc(title)}</strong>${detail ? `<em>${esc(detail)}</em>` : ''}</span></a>${pagerDots()}${nextButton()}</div>`;
   }
 
   function modelFor(mode) {
@@ -299,8 +298,12 @@ import { uniqueCameraCount } from '/lib/homepage-ranking.js';
     selectedMode = mode;
     const target = panel();
     if (target) {
+      const focusNext = document.activeElement?.matches('[data-now-next]');
+      const focusDot = document.activeElement?.matches('[data-now-dot]') && target.contains(document.activeElement);
       target.innerHTML = cardFor(mode);
       bindInteractive(target);
+      if (focusNext) target.querySelector('[data-now-next]').focus({preventScroll:true});
+      if (focusDot) target.querySelector('[data-now-dot].is-active').focus({preventScroll:true});
     }
     syncDots(mode);
     restartTrafficRotation();
@@ -375,11 +378,11 @@ import { uniqueCameraCount } from '/lib/homepage-ranking.js';
   }
 
   function render(payload) {
-    const recent = value => Date.now() - Date.parse(value?.generatedAt || '') <= 24 * 60 * 60 * 1000;
+    const surface = currentTraffic(payload.surface);
     lastModels = {
-      driving: drivingModels(Date.now() >= Date.parse(payload.surface?.generatedAt) && Date.now() - Date.parse(payload.surface?.generatedAt) < 900000 ? payload.surface : null),
-      go: goModel(recent(payload.go) ? payload.go : null),
-      skyway: skywayModel(payload.surface),
+      driving: drivingModels(surface, currentTraffic(payload.flow)),
+      go: goModel(payload.go),
+      skyway: skywayModel(surface),
       today: todayModel(payload.explore)
     };
     selectedMode = selectedMode || preferredInitialMode();
@@ -408,17 +411,17 @@ import { uniqueCameraCount } from '/lib/homepage-ranking.js';
   }
 
   async function load() {
-    const [surface, go, intel, explore] = await Promise.all([
+    const [surface, go, flow, explore] = await Promise.all([
       fetchJson('/data/traffic-surface.json'),
       fetchJson('/data/go-status.json'),
-      fetchJson('/data/local-intelligence.json'),
+      fetchJson('/data/traffic-flow.json'),
       fetchJson('/data/calendar-highlights.json')
     ]);
-    // The page already contains a static traffic fallback. Only replace it
-    // when at least one live source answered in time.
-    if (surface || go || intel || explore) render({ surface, go, intel, explore });
+    // An outage must also clear any previous estimates.
+    render({ surface, go, flow, explore });
   }
 
   load();
-  setInterval(load, 120000);
+  setInterval(() => { if (!document.hidden) load(); }, 120000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) load(); });
 })();

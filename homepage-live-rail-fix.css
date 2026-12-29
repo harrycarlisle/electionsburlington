@@ -216,35 +216,18 @@ body.home-page .breaking-now .breaking-list{
   html body.home-page .header-live .now-card-cat{font-size:7.5px!important;line-height:1!important}
   html body.home-page .header-live .now-card-copy strong{font-size:13px!important;line-height:1.06!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
   html body.home-page .header-live .now-card-copy em{margin-top:2px!important;font-size:9.5px!important;line-height:1.08!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
-  html body.home-page .header-live .now-card-metric{
-    position:absolute!important;
-    right:8px!important;
-    bottom:5px!important;
-    z-index:6!important;
-    max-width:64px!important;
-    margin:0!important;
-    padding:3px 7px!important;
-    font-size:9px!important;
-    line-height:1!important;
-    white-space:nowrap!important;
-    transform:none!important;
+  /* One large advance button replaces four 7px targets. Swipe still works. */
+  html body.home-page #headerLive .now-card-dots{display:none!important}
+  html body.home-page #headerLive .now-card{padding-right:44px!important}
+  html body.home-page #headerLive .now-card-copy em{font-size:13px!important;line-height:1.2!important}
+  html body.home-page #headerLive .now-next-button{
+    display:grid!important;place-items:center;position:absolute;z-index:8;
+    top:50%;right:0;transform:translateY(-50%);width:44px;height:44px;
+    border:0;background:transparent;color:var(--muted);padding:0;cursor:pointer
   }
-  html body.home-page .header-live .now-card-dots{
-    position:absolute!important;
-    right:10px!important;
-    top:6px!important;
-    z-index:7!important;
-    display:flex!important;
-    align-items:center!important;
-    gap:4px!important;
-    margin:0!important;
-    transform:none!important;
+  html body.home-page #headerLive .now-next-button svg{
+    width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round
   }
-  html body.home-page .header-live .now-card-dot-btn{display:grid!important;place-items:center!important;width:7px!important;height:7px!important;min-width:7px!important;padding:0!important;border:0!important;background:transparent!important}
-  html body.home-page .header-live .now-card-dot-btn>span{display:block!important;width:3px!important;height:3px!important;border-radius:50%!important;background:#c6ccd2!important}
-  html body.home-page .header-live .now-card-dot-btn.is-active>span,
-  html body.home-page .header-live .now-card-dot-btn[aria-current="true"]>span{width:4px!important;height:4px!important;background:var(--navy,#071b35)!important}
-  html body.home-page .header-live .now-next-button{display:none!important}
 
   html body.home-page #breakingNow:not([hidden]):not(:empty):not(.is-empty){
     display:block!important;
