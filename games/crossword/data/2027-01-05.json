@@ -1,0 +1,107 @@
+{
+ "id": "2027-01-05",
+ "label": "Tuesday, January 5, 2027",
+ "title": "Lakeshore Mini № 10",
+ "grid": [
+  "###A#PICK#",
+  "###G####I#",
+  "##CHISHOLM",
+  "##R###E#B#",
+  "PEARSON#R#",
+  "I#W###D#I#",
+  "E#F###R#D#",
+  "ROOF#TIME#",
+  "##R###E###",
+  "##DART####"
+ ],
+ "words": [
+  {
+   "n": 1,
+   "row": 0,
+   "col": 3,
+   "dir": "down",
+   "answer": "AGH",
+   "clue": "Three letters for Hamilton’s art gallery, founded in 1914"
+  },
+  {
+   "n": 2,
+   "row": 0,
+   "col": 5,
+   "dir": "across",
+   "answer": "PICK",
+   "clue": "Small tool for plucking guitar strings"
+  },
+  {
+   "n": 3,
+   "row": 0,
+   "col": 8,
+   "dir": "down",
+   "answer": "KILBRIDE",
+   "clue": "Burlington library branch on Panton Street"
+  },
+  {
+   "n": 4,
+   "row": 2,
+   "col": 2,
+   "dir": "across",
+   "answer": "CHISHOLM",
+   "clue": "Colonel William who bought land at the mouth of Sixteen Mile Creek in 1827"
+  },
+  {
+   "n": 4,
+   "row": 2,
+   "col": 2,
+   "dir": "down",
+   "answer": "CRAWFORD",
+   "clue": "Halton lake whose sediment preserves a record year by year"
+  },
+  {
+   "n": 5,
+   "row": 2,
+   "col": 6,
+   "dir": "down",
+   "answer": "HENDRIE",
+   "clue": "Burlington park with the Rose Garden and Teahouse"
+  },
+  {
+   "n": 6,
+   "row": 4,
+   "col": 0,
+   "dir": "across",
+   "answer": "PEARSON",
+   "clue": "Toronto-area airport served by the 900 Airport Express"
+  },
+  {
+   "n": 6,
+   "row": 4,
+   "col": 0,
+   "dir": "down",
+   "answer": "PIER",
+   "clue": "What you can walk out on at the foot of Brant Street"
+  },
+  {
+   "n": 7,
+   "row": 7,
+   "col": 0,
+   "dir": "across",
+   "answer": "ROOF",
+   "clue": "Where a chimney sticks out"
+  },
+  {
+   "n": 8,
+   "row": 7,
+   "col": 5,
+   "dir": "across",
+   "answer": "TIME",
+   "clue": "What a clock tells"
+  },
+  {
+   "n": 9,
+   "row": 9,
+   "col": 2,
+   "dir": "across",
+   "answer": "DART",
+   "clue": "Small projectile thrown at a board"
+  }
+ ]
+}
