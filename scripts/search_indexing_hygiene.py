@@ -28,6 +28,7 @@ STATIC_CANONICAL_PATHS = [
     "/news/",
     "/games/",
     "/explore/",
+    "/lights/",
     "/explore/weekend/",
     "/neighbourhoods/",
     "/neighbourhoods/aldershot/",
