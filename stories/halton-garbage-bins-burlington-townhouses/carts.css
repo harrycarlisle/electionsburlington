@@ -1,0 +1,18 @@
+#reader-poll,#cart-check {margin:2rem 0;padding:clamp(1rem,4vw,1.65rem);background:color-mix(in srgb,currentColor 5%,transparent);border-radius:14px;font:normal 1rem/1.5 system-ui,sans-serif;color:inherit;scroll-margin-top:90px}
+#reader-poll [hidden]{display:none!important}
+#reader-poll h2,#cart-check h2{margin:0 0 .7rem;font:750 1.4rem/1.23 system-ui,sans-serif;letter-spacing:-.025em}
+#reader-poll p,#cart-check p,#cart-check output{display:block;font:inherit;letter-spacing:normal;margin:.7rem 0}
+#cart-check input{max-width:7rem;min-height:44px;padding:.5rem;border:1px solid currentColor;font:inherit;color:inherit;background:transparent;border-radius:7px}
+#cart-check output{font-weight:650}
+#reader-poll button,#vote-form label{box-sizing:border-box;font:inherit;min-height:44px;cursor:pointer}
+#vote-form label{display:flex;gap:.7rem;align-items:center;padding:.7rem .8rem;border-radius:8px;margin:.5rem 0;border:1px solid color-mix(in srgb,currentColor 28%,transparent)}
+#vote-form label:has(:checked){outline:2px solid currentColor}
+#vote-form input{width:19px;height:19px;margin:0;flex:none;accent-color:#1d685d}
+#vote-form button{margin:.65rem 0 .15rem;background:#146253;color:white;border:none;font-weight:700;border-radius:24px;padding:.6rem 1.5rem}
+#results {background:none;color:inherit;text-decoration:underline;text-underline-offset:4px;border:0;padding:0}
+#reader-poll button:disabled{opacity:.65;cursor:wait}
+#tally>div{display:grid;grid-template-columns:1fr auto;gap:.25rem .6rem;margin-top:.6rem;font-variant-numeric:tabular-nums}
+#tally meter{grid-column:1 / -1;width:100%;height:1.2rem}
+#reader-poll .fine,#cart-check .fine{font-size:.89rem;line-height:1.5}
+#reader-poll summary{font-size:.93rem;cursor:pointer;text-decoration:underline}
+#reader-poll .poll-label{font-size:.78rem;text-transform:uppercase;letter-spacing:.09em;font-weight:750;margin-top:0}

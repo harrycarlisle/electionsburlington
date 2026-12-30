@@ -292,23 +292,20 @@ def render_hero(item: dict) -> str:
     )
 
 
+def publication_time(item: dict) -> dt.datetime | None:
+    for key in ("publishedAt", "datePublished", "published", "date"):
+        if item.get(key):
+            return parse_time(item[key])
+    return parse_time(item.get("lastMeaningfulUpdate"))
+
+
 def relative_time(item: dict, now: dt.datetime) -> str:
-    stamp = timestamp(item)
+    # This is static HTML. A relative label would remain frozen until the next build.
+    stamp = publication_time(item)
     if not stamp:
-        return "Recent"
+        return ""
     local = stamp.astimezone(TZ)
-    now_local = now.astimezone(TZ)
-    if local.date() == now_local.date():
-        hours = max(0, int((now_local - local).total_seconds() // 3600))
-        if hours < 1:
-            return "Just now"
-        return f"{hours} hour{'s' if hours != 1 else ''} ago"
-    if local.date() == now_local.date() - dt.timedelta(days=1):
-        return "Yesterday"
-    days = (now_local.date() - local.date()).days
-    if 1 < days <= 6:
-        return f"{days} days ago"
-    return f"{local.strftime('%b')} {local.day}"
+    return f"{local.strftime('%b')}. {local.day}, {local.year}"
 
 
 def newest_items(home: dict, archive: dict, hero: dict | None, now: dt.datetime) -> list[dict]:
@@ -353,7 +350,7 @@ def render_newest(items: list[dict], now: dt.datetime) -> str:
         rows.append(
             f'<a href="{esc(public_url(item))}" data-story-id="{esc(item.get("id"))}"><span>'
             f'<small>{esc(category_label(item))}</small><strong>{esc(item.get("headline"))}</strong>'
-            f'<time>{esc(relative_time(item, now))}</time></span>{latest_thumbnail(item)}</a>'
+            f'<time datetime="{publication_time(item).isoformat()}">{esc(relative_time(item, now))}</time></span>{latest_thumbnail(item)}</a>'
         )
     hidden = ' hidden aria-hidden="true"' if not rows else ""
     return (
@@ -407,13 +404,6 @@ def main() -> int:
     )
     if preload_count != 1:
         raise RuntimeError("Could not update homepage hero preload")
-    text = re.sub(
-        r'/homepage-boot\.js\?v=[^\"]+',
-        '/homepage-boot.js?v=20260830eventdeep1',
-        text,
-        count=1,
-    )
-
     current = INDEX.read_text(encoding="utf-8")
     if text == current:
         print("Homepage already matches generated first-paint state")

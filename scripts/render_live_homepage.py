@@ -185,29 +185,31 @@ def editorial_hero(home: dict, live: dict, archive: dict, now: dt.datetime):
 
 
 def diverse_newest_items(home: dict, archive: dict, hero: dict | None, now: dt.datetime) -> list[dict]:
-    # Breaking stories remain ordinary stories after urgency expires. They move
-    # through Newest by their last meaningful update instead of disappearing.
-    pool = base.unique(
-        list(archive.get("items") or [])
-        + list(home.get("latest") or [])
-        + list(home.get("rail") or [])
-        + list(home.get("feature") or [])
-    )
-    hero_key = base.story_key(hero or {})
-    rows = [
-        item for item in pool
-        if base.story_key(item) != hero_key
-        and item.get("headline")
-        and base.public_url(item)
-        and base.timestamp(item)
-        and base.age(item, now) <= base.NEWEST_MAX_AGE
-        and base.clean(item.get("status")).lower() != "expired"
-    ]
-    rows.sort(
-        key=lambda item: base.timestamp(item) or dt.datetime.min.replace(tzinfo=base.TZ),
-        reverse=True,
-    )
-    return pick_diverse(rows, 3)
+    # Top picks may rotate for variety. Latest follows publication order.
+    queue = [*home.get("latest", []), *home.get("feature", []),
+             *home.get("rail", []), *archive.get("items", [])]
+    blocked = {base.public_url(row) for row in queue if row.get("archiveHidden") or
+               ("gates" in row and any((row.get("gates") or {}).get(key) != "passed"
+                for key in ("evidence", "burlington", "imageRights", "duplicate")))}
+    seen = {base.public_url(hero or {})}
+    rows = []
+    for item in queue:
+        stamp = base.publication_time(item)
+        path = base.public_url(item)
+        active = base.parse_time(item.get("activeFrom"))
+        if (not stamp or not path or not item.get("headline") or path in blocked or
+            (active and active.date() > now.date()) or base.expired(item, now) or
+            str(item.get("status", "")).lower() in ("expired","draft","withdrawn") or
+            re.search(r"short\s*story|fiction", str([item.get(k) for k in ("kind","type","label")]), re.I)):
+            continue
+        if dt.timedelta(0) <= now - stamp <= base.NEWEST_MAX_AGE:
+            rows.append((stamp, path, item))
+    latest = []
+    for _, path, item in sorted(rows, key=lambda row: row[0], reverse=True):
+        if path not in seen:
+            latest.append(display_item(item))
+            seen.add(path)
+    return latest[:3]
 
 
 def main() -> int:

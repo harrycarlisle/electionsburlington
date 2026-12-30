@@ -3,6 +3,142 @@
   "scale": "Each placement signal is scored from 0 to 5. Evidence and image rights are gates, not engagement points.",
   "items": [
     {
+      "slug": "halton-garbage-bins-burlington-townhouses",
+      "headline": "Where do Halton’s new bins go if the car barely fits?",
+      "deck": "Two new carts are coming to Burlington driveways. Measure the gap beside your car, see what fits and tell us whether you’d choose them.",
+      "label": "Waste collection",
+      "topic": "city",
+      "image": "assets/reporting/halton-carts-single-garage.webp",
+      "alt": "Ink and watercolour illustration of a silver hatchback squeezed beside black and green wheeled carts in a single garage.",
+      "credit": "Illustration by Burlington News",
+      "imageRights": "Original Burlington News editorial illustration",
+      "publishedAt": "2026-12-30T16:52:48-05:00",
+      "keywords": "garbage bins disposal Halton waste carts recycling blue box green cart moving mobility seniors accessibility storage garage space townhouses 311 Phase One sizes reader poll 2027",
+      "sources": [
+        "https://www.halton.ca/for-residents/recycling-waste/wheeled-cart-waste-collection-program",
+        "https://edmweb.halton.ca/OnBaseAgendaOnline/Documents/ViewDocument/PW-15-24.docx?documentType=Minutes&isSection=false&itemId=127533&meetingId=4475&publishId=80278#page=6",
+        "https://edmweb.halton.ca/OnBaseAgendaOnline/Documents/ViewDocument/PW-14-24.docx.pdf?documentType=Agenda&isSection=false&itemId=127443&meetingId=4475&publishId=79842#page=6",
+        "https://www.burlington.ca/fire-and-emergency-services/fire-department/fire-and-public-safety-education/garage-safety/",
+        "https://spotlight.peelregion.ca/townhouses/",
+        "https://www.peelregion.ca/services/walk-waste-collection"
+      ],
+      "id": "halton-garbage-bins-burlington-townhouses",
+      "kind": "feature",
+      "surfaces": [
+        "feature",
+        "latest",
+        "rail"
+      ],
+      "labelEssential": true,
+      "url": "stories/halton-garbage-bins-burlington-townhouses/",
+      "published": "2026-12-30",
+      "datePublished": "2026-12-30T16:52:48-05:00",
+      "activeFrom": "2026-12-30",
+      "activeUntil": "2027-01-14",
+      "editorialWorkflow": "ready",
+      "verificationTier": "reported",
+      "storyGoal": "Two new carts are coming to Burlington driveways. Measure the gap beside your car, see what fits and tell us whether you’d choose them.",
+      "gates": {
+        "evidence": "passed",
+        "burlington": "passed",
+        "imageRights": "passed",
+        "duplicate": "passed"
+      },
+      "subjects": [
+        "garbage",
+        "townhouse",
+        "Halton Region",
+        "poll"
+      ],
+      "thumbnail": "assets/reporting/halton-carts-single-garage-sm.webp"
+    },
+    {
+      "slug": "halton-police-burlington-2017-charge",
+      "headline": "Burlington man charged in alleged 2017 sexual assault",
+      "deck": "Halton police say a woman contacted investigators in September about an alleged assault at a Burlington home.",
+      "keywords": "Halton police Burlington sexual assault charge 2017 supply teacher Halton District School Board victim services Milton",
+      "sources": [
+        "https://www.haltonpolice.ca/news-releases/posts/charge-laid-in-sexual-assault-investigation/",
+        "https://www.haltonpolice.ca/services/victim-services/"
+      ],
+      "image": "assets/stories/public-safety/halton-police-crime-burlington.webp",
+      "alt": "Illustration of a Halton police vehicle with its lights on behind yellow tape.",
+      "credit": "Burlington News illustration. The image does not show the location of the alleged assault.",
+      "label": "Public safety",
+      "topic": "public-safety",
+      "publishedAt": "2026-12-30T16:47:23-05:00",
+      "imageRights": "Burlington News editorial illustration",
+      "id": "halton-police-burlington-2017-charge",
+      "kind": "brief",
+      "surfaces": [
+        "latest",
+        "rail"
+      ],
+      "labelEssential": true,
+      "url": "stories/halton-police-burlington-2017-charge/",
+      "published": "2026-12-30",
+      "datePublished": "2026-12-30T16:47:23-05:00",
+      "activeFrom": "2026-12-30",
+      "activeUntil": "2027-01-05",
+      "editorialWorkflow": "ready",
+      "verificationTier": "reported",
+      "storyGoal": "Halton police say a woman contacted investigators in September about an alleged assault at a Burlington home.",
+      "gates": {
+        "evidence": "passed",
+        "burlington": "passed",
+        "imageRights": "passed",
+        "duplicate": "passed"
+      },
+      "subjects": [
+        "police",
+        "sexual assault",
+        "2017"
+      ]
+    },
+    {
+      "slug": "appleby-line-hit-and-run-mainway",
+      "headline": "Police seek video after Appleby Line hit-and-run near Mainway",
+      "deck": "A pedestrian was seriously injured in Burlington on Dec. 27. Halton police are asking for help identifying a dark SUV and its driver.",
+      "keywords": "Appleby Line Mainway hit and run pedestrian collision Burlington dark SUV Halton police dashcam road safety",
+      "sources": [
+        "https://www.haltonpolice.ca/news-releases/posts/burlington-hit-and-run-vehicle-to-identify/"
+      ],
+      "image": "assets/editorial/dec26/crosswalk.webp",
+      "alt": "Illustration of an amber pedestrian signal at a crosswalk.",
+      "credit": "Burlington News illustration. The image does not show the collision site.",
+      "label": "Public safety",
+      "topic": "public-safety",
+      "publishedAt": "2026-12-30T16:47:23-05:00",
+      "imageRights": "Burlington News editorial illustration",
+      "id": "appleby-line-hit-and-run-mainway",
+      "kind": "brief",
+      "surfaces": [
+        "latest",
+        "rail"
+      ],
+      "labelEssential": true,
+      "url": "stories/appleby-line-hit-and-run-mainway/",
+      "published": "2026-12-30",
+      "datePublished": "2026-12-30T16:47:23-05:00",
+      "activeFrom": "2026-12-30",
+      "activeUntil": "2027-01-05",
+      "editorialWorkflow": "ready",
+      "verificationTier": "reported",
+      "storyGoal": "A pedestrian was seriously injured in Burlington on Dec. 27. Halton police are asking for help identifying a dark SUV and its driver.",
+      "gates": {
+        "evidence": "passed",
+        "burlington": "passed",
+        "imageRights": "passed",
+        "duplicate": "passed"
+      },
+      "subjects": [
+        "police",
+        "hit and run",
+        "Appleby Line",
+        "Mainway"
+      ]
+    },
+    {
       "id": "2076-old-lakeshore-road",
       "url": "/development/2076-old-lakeshore-road/",
       "headline": "Is the tower at 2076 Old Lakeshore Road 23 storeys or 25?",

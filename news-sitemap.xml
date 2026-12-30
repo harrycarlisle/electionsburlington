@@ -1,4 +1,28 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
+  <url>
+    <loc>https://burlingtonnews.ca/stories/halton-garbage-bins-burlington-townhouses/</loc>
+    <news:news>
+      <news:publication><news:name>Burlington News</news:name><news:language>en</news:language></news:publication>
+      <news:publication_date>2026-12-30T16:52:48-05:00</news:publication_date>
+      <news:title>Where do Halton’s new bins go if the car barely fits?</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://burlingtonnews.ca/stories/appleby-line-hit-and-run-mainway/</loc>
+    <news:news>
+      <news:publication><news:name>Burlington News</news:name><news:language>en</news:language></news:publication>
+      <news:publication_date>2026-12-30T16:47:23-05:00</news:publication_date>
+      <news:title>Police seek video after Appleby Line hit-and-run near Mainway</news:title>
+    </news:news>
+  </url>
+  <url>
+    <loc>https://burlingtonnews.ca/stories/halton-police-burlington-2017-charge/</loc>
+    <news:news>
+      <news:publication><news:name>Burlington News</news:name><news:language>en</news:language></news:publication>
+      <news:publication_date>2026-12-30T16:47:23-05:00</news:publication_date>
+      <news:title>Burlington man charged in alleged 2017 sexual assault</news:title>
+    </news:news>
+  </url>
 </urlset>

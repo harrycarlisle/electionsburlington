@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://burlingtonnews.ca/</loc></url>
-  <url><loc>https://burlingtonnews.ca/news/</loc></url>
+  <url><loc>https://burlingtonnews.ca/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://burlingtonnews.ca/news/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://burlingtonnews.ca/explore/</loc></url>
   <url><loc>https://burlingtonnews.ca/explore/weekend/</loc></url>
   <url><loc>https://burlingtonnews.ca/elections/</loc></url>
@@ -16,15 +16,15 @@
   <url><loc>https://burlingtonnews.ca/parking/</loc></url>
   <url><loc>https://burlingtonnews.ca/beach/</loc></url>
   <url><loc>https://burlingtonnews.ca/safety/</loc></url>
-  <url><loc>https://burlingtonnews.ca/sports/</loc></url>
+  <url><loc>https://burlingtonnews.ca/sports/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://burlingtonnews.ca/about/</loc></url>
   <url><loc>https://burlingtonnews.ca/editorial-standards/</loc></url>
   <url><loc>https://burlingtonnews.ca/corrections/</loc></url>
-  <url><loc>https://burlingtonnews.ca/methodology.html</loc></url>
+  <url><loc>https://burlingtonnews.ca/methodology.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://burlingtonnews.ca/help.html</loc></url>
   <url><loc>https://burlingtonnews.ca/feedback/</loc></url>
   <url><loc>https://burlingtonnews.ca/work-with-us/</loc></url>
-  <url><loc>https://burlingtonnews.ca/privacy.html</loc></url>
+  <url><loc>https://burlingtonnews.ca/privacy.html</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://burlingtonnews.ca/terms.html</loc></url>
   <url><loc>https://burlingtonnews.ca/head-to-head.html</loc></url>
   <url><loc>https://burlingtonnews.ca/ballot.html</loc></url>
@@ -85,7 +85,7 @@
   <url><loc>https://burlingtonnews.ca/stories/evan-budz-isef-2026/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://burlingtonnews.ca/stories/fishway-26000-fish/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://burlingtonnews.ca/stories/five-creepiest-burlington-mysteries/</loc><lastmod>2026-12-27</lastmod></url>
-  <url><loc>https://burlingtonnews.ca/stories/flight-risk-burlington-ultimate/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://burlingtonnews.ca/stories/flight-risk-burlington-ultimate/</loc><lastmod>2026-12-30</lastmod></url>
   <url><loc>https://burlingtonnews.ca/stories/free-outdoor-skating-burlington/</loc><lastmod>2026-12-28</lastmod></url>
   <url><loc>https://burlingtonnews.ca/stories/ghent-avenue-barricaded-man/</loc><lastmod>2026-08-29</lastmod></url>
   <url><loc>https://burlingtonnews.ca/stories/hamilton-police-3d-printed-firearm/</loc><lastmod>2026-12-27</lastmod></url>
@@ -135,4 +135,7 @@
   <url><loc>https://burlingtonnews.ca/games/crossword/2026-03/</loc></url>
   <url><loc>https://burlingtonnews.ca/games/crossword/2026-02/</loc></url>
   <url><loc>https://burlingtonnews.ca/games/crossword/2026-01/</loc></url>
+  <url><loc>https://burlingtonnews.ca/stories/halton-garbage-bins-burlington-townhouses/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://burlingtonnews.ca/stories/halton-police-burlington-2017-charge/</loc><lastmod>2026-12-30</lastmod></url>
+  <url><loc>https://burlingtonnews.ca/stories/appleby-line-hit-and-run-mainway/</loc><lastmod>2026-12-30</lastmod></url>
 </urlset>

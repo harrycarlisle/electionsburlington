@@ -47,7 +47,7 @@ for (const [query, slug] of [
   ['cheap lunch', 'least-expensive-complete-lunches-burlington'],
   ['red light cameras', 'where-are-burlington-red-light-cameras'],
   ['SalamANder', 'salamander-road-closure'],
-  ['Carlisle', 'flight-risk-burlington-ultimate'],
+  ['Mercer', 'flight-risk-burlington-ultimate'],
   ['Nostalgia café', 'nostalgia-games-cafe-closure'],
   ['Shoreacres', 'burlington-road-closures-september-2026']
 ]) assert.equal(search.ranked(query)[0]?.url, '/stories/' + slug + '/', query);
