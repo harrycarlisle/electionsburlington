@@ -36,7 +36,13 @@ const btn=(q,r=root)=>{const x=r.all().find(e=>e.tagName==='BUTTON'&&q.test(e.at
 const tick=ms=>mock.timers.tick(ms), type=text=>{for(const c of text)doc.emit('keydown',{key:c})};
 const glyphs=()=>root.querySelectorAll('.cw-glyph').map(g=>g.textContent).join('');
 const clock=()=>node('.cw-clock').textContent.match(/\d+:\d\d/)?.[0];
-const check=(id,txt='',time='00:00')=>{assert.equal(node('select').value,id);assert.equal(root.querySelectorAll('.cw-cell').length,answer(id).length);assert.equal(root.querySelectorAll('.cw-pick').length,10);assert.equal(glyphs(),txt);if(time)assert.equal(clock(),time)};
+const check=(id,txt='',time='00:00')=>{
+  const {title}=puzzle(id);
+  assert.equal(root.querySelectorAll('h1').length,1);
+  assert.equal(node('h1').textContent,title);
+  assert.equal(node('.cw-top').textContent.split(title).length,2);
+  assert(doc.title.startsWith(title+' · Burlington Mini · '));
+  assert.equal(node('select').value,id);assert.equal(root.querySelectorAll('.cw-cell').length,answer(id).length);assert.equal(root.querySelectorAll('.cw-pick').length,10);assert.equal(glyphs(),txt);if(time)assert.equal(clock(),time)};
 const hide=b=>{doc.hidden=b;doc.visibilityState=b?'hidden':'visible';doc.emit('visibilitychange')};
 const back=()=>btn(/^Previous puzzle/i),next=()=>btn(/^Next puzzle/i);
 async function start(path='',iso='2026-12-30T14:00:00Z',mode='native'){
@@ -58,15 +64,15 @@ async function start(path='',iso='2026-12-30T14:00:00Z',mode='native'){
 async function tests(){
   await start();check(day);assert(next().disabled);
   assert(!node('select').options.some(o=>o.value>day));
-  assert.equal(node('h1').textContent,'Burlington Mini');
-  assert(!node('.cw-top').textContent.includes(puzzle(day).title));
+  assert.equal(node('h1').textContent,'On the Move');
+  assert(!node('.cw-top').textContent.includes('Burlington Mini'));
   const tools=btn(/^Tools$/);
   tools.click();assert.equal(tools.getAttribute('aria-expanded'),'true');
   node('.cw-tools').emit('keydown',{key:'Escape'});
   assert.equal(tools.getAttribute('aria-expanded'),'false');
   tools.click();doc.emit('pointerdown');
   assert.equal(tools.getAttribute('aria-expanded'),'false');
-  console.log('PASS short heading, edition name off board, tool menu opens and dismisses');
+  console.log('PASS single edition heading, tool menu opens and dismisses');
   tick(3500);check(day);const s=answer(day);type(s.slice(0,3));tick(3400);check(day,s.slice(0,3),'00:03');
   hide(true);tick(60000);hide(false);tick(2000);check(day,s.slice(0,3),'00:05');
   back().click();await settle();check(prev);assert.equal(loc.searchParams.get('date'),prev);
@@ -81,14 +87,14 @@ async function tests(){
   console.log('PASS corrected grid, win, frozen time; simulated share payload',shared[0]);
   assert(dialog.textContent.includes(puzzle(day).title));
   assert.match(shared[0].text,/No reveals\nThink you can beat it\?/);
-  const msg=shared[0];assert.match(msg.text,/I did the Burlington 5x5 crossword\./);assert(!msg.text.includes(s));
+  const msg=shared[0];assert.equal(msg.title,'Burlington Mini');assert.match(msg.text,/I did the Burlington Mini\./);assert(msg.text.includes(puzzle(day).title));assert(!msg.text.includes(s));
   const link=msg.url||msg.text.match(/https?:\/\/\S+/)[0];assert.equal(new URL(link).searchParams.get('date'),day);
   dialog.close();await start();tick(3000);check(day,s,stopped);assert(!node('.cw-win').open);
   btn(/^Restart$/).click();btn(/^Clear puzzle$/).click();tick(2000);check(day);
   back().click();await settle();check(prev,answer(prev).slice(0,2),'00:09');
   console.log('PASS solved reload, restart, prior puzzle restored');
   storage.clear();await start(link,'2026-12-31T14:00:00Z','copy');check(day);type(s[0]);tick(70000);type(s.slice(1));tick(3000);
-  btn(/share/i,node('.cw-win')).click();await settle();assert.equal(shared.length,1);assert(shared[0].includes(link));assert(shared[0].includes('01:10'));
+  btn(/share/i,node('.cw-win')).click();await settle();assert.equal(shared.length,1);assert(shared[0].includes(link));assert(shared[0].includes('Burlington Mini'));assert(shared[0].includes(puzzle(day).title));assert(shared[0].includes('01:10'));
   storage.clear();await start('?date=2027-01-03','2026-12-30T10:58:00Z','cancel');check(prev);assert(next().disabled);assert(!requested.some(p=>p.includes('2027')));
   type(answer(prev));tick(2000);btn(/share/i,node('.cw-win')).click();await settle();assert.equal(shared.length,0);
   console.log('PASS next-day pinned URL, clipboard fallback, future URL blocked before Toronto 6 a.m., cancelled share');
@@ -112,7 +118,7 @@ async function tests(){
   storage.clear();await start();
   for (let i=0;i<5;i++){btn(/^Reveal$/).click();btn(/^Reveal word$/).click()}
   tick(1500);assert(node('.cw-win').open);assert.equal(storage.has(recent),false);
-  btn(/share/i,node('.cw-win')).click();await settle();assert.match(shared[0].text,/All letters revealed/);
+  btn(/share/i,node('.cw-win')).click();await settle();assert.match(shared[0].text,/All letters revealed/);assert.match(shared[0].text,/I tried the Burlington Mini/);
   assert(!shared[0].text.includes('beat it'));
   console.log('PASS partial and full reveals disclosed and excluded from personal times');
   storage.clear();storage.set(key(day),JSON.stringify({signature:puzzle(day).grid.join('/'),letters:s[0]+'-'.repeat(s.length-1),hints:[],entry:0,position:3}));

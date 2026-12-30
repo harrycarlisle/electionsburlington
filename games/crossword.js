@@ -326,7 +326,9 @@
       }
     });
     const heading = pageHeading?.tagName==='H1' ? pageHeading : el('h1');
-    heading.textContent='Burlington Mini';
+    heading.textContent=data.title;
+    heading.classList.toggle('cw-long-title',data.title.length>14);
+    document.title=data.title+' · Burlington Mini · '+labelFor(data.id)+' | Burlington News';
     top.append(heading,clock,dateNav(data.id,dates),tools);
     const status = el('div','cw-status');
     status.setAttribute('role','status');
@@ -434,9 +436,9 @@
     const timeLabel=()=>allRevealed() ? 'Elapsed time' :
       started ? (resumed ? 'Time since resuming' : 'Your time') : 'Puzzle complete';
     const share=shareControl(data,()=>{
-      if (allRevealed()) return 'I tried the Burlington 5×5 crossword.\n'+labelFor(data.id)+' · All letters revealed\nCan you solve it?';
+      if (allRevealed()) return 'I tried the Burlington Mini.\n'+data.title+' · '+labelFor(data.id)+'\nAll letters revealed\nCan you solve it?';
       const timing=started ? (resumed ? 'Time since resuming ' : '')+timeText(elapsed)+' · ' : '';
-      return 'I did the Burlington 5x5 crossword.\n'+labelFor(data.id)+' · '+timing+hintText()+
+      return 'I did the Burlington Mini.\n'+data.title+' · '+labelFor(data.id)+'\n'+timing+hintText()+
         (started && !resumed ? '\nThink you can beat it?' : '');
     });
     win.append(close,badge,congrats,el('p','cw-subtitle',data.title+' · '+labelFor(data.id)),

@@ -3,6 +3,7 @@ import json
 import re
 from collections import Counter
 from datetime import date, datetime, timedelta
+from functools import cache
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
@@ -22,6 +23,20 @@ def edition(now):
 def require(condition, reason):
     if not condition:
         raise ValueError(reason)
+
+
+@cache
+def titles():
+    # A title stays with its fill even if a date is reassigned.
+    return json.loads((ROOT/'scripts/crossword_titles.json').read_text())
+
+
+def check_title(title, answers):
+    require(isinstance(title, str) and 1 <= len(title.split()) <= 3 and
+            title == ' '.join(title.split()) and re.search(r'[^\W\d_]', title),
+            f'Use a title of one to three words: {title!r}')
+    require(not any(answer in title.upper() for answer in answers),
+            f'Title contains a grid answer: {title}')
 
 
 def slots(grid):
@@ -77,6 +92,7 @@ def validate(p, bank, local):
     actual = set(slots(grid))
     key = ''.join(grid)
     answers = {w['answer'] for w in deck}
+    check_title(p['title'], answers)
     require(len(deck) == len(answers) == len({w['clue'] for w in deck}) == 10, 'Duplicate or missing clue or answer')
     require(actual == {(w['n'], w['row'], w['col'], w['dir'], w['answer']) for w in deck}, 'Number, start, answer or direction')
     require(key in bank and {w['answer']:w['clue'] for w in deck} ==
@@ -106,11 +122,14 @@ def create(day, previous, bank, local):
     # fill keeps the rolling answer window intact even if an editor swaps a day.
     used = {''.join(x['grid']) for x in previous}
     recent = {w['answer'] for p in previous[-16:] for w in p['words']}
-    key = next((k for k,deck in bank.items() if k not in used and
+    named = titles()
+    taken = {p['title'].casefold() for p in previous}
+    key = next((k for k,deck in bank.items() if k not in used and k in named and
+                named[k].casefold() not in taken and
                 recent.isdisjoint(w['answer'] for w in deck)), None)
-    require(key, 'Add unused 5×5 layouts without answers from the last 16 editions.')
+    require(key, 'Add a newly titled 5×5 layout without answers from the last 16 editions.')
     label = f'{day:%A, %B} {day.day}, {day.year}'
-    p = dict(id=day.isoformat(), label=label, title='Lakeshore Mini № '+str((day-START).days+1),
+    p = dict(id=day.isoformat(), label=label, title=named[key],
              grid=[key[i:i+5] for i in range(0,25,5)], words=bank[key])
     validate(p, bank, local)
     return p
@@ -128,6 +147,7 @@ def build(today):
     dates.update(date.fromisoformat(p.stem) for p in DATA.glob('20*.json'))
     dates.update(map(date.fromisoformat,json.loads((DATA/'calendar.json').read_text())))
     archive, index, missing = [], {}, []
+    seen_titles = set()
     for day in sorted(dates):
         path = DATA/(day.isoformat()+'.json')
         if path.exists():
@@ -138,6 +158,8 @@ def build(today):
             missing.append((path, p))
         require(p['id'] == day.isoformat(), 'Wrong edition')
         validate(p, bank, local)
+        require(p['title'].casefold() not in seen_titles, 'Repeated puzzle title: '+p['title'])
+        seen_titles.add(p['title'].casefold())
         require(all(p['grid'] != old['grid'] for old in archive), 'Repeated board')
         archive.append(p)
         if day >= START:

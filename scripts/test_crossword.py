@@ -1,6 +1,6 @@
 import json, unittest
 from datetime import datetime,timedelta
-from crossword import edition,load,validate,DATA,START,create
+from crossword import edition,load,validate,DATA,START,create,check_title,titles,ROOT
 class Puzzles(unittest.TestCase):
     def test_edition(self):
         for day, utc_hour in [('2026-12-28',11),('2027-03-14',10),('2027-11-07',11)]:
@@ -21,11 +21,27 @@ class Puzzles(unittest.TestCase):
         nextday=START+timedelta(days=len(calendar))
         nextp=create(nextday,data,bank,local)
         validate(nextp,bank,local)
+        self.assertEqual(nextp['title'],titles()[''.join(nextp['grid'])])
+        self.assertNotIn(nextp['title'],[p['title'] for p in data])
         self.assertFalse({w['answer'] for p in data[-16:] for w in p['words']} & {w['answer'] for w in nextp['words']})
+    def test_titles(self):
+        bank,_=load()
+        order=json.loads((ROOT/'scripts/crossword_minis.json').read_text())['order']
+        self.assertTrue(set(order) <= titles().keys())
+        names=dict(titles())
+        for path in DATA.glob('20*.json'):
+            p=json.loads(path.read_text())
+            names[''.join(p['grid'])]=p['title']
+        self.assertEqual(len(names),len({t.casefold() for t in names.values()}))
+        for key,title in names.items():
+            check_title(title,[w['answer'] for w in bank[key]])
+        for bad in ('','   ','One Two Three Four','The Pier','Pier Lights','123'):
+            with self.assertRaises(ValueError):
+                check_title(bad,['PIER'])
     def test_size_and_coverage(self):
         bank,local=load()
         for key,deck in bank.items():
-            p=dict(id='2027-01-01',label='January',title='Test',
+            p=dict(id='2027-01-01',label='January',title='QA',
                    grid=[key[i:i+5] for i in range(0,25,5)], words=deck)
             self.assertGreaterEqual(validate(p,bank,local),15)
             self.assertEqual([w['dir'] for w in deck].count('across'),5)

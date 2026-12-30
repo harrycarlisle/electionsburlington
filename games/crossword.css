@@ -171,17 +171,17 @@ html[data-theme=dark] :is(#crossword,#main.puzzles-main){
 .game-list span,.game-intro{color:var(--c-dim)}
 .game-notes{margin:24px 0 54px;line-height:1.6}
 .game-notes summary{cursor:pointer;font-weight:bold}
-/* The edition name belongs to the archive and finish card. The board only shows clues. */
+/* A single edition heading above navigation, separate from the clue strip. */
 #main.puzzles-main:has(#crossword){margin-top:22px}
 #main.puzzles-main:has(#crossword) h1{
   color:var(--c-ink)!important;font:700 clamp(30px,3.3vw,40px)/1.08 var(--font-serif,Georgia,serif)!important;
   letter-spacing:-.045em!important;margin:0!important
 }
 #crossword .cw-top{
-  display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;
-  grid-template-areas:"heading dates time tools";align-items:center;gap:18px;margin:0 auto 18px
+  display:grid;grid-template-columns:minmax(0,1fr) auto;
+  grid-template-areas:"heading time" "dates tools";align-items:center;gap:10px 18px;margin:0 auto 14px
 }
-#crossword .cw-top h1{grid-area:heading}
+#crossword .cw-top h1{grid-area:heading;min-width:0;overflow-wrap:anywhere;text-wrap:balance}
 #crossword .cw-clock{grid-area:time;justify-self:end}
 #crossword .cw-tools{grid-area:tools;position:relative;justify-self:end}
 #crossword .cw-tools-toggle{display:none}
@@ -260,15 +260,10 @@ html[data-theme=dark] :is(#crossword,#main.puzzles-main){
   #crossword .cw-another:hover{text-decoration:underline}
   #crossword .cw-share:hover{background:var(--c-link)}
 }
-@media(max-width:970px){
-  #crossword .cw-top{
-    grid-template-columns:minmax(0,1fr) auto;
-    grid-template-areas:"heading time" "dates tools";row-gap:10px;margin-bottom:12px
-  }
-}
 @media(max-width:820px){
   #main.puzzles-main:has(#crossword){margin-top:12px;width:calc(100% - 24px)!important}
   #main.puzzles-main:has(#crossword) h1{font-size:clamp(24px,7.2vw,32px)!important}
+  #main.puzzles-main:has(#crossword) h1.cw-long-title{font-size:clamp(21px,6.6vw,32px)!important}
   #crossword .cw-top{max-width:480px;gap:8px;margin-bottom:10px}
   #crossword .cw-tool{min-height:44px}
   #crossword .cw-finish{padding:10px}
