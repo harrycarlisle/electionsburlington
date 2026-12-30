@@ -1,107 +1,94 @@
 {
  "id": "2027-01-02",
  "label": "Saturday, January 2, 2027",
- "title": "In the reeds",
+ "title": "A taste of Winona",
  "grid": [
-  "#P#####S",
-  "COOTES#O",
-  "#N#A###U",
-  "EDEN###T",
-  "###SMITH",
-  "###L##R#",
-  "#SHERMAN",
-  "#O#Y##C#",
-  "INN#CAKE",
-  "#G######"
+  "##TEA",
+  "#DRAG",
+  "PEACH",
+  "INCH#",
+  "EYE##"
  ],
  "words": [
   {
    "n": 1,
    "row": 0,
-   "col": 1,
-   "dir": "down",
-   "answer": "POND",
-   "clue": "Small cousin of a lake"
-  },
-  {
-   "n": 2,
-   "row": 0,
-   "col": 7,
-   "dir": "down",
-   "answer": "SOUTH",
-   "clue": "Direction opposite north"
-  },
-  {
-   "n": 3,
-   "row": 1,
-   "col": 0,
+   "col": 2,
    "dir": "across",
-   "answer": "COOTES",
-   "clue": "___ Paradise, a wetland at the west end of Lake Ontario"
+   "answer": "TEA",
+   "clue": "Brew served at Hendrie Park’s Turner Pavilion"
   },
   {
    "n": 4,
    "row": 1,
-   "col": 3,
-   "dir": "down",
-   "answer": "TANSLEY",
-   "clue": "___ Woods, home to a library on Itabashi Way"
+   "col": 1,
+   "dir": "across",
+   "answer": "DRAG",
+   "clue": "Move a pin across a Burlington map with a finger"
   },
   {
    "n": 5,
-   "row": 3,
+   "row": 2,
    "col": 0,
    "dir": "across",
-   "answer": "EDEN",
-   "clue": "Glen ___, Milton’s ski area"
+   "answer": "PEACH",
+   "clue": "Fruit celebrated at a festival in Winona"
   },
   {
    "n": 6,
-   "row": 4,
-   "col": 3,
+   "row": 3,
+   "col": 0,
    "dir": "across",
-   "answer": "SMITH",
-   "clue": "Surname on the park sign at 1400 Lakeshore Road"
+   "answer": "INCH",
+   "clue": "One twelfth of a foot"
   },
   {
    "n": 7,
    "row": 4,
-   "col": 6,
-   "dir": "down",
-   "answer": "TRACK",
-   "clue": "Oval for runners"
-  },
-  {
-   "n": 8,
-   "row": 6,
-   "col": 1,
-   "dir": "across",
-   "answer": "SHERMAN",
-   "clue": "___ Falls, a cascade on Ancaster Creek"
-  },
-  {
-   "n": 8,
-   "row": 6,
-   "col": 1,
-   "dir": "down",
-   "answer": "SONG",
-   "clue": "A tune with lyrics"
-  },
-  {
-   "n": 9,
-   "row": 8,
    "col": 0,
    "dir": "across",
-   "answer": "INN",
-   "clue": "Small alternative to a hotel"
+   "answer": "EYE",
+   "clue": "Bird’s-___ view from Hamilton’s Sam Lawrence Park"
   },
   {
-   "n": 10,
-   "row": 8,
+   "n": 5,
+   "row": 2,
+   "col": 0,
+   "dir": "down",
+   "answer": "PIE",
+   "clue": "Dessert with a crust"
+  },
+  {
+   "n": 4,
+   "row": 1,
+   "col": 1,
+   "dir": "down",
+   "answer": "DENY",
+   "clue": "Say the accusation is untrue"
+  },
+  {
+   "n": 1,
+   "row": 0,
+   "col": 2,
+   "dir": "down",
+   "answer": "TRACE",
+   "clue": "Copy a drawing through thin paper"
+  },
+  {
+   "n": 2,
+   "row": 0,
+   "col": 3,
+   "dir": "down",
+   "answer": "EACH",
+   "clue": "Apiece, on a price tag"
+  },
+  {
+   "n": 3,
+   "row": 0,
    "col": 4,
-   "dir": "across",
-   "answer": "CAKE",
-   "clue": "Birthday treat under candles"
+   "dir": "down",
+   "answer": "AGH",
+   "clue": "Art Gallery of Hamilton, in three letters"
   }
  ]
 }

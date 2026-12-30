@@ -1,107 +1,94 @@
 {
  "id": "2026-09-01",
  "label": "September 2026",
- "title": "Near campus",
+ "title": "Near the gardens",
  "grid": [
-  "##SHED###",
-  "###I###V#",
-  "#B#L#H#I#",
-  "WESTDALE#",
-  "#A#O#N#W#",
-  "#CANAL###",
-  "#O###A#C#",
-  "#N#FINCH#",
-  "###O###I#",
-  "###GUELPH"
+  "RBG##",
+  "EARS#",
+  "FLEAS",
+  "#LANE",
+  "##TEE"
  ],
  "words": [
   {
    "n": 1,
    "row": 0,
+   "col": 0,
+   "dir": "across",
+   "answer": "RBG",
+   "clue": "Royal Botanical Gardens, in three letters"
+  },
+  {
+   "n": 4,
+   "row": 1,
+   "col": 0,
+   "dir": "across",
+   "answer": "EARS",
+   "clue": "What a pair of earmuffs covers"
+  },
+  {
+   "n": 6,
+   "row": 2,
+   "col": 0,
+   "dir": "across",
+   "answer": "FLEAS",
+   "clue": "Tiny pests that make a dog scratch"
+  },
+  {
+   "n": 8,
+   "row": 3,
+   "col": 1,
+   "dir": "across",
+   "answer": "LANE",
+   "clue": "Summers ___, address of Hamilton’s FirstOntario Concert Hall"
+  },
+  {
+   "n": 9,
+   "row": 4,
    "col": 2,
    "dir": "across",
-   "answer": "SHED",
-   "clue": "Small building for tools"
+   "answer": "TEE",
+   "clue": "Peg under a Burlington golfer’s opening drive"
+  },
+  {
+   "n": 1,
+   "row": 0,
+   "col": 0,
+   "dir": "down",
+   "answer": "REF",
+   "clue": "Whistle blower on the ice, for short"
   },
   {
    "n": 2,
    "row": 0,
-   "col": 3,
+   "col": 1,
    "dir": "down",
-   "answer": "HILTON",
-   "clue": "___ Falls, the Halton park with old mill ruins by the water"
+   "answer": "BALL",
+   "clue": "What a Burlington pitcher throws to a catcher"
   },
   {
    "n": 3,
-   "row": 1,
-   "col": 7,
+   "row": 0,
+   "col": 2,
    "dir": "down",
-   "answer": "VIEW",
-   "clue": "What you get from a lookout"
-  },
-  {
-   "n": 4,
-   "row": 2,
-   "col": 1,
-   "dir": "down",
-   "answer": "BEACON",
-   "clue": "Colour-changing light at the end of Brant Street Pier"
+   "answer": "GREAT",
+   "clue": "Lake Ontario, off Hamilton, is one of the ___ Lakes"
   },
   {
    "n": 5,
-   "row": 2,
-   "col": 5,
+   "row": 1,
+   "col": 3,
    "dir": "down",
-   "answer": "HANLAN",
-   "clue": "___’s Point, a ferry ride from downtown Toronto"
-  },
-  {
-   "n": 6,
-   "row": 3,
-   "col": 0,
-   "dir": "across",
-   "answer": "WESTDALE",
-   "clue": "Village near McMaster with a restored movie theatre"
+   "answer": "SANE",
+   "clue": "Of sound mind"
   },
   {
    "n": 7,
-   "row": 5,
-   "col": 1,
-   "dir": "across",
-   "answer": "CANAL",
-   "clue": "Burlington waterway that boats pass through to enter Hamilton Harbour"
-  },
-  {
-   "n": 8,
-   "row": 6,
-   "col": 7,
+   "row": 2,
+   "col": 4,
    "dir": "down",
-   "answer": "CHIP",
-   "clue": "Short golf shot near the green"
-  },
-  {
-   "n": 9,
-   "row": 7,
-   "col": 3,
-   "dir": "across",
-   "answer": "FINCH",
-   "clue": "Bird at the north end of the Yonge subway"
-  },
-  {
-   "n": 9,
-   "row": 7,
-   "col": 3,
-   "dir": "down",
-   "answer": "FOG",
-   "clue": "Three-letter visibility hazard that can change the pier lights"
-  },
-  {
-   "n": 10,
-   "row": 9,
-   "col": 3,
-   "dir": "across",
-   "answer": "GUELPH",
-   "clue": "Line you’d take to number 2168 for a tour of Ireland House"
+   "answer": "SEE",
+   "clue": "Take in with your eyes"
   }
  ]
 }

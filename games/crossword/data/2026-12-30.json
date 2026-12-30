@@ -3,105 +3,92 @@
  "label": "Wednesday, December 30, 2026",
  "title": "The station approach",
  "grid": [
-  "#####N###",
-  "####KEELE",
-  "#####S#O#",
-  "##BOAT#C#",
-  "##R#P##K#",
-  "#FAIRVIEW",
-  "C#N#O#N#A",
-  "ALTON#K#T",
-  "R#######E",
-  "########R"
+  "##PEW",
+  "#SAVE",
+  "TAPES",
+  "AGENT",
+  "DART#"
  ],
  "words": [
   {
    "n": 1,
    "row": 0,
-   "col": 5,
-   "dir": "down",
-   "answer": "NEST",
-   "clue": "Home for hatchlings"
-  },
-  {
-   "n": 2,
-   "row": 1,
-   "col": 4,
+   "col": 2,
    "dir": "across",
-   "answer": "KEELE",
-   "clue": "Line 2 station one stop east of High Park"
-  },
-  {
-   "n": 3,
-   "row": 1,
-   "col": 7,
-   "dir": "down",
-   "answer": "LOCKE",
-   "clue": "Hamilton shopping street in Kirkendall that sounds like a fastener"
+   "answer": "PEW",
+   "clue": "Long bench in a church"
   },
   {
    "n": 4,
-   "row": 3,
-   "col": 2,
+   "row": 1,
+   "col": 1,
    "dir": "across",
-   "answer": "BOAT",
-   "clue": "Vessel you might row"
-  },
-  {
-   "n": 4,
-   "row": 3,
-   "col": 2,
-   "dir": "down",
-   "answer": "BRANT",
-   "clue": "Street whose namesake pier stretches 137 metres into Lake Ontario"
+   "answer": "SAVE",
+   "clue": "Stop a shot on goal"
   },
   {
    "n": 5,
-   "row": 3,
-   "col": 4,
-   "dir": "down",
-   "answer": "APRON",
-   "clue": "What the cook ties on"
+   "row": 2,
+   "col": 0,
+   "dir": "across",
+   "answer": "TAPES",
+   "clue": "Seals moving boxes with sticky strips before a move to Burlington"
   },
   {
    "n": 6,
-   "row": 5,
-   "col": 1,
+   "row": 3,
+   "col": 0,
    "dir": "across",
-   "answer": "FAIRVIEW",
-   "clue": "Street that takes you to Burlington GO at number 2101"
+   "answer": "AGENT",
+   "clue": "One who lists a Hamilton house for sale"
   },
   {
    "n": 7,
-   "row": 5,
-   "col": 6,
-   "dir": "down",
-   "answer": "INK",
-   "clue": "What fills a pen"
-  },
-  {
-   "n": 8,
-   "row": 5,
-   "col": 8,
-   "dir": "down",
-   "answer": "WATER",
-   "clue": "What fills a swimming pool"
-  },
-  {
-   "n": 9,
-   "row": 6,
-   "col": 0,
-   "dir": "down",
-   "answer": "CAR",
-   "clue": "One unit of a train"
-  },
-  {
-   "n": 10,
-   "row": 7,
+   "row": 4,
    "col": 0,
    "dir": "across",
-   "answer": "ALTON",
-   "clue": "Burlington library branch on Tim Dobbie Drive"
+   "answer": "DART",
+   "clue": "Small projectile thrown at a board"
+  },
+  {
+   "n": 5,
+   "row": 2,
+   "col": 0,
+   "dir": "down",
+   "answer": "TAD",
+   "clue": "A tiny bit"
+  },
+  {
+   "n": 4,
+   "row": 1,
+   "col": 1,
+   "dir": "down",
+   "answer": "SAGA",
+   "clue": "Long tale spanning generations"
+  },
+  {
+   "n": 1,
+   "row": 0,
+   "col": 2,
+   "dir": "down",
+   "answer": "PAPER",
+   "clue": "Kind of transfer a Burlington bus driver issues for cash"
+  },
+  {
+   "n": 2,
+   "row": 0,
+   "col": 3,
+   "dir": "down",
+   "answer": "EVENT",
+   "clue": "One listing on a Hamilton weekend calendar"
+  },
+  {
+   "n": 3,
+   "row": 0,
+   "col": 4,
+   "dir": "down",
+   "answer": "WEST",
+   "clue": "___ Harbour GO, a station on James Street North in Hamilton"
   }
  ]
 }

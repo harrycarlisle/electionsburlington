@@ -1,106 +1,94 @@
 {
  "id": "2026-11-01",
  "label": "November 2026",
- "title": "Tap and go",
+ "title": "Downtown details",
  "grid": [
-  "###PRESTO",
-  "###O#D#O#",
-  "W##ROGERS",
-  "AUNT#E#C#",
-  "R######H#",
-  "DROP#####",
-  "#O#A#####",
-  "#MARSH###",
-  "###K#####"
+  "ART##",
+  "COIN#",
+  "TAROT",
+  "#DEER",
+  "##SLY"
  ],
  "words": [
   {
    "n": 1,
    "row": 0,
-   "col": 3,
+   "col": 0,
    "dir": "across",
-   "answer": "PRESTO",
-   "clue": "Transit card with a magician’s exclamation for a name"
+   "answer": "ART",
+   "clue": "First word of the gallery name shortened to AGH in Hamilton"
+  },
+  {
+   "n": 4,
+   "row": 1,
+   "col": 0,
+   "dir": "across",
+   "answer": "COIN",
+   "clue": "A nickel or dime"
+  },
+  {
+   "n": 6,
+   "row": 2,
+   "col": 0,
+   "dir": "across",
+   "answer": "TAROT",
+   "clue": "Cards a fortune teller might read at a Hamilton fair"
+  },
+  {
+   "n": 8,
+   "row": 3,
+   "col": 1,
+   "dir": "across",
+   "answer": "DEER",
+   "clue": "Animal that might have antlers"
+  },
+  {
+   "n": 9,
+   "row": 4,
+   "col": 2,
+   "dir": "across",
+   "answer": "SLY",
+   "clue": "Crafty as a fox in a Burlington backyard"
   },
   {
    "n": 1,
    "row": 0,
-   "col": 3,
+   "col": 0,
    "dir": "down",
-   "answer": "PORT",
-   "clue": "Left side of a ship facing forward"
+   "answer": "ACT",
+   "clue": "Play a role onstage"
   },
   {
    "n": 2,
    "row": 0,
-   "col": 5,
+   "col": 1,
    "dir": "down",
-   "answer": "EDGE",
-   "clue": "Outer limit of a surface"
+   "answer": "ROAD",
+   "clue": "Lakeshore ___, Spencer Smith Park’s address"
   },
   {
    "n": 3,
    "row": 0,
-   "col": 7,
+   "col": 2,
    "dir": "down",
-   "answer": "TORCH",
-   "clue": "Flame carried in an Olympic relay"
-  },
-  {
-   "n": 4,
-   "row": 2,
-   "col": 0,
-   "dir": "down",
-   "answer": "WARD",
-   "clue": "___’s Island, a short ferry ride from the Toronto waterfront"
+   "answer": "TIRES",
+   "clue": "What a Burlington driver swaps for winter ones"
   },
   {
    "n": 5,
-   "row": 2,
+   "row": 1,
    "col": 3,
-   "dir": "across",
-   "answer": "ROGERS",
-   "clue": "Name above “Centre” at the Blue Jays’ home"
-  },
-  {
-   "n": 6,
-   "row": 3,
-   "col": 0,
-   "dir": "across",
-   "answer": "AUNT",
-   "clue": "Mother’s sister"
+   "dir": "down",
+   "answer": "NOEL",
+   "clue": "Christmas, in French (accent omitted)"
   },
   {
    "n": 7,
-   "row": 5,
-   "col": 0,
-   "dir": "across",
-   "answer": "DROP",
-   "clue": "Tiny amount from an eyedropper"
-  },
-  {
-   "n": 8,
-   "row": 5,
-   "col": 1,
+   "row": 2,
+   "col": 4,
    "dir": "down",
-   "answer": "ROM",
-   "clue": "Toronto museum that shares initials with read-only memory"
-  },
-  {
-   "n": 9,
-   "row": 5,
-   "col": 3,
-   "dir": "down",
-   "answer": "PARK",
-   "clue": "Leave the car in a space"
-  },
-  {
-   "n": 10,
-   "row": 7,
-   "col": 1,
-   "dir": "across",
-   "answer": "MARSH",
-   "clue": "What the wetland in Cootes Paradise is, in five letters"
+   "answer": "TRY",
+   "clue": "Give it a go"
   }
  ]
 }

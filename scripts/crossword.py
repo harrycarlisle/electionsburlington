@@ -1,176 +1,155 @@
-"""Daily, locally timed original mini crosswords. No network calls or runtime generation on a phone."""
-import json, random, re
-from pathlib import Path
+"""Build Burlington 5×5 editions from a local, curated supply of interlocking fills."""
+import json
+import re
+from collections import Counter
 from datetime import date, datetime, timedelta
+from pathlib import Path
 from zoneinfo import ZoneInfo
-from collections import defaultdict
 
-ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'games/crossword'
-DATA=OUT/'data'
-START=date(2026,12,27)
-LOCAL=ZoneInfo("America/Toronto")
-MONTHS=[date(2026,m,1) for m in range(1,13)]
-SEEDS=[
- ('ALDERSHOT','Westbound'), ('HENDRIE','Among the blooms'), ('HAMILTON','Steeltown'),
- ('PEARSON','Up in the air'), ('DUNDURN','A day at the castle'), ('BURLOAK','On the border'),
- ('BEACHWAY','A day by the lake'), ('OAKVILLE','The next stop east'), ('WESTDALE','Near campus'),
- ('SPENCER','Along the waterfront'), ('PRESTO','Tap and go'), ('APPLEBY','East end'),
- ('SKYWAY','Across the bay'), ('MOUNTAIN','Up the escarpment'), ('KIPLING','End of the line'),
- ('FAIRVIEW','The station approach'), ('ONTARIO','At the water’s edge'), ('LASALLE','Down to the marina'),
- ('COOTES','In the reeds'), ('BRONTE','A walk by the creek')]
-SPECIAL=dict(zip(MONTHS+[START+timedelta(i) for i in range(8)],SEEDS))
-VARIANTS=json.loads((ROOT/'scripts/crossword_alternates.json').read_text())
-DIRECTIONS={'across':(0,1),'down':(1,0)}
+ROOT = Path(__file__).resolve().parents[1]
+DATA = ROOT / 'games/crossword/data'
+START = date(2026, 12, 27)
+MONTHS = [date(2026, m, 1) for m in range(1, 13)]
+LOCAL = ZoneInfo('America/Toronto')
+DIRECTIONS = {'across': (0, 1), 'down': (1, 0)}
+
+
 def edition(now):
-    here=now.astimezone(LOCAL)
-    return here.date()-timedelta(days=int(here.hour<6))
+    here = now.astimezone(LOCAL)
+    return here.date() - timedelta(days=int(here.hour < 6))
+
+
+def require(condition, reason):
+    if not condition:
+        raise ValueError(reason)
+
+
+def slots(grid):
+    require(isinstance(grid, list) and len(grid) == 5 and
+            all(isinstance(s, str) and re.fullmatch('[A-Z#]{5}', s) for s in grid),
+            'Only five rows of five cells are allowed')
+    found = []
+    for direction in DIRECTIONS:
+        lines = grid if direction == 'across' else list(map(''.join, zip(*grid)))
+        for i, line in enumerate(lines):
+            runs = list(re.finditer('[A-Z]+', line))
+            require(len(runs) == 1 and len(runs[0][0]) >= 3, 'One 3–5 letter slot per row and column')
+            start = runs[0].start()
+            r, c = (i, start) if direction == 'across' else (start, i)
+            found.append((r, c, direction, runs[0][0]))
+    starts = sorted({(r, c) for r, c, _, _ in found})
+    for r, c, direction, word in found:
+        yield starts.index((r, c)) + 1, r, c, direction, word
+
 
 def load():
-    local=json.loads((ROOT/'scripts/crossword_local.json').read_text())
-    generic=[dict(zip(('answer','clue'),line.split('|'))) for line in (ROOT/'scripts/crossword_words.txt').read_text().splitlines() if line]
-    bank={}
-    for row in local+generic:
-        w=row['answer']
-        if w in bank or not re.fullmatch('[A-Z]{3,10}',w) or not row['clue'].strip(): raise ValueError(w)
-        if row in local and not row.get('source','').startswith('https://'):raise ValueError(w)
-        bank[w]=row['clue']
-    return bank,{r['answer'] for r in local}
+    book = json.loads((ROOT/'scripts/crossword_minis.json').read_text())
+    places = book['places']
+    for w, (clue, area, url) in places.items():
+        require(url.startswith('https://') and area in ('B', 'H', 'R') and clue.strip(), w)
+    # Context clues set ordinary wordplay locally. Place facts have source links.
+    local = {w: a[1] for w, a in {**places, **book['scenes']}.items()}
+    bank = {}
+    for key in dict.fromkeys(book['order'] + list(book['layouts'])):
+        extra = book['layouts'][key]
+        require(len(key) == 25, key)
+        grid = [key[i:i+5] for i in range(0, 25, 5)]
+        deck = []
+        coverage = Counter()
+        for n, row, col, direction, answer in slots(grid):
+            if answer in places:
+                clue = places[answer][0]
+            elif answer in extra.split():
+                clue = book['scenes'][answer][0]
+            else:
+                clue = book['fill'][answer]
+            if answer in places or answer in extra.split():
+                coverage[local[answer]] += 1
+            deck.append(dict(n=n, row=row, col=col, dir=direction, answer=answer, clue=clue))
+        require(coverage['B'] >= 2 and len(coverage) >= 2 and sum(coverage.values()) >= 5, key)
+        bank[key] = deck
+    return bank, local
 
-def conflicts(bank,w,used):
-    return any(re.search(r'\b'+a+r'\b',bank[w],re.I) or re.search(r'\b'+w+r'\b',bank[a],re.I) for a in used)
 
-def try_grid(pool,seed,bank,rng):
-    cells={}; placed=[];used=set()
-    def add(w,r,c,d):
-        dr,dc=DIRECTIONS[d]
-        for i,x in enumerate(w):
-            p=(r+dr*i,c+dc*i)
-            cells[p]=(x,'both' if p in cells else d)
-        placed.append((w,r,c,d))
-        used.add(w)
-    add(seed,0,0,'across')
-    low=left=high=0;right=len(seed)-1
-    while len(placed)<11:
-        candidates=[]
-        positions=list(cells.items())
-        rng.shuffle(positions)
-        checked=set()
-        for (y,x),(ch,orientation) in positions:
-            if orientation=='both':continue
-            d='down' if orientation=='across' else 'across'
-            dr,dc=DIRECTIONS[d]
-            for w,off in pool[ch]:
-                if w in used:continue
-                r=y-dr*off;c=x-dc*off
-                er=r+dr*(len(w)-1);ec=c+dc*(len(w)-1)
-                if (r-dr,c-dc) in cells or (er+dr,ec+dc) in cells:continue
-                height=max(er,high)-min(r,low)+1;width=max(ec,right)-min(c,left)+1
-                if width>10 or height>10:continue
-                token=(w,r,c,d)
-                if token in checked: continue
-                checked.add(token)
-                count=0
-                for i,v in enumerate(w):
-                    yy,xx=r+i*dr,c+i*dc
-                    if (yy,xx) in cells:
-                        if cells[yy,xx]!=(v,orientation):break
-                        count+=1
-                    elif (yy-dc,xx-dr) in cells or (yy+dc,xx+dr) in cells:break
-                else:
-                    gain=4.5*count + rng.random()*3.4 -.15*(height+width) - .16*abs(height-width)
-                    if len(placed)<5:gain+=.4*len(w)
-                    candidates.append((gain,token))
-        for _,(w,r,c,d) in sorted(candidates,reverse=True):
-            if not conflicts(bank,w,used):break
-        else:break
-        dr,dc=DIRECTIONS[d]
-        low,left,high,right=min(low,r),min(left,c),max(high,r+dr*(len(w)-1)),max(right,c+dc*(len(w)-1))
-        add(w,r,c,d)
-    grid=[''.join(cells.get((r,c),'#')[0] for c in range(left,right+1)) for r in range(low,high+1)]
-    starts=sorted(set((r,c) for _,r,c,d in placed))
-    words=[dict(n=starts.index((r,c))+1,row=r-low,col=c-left,dir=d,answer=w,clue=bank[w]) for w,r,c,d in placed]
-    return grid,sorted(words,key=lambda x:(x['n'],x['dir']))
+def validate(p, bank, local):
+    require(date.fromisoformat(p['id']).isoformat() == p['id'] and p['label'].strip() and p['title'].strip(), 'Edition metadata')
+    grid, deck = p['grid'], p['words']
+    actual = set(slots(grid))
+    key = ''.join(grid)
+    answers = {w['answer'] for w in deck}
+    require(len(deck) == len(answers) == len({w['clue'] for w in deck}) == 10, 'Duplicate or missing clue or answer')
+    require(actual == {(w['n'], w['row'], w['col'], w['dir'], w['answer']) for w in deck}, 'Number, start, answer or direction')
+    require(key in bank and {w['answer']:w['clue'] for w in deck} ==
+            {w['answer']:w['clue'] for w in bank[key]}, 'Unrecognised grid or clue')
+    coverage = Counter()
+    for n, r, c, d, w in actual:
+        dr, dc = DIRECTIONS[d]
+        for j, ch in enumerate(w):
+            a, b = r+dr*j, c+dc*j
+            require(grid[a][b] == ch, 'Bad crossing')
+            coverage[a,b] += 1
+    live = {(r,c) for r,s in enumerate(grid) for c,ch in enumerate(s) if ch != '#'}
+    require(set(coverage) == live and set(coverage.values()) == {2}, 'Unchecked or stray letter')
+    seen, stack = set(), [next(iter(live))]
+    while stack:
+        r,c = stack.pop()
+        if (r,c) in seen or (r,c) not in live:
+            continue
+        seen.add((r,c))
+        stack.extend([(r+1,c),(r-1,c),(r,c-1),(r,c+1)])
+    require(seen == live, 'Disconnected grid')
+    return len(live)
 
-def validate(p,bank,local):
-    g=p['grid']; deck=p['words']; used={x['answer'] for x in deck}
-    assert 8<=len(deck)==len(used) and len(local&used)>=4
-    assert all(len(s)==len(g[0]) and re.fullmatch('[A-Z#]+',s) for s in g)
-    actual=set()
-    for d,rows in [('across',g),('down',[''.join(x) for x in zip(*g)])]:
-        for i,s in enumerate(rows):
-            for match in re.finditer('[A-Z]{2,}',s):
-                r,c=(i,match.start()) if d=='across' else (match.start(),i)
-                actual.add((match[0],r,c,d))
-    assert actual=={(x['answer'],x['row'],x['col'],x['dir']) for x in deck}
-    indexes=sorted({(x['row'],x['col']) for x in deck})
-    by_cell=defaultdict(set)
-    for x in deck:
-        w=x['answer']
-        assert x['clue'] in (bank[w],VARIANTS.get(w)) and x['clue'] and indexes[x['n']-1]==(x['row'],x['col'])
-        assert not conflicts(bank,w,used-{w})
-        a,b=DIRECTIONS[x['dir']]
-        for k,ch in enumerate(w):
-            pos=x['row']+a*k,x['col']+b*k
-            assert g[pos[0]][pos[1]]==ch
-            by_cell[pos].add(w)
-    assert len(by_cell)==sum(ch!='#' for line in g for ch in line)
-    reach={deck[0]['answer']}
-    for _ in deck:
-        for group in by_cell.values():
-            if group&reach:reach.update(group)
-    assert reach==used
-    return sum(len(e)==2 for e in by_cell.values())
 
-def create(day,previous,bank,local):
-    rng=random.Random(day.isoformat())
-    avoid={v[0] for v in SPECIAL.values()}
-    eligible=sorted(set(bank)-{w['answer'] for p in previous[-16:] for w in p['words']})
-    if day<=START+timedelta(days=7):eligible=[w for w in eligible if w not in avoid]
-    if day in SPECIAL: seed,title=SPECIAL[day]
-    else: seed,title=rng.choice([w for w in eligible if w in local and 5<=len(w)<=9]),'Lakeshore Mini № '+str((day-START).days+1)
-    best=None
-    for attempt in range(55):
-        pool=defaultdict(list)
-        selection=[]
-        for choices,limit in [(sorted(local.intersection(eligible)),32),([w for w in eligible if w not in local],30)]:
-            selection.extend(rng.sample(choices,min(len(choices),limit)))
-        for w in selection:
-            for i,ch in enumerate(w):pool[ch].append((w,i))
-        grid,words=try_grid(pool,seed,bank,rng)
-        local_count=sum(w['answer'] in local for w in words)
-        if len(words)<8 or local_count<4 or (previous and any(p['grid']==grid for p in previous)):continue
-        label=day.strftime('%B %Y') if day in MONTHS else f'{day:%A, %B} {day.day}, {day.year}'
-        puzzle=dict(id=day.isoformat(),label=label,title=title,grid=grid,words=words)
-        cross=validate(puzzle,bank,local)
-        score=cross*3+len(words)+min(local_count,5)+sum(len(w['answer']) for w in words)*.2-len(grid)*len(grid[0])*.07
-        if best is None or score>best[0]:best=(score,puzzle)
-        if attempt>=9 and best[0]>57:break
-    if not best:raise ValueError('No connected verified puzzle for '+str(day))
-    return best[1]
+def create(day, previous, bank, local):
+    # Layout order is part of the bank. The first available fully checked
+    # fill keeps the rolling answer window intact even if an editor swaps a day.
+    used = {''.join(x['grid']) for x in previous}
+    recent = {w['answer'] for p in previous[-16:] for w in p['words']}
+    key = next((k for k,deck in bank.items() if k not in used and
+                recent.isdisjoint(w['answer'] for w in deck)), None)
+    require(key, 'Add unused 5×5 layouts without answers from the last 16 editions.')
+    label = f'{day:%A, %B} {day.day}, {day.year}'
+    p = dict(id=day.isoformat(), label=label, title='Lakeshore Mini № '+str((day-START).days+1),
+             grid=[key[i:i+5] for i in range(0,25,5)], words=bank[key])
+    validate(p, bank, local)
+    return p
 
-def write(path,doc):
-    path.parent.mkdir(parents=True,exist_ok=True)
-    if not path.exists() or path.read_text()!=doc:path.write_text(doc)
+
+def write(path, text):
+    if not path.exists() or path.read_text() != text:
+        path.write_text(text)
+
+
 def build(today):
-    bank,local=load()
-    days=MONTHS+[START+timedelta(days=i) for i in range((today-START).days+8)]
-    archive=[]; index={}
-    for day in days:
-        path=DATA/(day.isoformat()+'.json')
-        p=json.loads(path.read_text()) if path.exists() else create(day,archive,bank,local)
-        assert p['id']==day.isoformat()
-        validate(p,bank,local)
-        assert all(p['grid']!=old['grid'] for old in archive)
+    bank, local = load()
+    # Keep every reserved date, including any beyond this week's buffer.
+    dates = set(MONTHS) | {START+timedelta(days=i) for i in range((today-START).days+8)}
+    dates.update(date.fromisoformat(p.stem) for p in DATA.glob('20*.json'))
+    dates.update(map(date.fromisoformat,json.loads((DATA/'calendar.json').read_text())))
+    archive, index, missing = [], {}, []
+    for day in sorted(dates):
+        path = DATA/(day.isoformat()+'.json')
+        if path.exists():
+            p = json.loads(path.read_text())
+        else:
+            require(day >= START, 'A monthly archive file is missing')
+            p = create(day, archive, bank, local)
+            missing.append((path, p))
+        require(p['id'] == day.isoformat(), 'Wrong edition')
+        validate(p, bank, local)
+        require(all(p['grid'] != old['grid'] for old in archive), 'Repeated board')
         archive.append(p)
-        if not path.exists(): write(path,json.dumps(p,ensure_ascii=False,indent=1)+'\n')
-        if day>=START:index[day.isoformat()]='/games/crossword/data/'+path.name
-    write(DATA/'calendar.json',json.dumps(index,indent=2)+'\n')
+        if day >= START:
+            index[p['id']] = '/games/crossword/data/'+path.name
+    for path,p in missing:
+        write(path, json.dumps(p,ensure_ascii=False,indent=1)+'\n')
+    write(DATA/'calendar.json', json.dumps(index,indent=2)+'\n')
+    print(len(archive), 'checked 5×5 boards through', archive[-1]['id'], len(bank)-len(archive), 'unused grids')
     return archive
-if __name__=='__main__':
-    today=edition(datetime.now(LOCAL))
-    puzzles=build(today)
-    print(len(puzzles),'boards checked, through',puzzles[-1]['id'])
-    if (ROOT/'scripts/crossword_pages.py').exists():
-        from crossword_pages import pages
-        pages(puzzles,today)
+
+
+if __name__ == '__main__':
+    from crossword_pages import pages
+    today = edition(datetime.now(LOCAL))
+    pages(build(today), today)

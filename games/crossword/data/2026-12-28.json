@@ -3,104 +3,92 @@
  "label": "Monday, December 28, 2026",
  "title": "Up the escarpment",
  "grid": [
-  "####C#####",
-  "#M#BRIDGE#",
-  "TIM#O##A##",
-  "#M##S##RBG",
-  "HIT#SLED##",
-  "#C###E#E##",
-  "MOUNTAIN##",
-  "#####F####",
-  "#HILLS####"
+  "GEL##",
+  "EDEN#",
+  "TIGER",
+  "#TIME",
+  "##TOP"
  ],
  "words": [
   {
    "n": 1,
    "row": 0,
-   "col": 4,
-   "dir": "down",
-   "answer": "CROSS",
-   "clue": "Avenue in the address of Oakville GO"
-  },
-  {
-   "n": 2,
-   "row": 1,
-   "col": 1,
-   "dir": "down",
-   "answer": "MIMICO",
-   "clue": "Toronto GO station on Royal York Road"
-  },
-  {
-   "n": 3,
-   "row": 1,
-   "col": 3,
+   "col": 0,
    "dir": "across",
-   "answer": "BRIDGE",
-   "clue": "Structure spanning two banks"
+   "answer": "GEL",
+   "clue": "Hair product that holds a style"
   },
   {
    "n": 4,
    "row": 1,
-   "col": 7,
-   "dir": "down",
-   "answer": "GARDEN",
-   "clue": "Burlington’s old agricultural nickname, “___ of Canada”"
-  },
-  {
-   "n": 5,
-   "row": 2,
    "col": 0,
    "dir": "across",
-   "answer": "TIM",
-   "clue": "First name on the coffee chain that got its start in east Hamilton"
+   "answer": "EDEN",
+   "clue": "Glen ___, the ski hill at Kelso"
   },
   {
    "n": 6,
-   "row": 3,
-   "col": 7,
-   "dir": "across",
-   "answer": "RBG",
-   "clue": "Three letters for the gardens shared by Burlington and Hamilton"
-  },
-  {
-   "n": 7,
-   "row": 4,
+   "row": 2,
    "col": 0,
    "dir": "across",
-   "answer": "HIT",
-   "clue": "Single, double or triple in baseball"
+   "answer": "TIGER",
+   "clue": "Big cat with black stripes"
   },
   {
    "n": 8,
-   "row": 4,
-   "col": 4,
+   "row": 3,
+   "col": 1,
    "dir": "across",
-   "answer": "SLED",
-   "clue": "Vehicle pulled by huskies"
+   "answer": "TIME",
+   "clue": "What a Hamilton runner checks at the finish line"
   },
   {
    "n": 9,
    "row": 4,
-   "col": 5,
-   "dir": "down",
-   "answer": "LEAFS",
-   "clue": "Unusual plural on a Toronto hockey sweater"
+   "col": 2,
+   "dir": "across",
+   "answer": "TOP",
+   "clue": "Highest spot on a Burlington podium"
   },
   {
-   "n": 10,
-   "row": 6,
+   "n": 1,
+   "row": 0,
    "col": 0,
-   "dir": "across",
-   "answer": "MOUNTAIN",
-   "clue": "What Hamiltonians call the upper city"
+   "dir": "down",
+   "answer": "GET",
+   "clue": "“How do I ___ to Burlington GO?”"
   },
   {
-   "n": 11,
-   "row": 8,
+   "n": 2,
+   "row": 0,
    "col": 1,
-   "dir": "across",
-   "answer": "HILLS",
-   "clue": "Second half of the library branch name at 2255 Brant Street"
+   "dir": "down",
+   "answer": "EDIT",
+   "clue": "Tighten a draft"
+  },
+  {
+   "n": 3,
+   "row": 0,
+   "col": 2,
+   "dir": "down",
+   "answer": "LEGIT",
+   "clue": "On the level, informally"
+  },
+  {
+   "n": 5,
+   "row": 1,
+   "col": 3,
+   "dir": "down",
+   "answer": "NEMO",
+   "clue": "Mount ___, a Burlington conservation area with a fishy name"
+  },
+  {
+   "n": 7,
+   "row": 2,
+   "col": 4,
+   "dir": "down",
+   "answer": "REP",
+   "clue": "One lift in a set, for short"
   }
  ]
 }

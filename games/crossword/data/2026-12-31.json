@@ -1,106 +1,94 @@
 {
  "id": "2026-12-31",
  "label": "Thursday, December 31, 2026",
- "title": "At the water’s edge",
+ "title": "By the harbour",
  "grid": [
-  "#######C#",
-  "######FOX",
-  "##CATS#U#",
-  "#####K#R#",
-  "#B##FIFTY",
-  "#E##E#L#Y",
-  "ONTARIO#Z",
-  "#C##R#O##",
-  "#H##YORK#"
+  "##ABS",
+  "#GLEE",
+  "HAIDA",
+  "AGES#",
+  "DEN##"
  ],
  "words": [
   {
    "n": 1,
    "row": 0,
-   "col": 7,
-   "dir": "down",
-   "answer": "COURT",
-   "clue": "Place to play tennis"
-  },
-  {
-   "n": 2,
-   "row": 1,
-   "col": 6,
-   "dir": "across",
-   "answer": "FOX",
-   "clue": "Terry honoured by a monument in Spencer Smith Park"
-  },
-  {
-   "n": 3,
-   "row": 2,
    "col": 2,
    "dir": "across",
-   "answer": "CATS",
-   "clue": "Second half of Hamilton’s hyphenated CFL team name"
+   "answer": "ABS",
+   "clue": "Muscles worked by crunches, for short"
   },
   {
    "n": 4,
-   "row": 2,
-   "col": 5,
-   "dir": "down",
-   "answer": "SKI",
-   "clue": "Glide down Glen Eden’s slopes on two boards"
+   "row": 1,
+   "col": 1,
+   "dir": "across",
+   "answer": "GLEE",
+   "clue": "Delight at a snow day in Burlington"
   },
   {
    "n": 5,
-   "row": 4,
-   "col": 1,
-   "dir": "down",
-   "answer": "BENCH",
-   "clue": "Park seat with room for two"
-  },
-  {
-   "n": 6,
-   "row": 4,
-   "col": 4,
+   "row": 2,
+   "col": 0,
    "dir": "across",
-   "answer": "FIFTY",
-   "clue": "Number in the name of a conservation area near Winona"
+   "answer": "HAIDA",
+   "clue": "HMCS ___, the museum ship at Hamilton’s Pier 9"
   },
   {
    "n": 6,
-   "row": 4,
-   "col": 4,
-   "dir": "down",
-   "answer": "FERRY",
-   "clue": "Boat carrying passengers across water"
+   "row": 3,
+   "col": 0,
+   "dir": "across",
+   "answer": "AGES",
+   "clue": "“I haven’t seen you in ___!”"
   },
   {
    "n": 7,
    "row": 4,
-   "col": 6,
-   "dir": "down",
-   "answer": "FLOOR",
-   "clue": "What a mop cleans"
-  },
-  {
-   "n": 8,
-   "row": 4,
-   "col": 8,
-   "dir": "down",
-   "answer": "YYZ",
-   "clue": "Three letters on a luggage tag for Pearson"
-  },
-  {
-   "n": 9,
-   "row": 6,
    "col": 0,
    "dir": "across",
-   "answer": "ONTARIO",
-   "clue": "Lake beneath the Brant Street Pier"
+   "answer": "DEN",
+   "clue": "A fox’s home"
   },
   {
-   "n": 10,
-   "row": 8,
+   "n": 5,
+   "row": 2,
+   "col": 0,
+   "dir": "down",
+   "answer": "HAD",
+   "clue": "“We ___ a blast at the Burlington waterfront!”"
+  },
+  {
+   "n": 4,
+   "row": 1,
+   "col": 1,
+   "dir": "down",
+   "answer": "GAGE",
+   "clue": "Hamilton’s ___ Park with a tropical greenhouse and marble fountain"
+  },
+  {
+   "n": 1,
+   "row": 0,
+   "col": 2,
+   "dir": "down",
+   "answer": "ALIEN",
+   "clue": "Visitor from another planet"
+  },
+  {
+   "n": 2,
+   "row": 0,
+   "col": 3,
+   "dir": "down",
+   "answer": "BEDS",
+   "clue": "Garden plots or places to sleep"
+  },
+  {
+   "n": 3,
+   "row": 0,
    "col": 4,
-   "dir": "across",
-   "answer": "YORK",
-   "clue": "Union Station concourse that’s also a former Toronto name"
+   "dir": "down",
+   "answer": "SEA",
+   "clue": "Where a Hamilton ship may head via the St. Lawrence"
   }
  ]
 }

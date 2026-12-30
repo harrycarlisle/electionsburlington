@@ -39,7 +39,10 @@
 
   function prepare(data) {
     const {grid,words,id} = data;
-    const width = grid[0].length;
+    if (!Array.isArray(grid) || grid.length !== 5 || !Array.isArray(words) || words.length !== 10 ||
+        grid.some(row => typeof row !== 'string' || !/^[A-Z#]{5}$/.test(row)) ||
+        new Set(words.map(w=>w.answer)).size !== 10) throw Error('Expected a 5×5 mini');
+    const width = 5;
     if (!/^\d{4}-\d{2}-\d{2}$/.test(id) || !words.length ||
         grid.some(row => row.length !== width || /[^A-Z#]/.test(row))) throw Error('Invalid grid');
     const tiles = [...grid.join('')].map((answer,i) => ({answer,i,entries:[],value:''}));
@@ -59,7 +62,14 @@
       });
       return entry;
     }).sort((a,b)=>a.dir.localeCompare(b.dir) || a.n - b.n);
-    if (play.some(t=>!t.entries.length)) throw Error('Missing entry');
+    const starts = [...new Set(entries.map(e=>e.row*width+e.col))].sort((a,b)=>a-b);
+    if (play.some(t=>t.entries.length !== 2 || t.entries[0].dir===t.entries[1].dir) ||
+        entries.some(e=>e.cells.length<3 || e.cells.length>5 ||
+          e.n!==starts.indexOf(e.row*width+e.col)+1 ||
+          !Number.isInteger(e.col) || !Number.isInteger(e.row) ||
+          (e.dir==='across' ? grid[e.row].split('#').indexOf(e.answer)<0 :
+           grid.map(r=>r[e.col]).join('').split('#').indexOf(e.answer)<0)))
+      throw Error('Incomplete mini');
     return {tiles,entries,play,width};
   }
 
@@ -82,7 +92,7 @@
   }
 
   function player(data,{tiles,entries,play,width}) {
-    const key = 'bn-crossword-v1-' + data.id;
+    const key = 'bn-crossword-mini-v2-' + data.id;
     const signature = data.grid.join('/');
     let canSave = true;
     let active = entries[0], cursor = active.cells[0], checked = false;
@@ -146,7 +156,7 @@
 
     const board = el('div','cw-board');
     board.setAttribute('role','group');
-    board.setAttribute('aria-label','Crossword grid. Arrow keys move. Space changes direction at a crossing.');
+    board.setAttribute('aria-label','Five by five crossword. Arrow keys move. Space changes direction at a crossing.');
     board.style.setProperty('--cols',width);
     board.style.setProperty('--rows',data.grid.length);
     for (const tile of tiles) {
@@ -266,7 +276,8 @@
         finishNote.textContent=entries.length+' answers · '+(hints ? hints+' revealed '+(hints===1?'letter':'letters'):'Solved without reveals');
       }
       save();
-      note.textContent=canSave ? 'Progress saves on this device.' : 'Progress cannot be saved in this browser.';
+      note.hidden=canSave;
+      if(!canSave)note.textContent='This browser can’t save your progress.';
       if (focus) {
         cursor.node.focus({preventScroll:true});
         if (!complete && matchMedia('(max-width:820px)').matches) {

@@ -1,107 +1,94 @@
 {
  "id": "2026-08-01",
  "label": "August 2026",
- "title": "The next stop east",
+ "title": "Up in the air",
  "grid": [
-  "R###W#ROSE",
-  "ANKLE#O#N#",
-  "P###LAYTON",
-  "T###L#A#W#",
-  "OAKVILLE##",
-  "R###N###V#",
-  "####G###A#",
-  "####TRAIN#",
-  "##ZOO#####",
-  "####N#####"
+  "JET##",
+  "AXIS#",
+  "BARON",
+  "#MERE",
+  "##DEW"
  ],
  "words": [
   {
    "n": 1,
    "row": 0,
    "col": 0,
-   "dir": "down",
-   "answer": "RAPTOR",
-   "clue": "Type of bird cared for at Mountsberg’s namesake centre"
-  },
-  {
-   "n": 2,
-   "row": 0,
-   "col": 4,
-   "dir": "down",
-   "answer": "WELLINGTON",
-   "clue": "___ Square, the village that joined Port Nelson in 1873"
-  },
-  {
-   "n": 3,
-   "row": 0,
-   "col": 6,
    "dir": "across",
-   "answer": "ROSE",
-   "clue": "Flower with a showpiece garden at Hendrie Park"
-  },
-  {
-   "n": 3,
-   "row": 0,
-   "col": 6,
-   "dir": "down",
-   "answer": "ROYAL",
-   "clue": "First word on the sign at the Botanical Gardens on Plains Road"
+   "answer": "JET",
+   "clue": "___ fighter pointing skyward outside Hamilton’s warplane museum"
   },
   {
    "n": 4,
-   "row": 0,
-   "col": 8,
-   "dir": "down",
-   "answer": "SNOW",
-   "clue": "Precipitation that falls in flakes"
-  },
-  {
-   "n": 5,
    "row": 1,
    "col": 0,
    "dir": "across",
-   "answer": "ANKLE",
-   "clue": "Joint supported by a high skate boot"
+   "answer": "AXIS",
+   "clue": "Line a spinning globe turns around"
   },
   {
    "n": 6,
    "row": 2,
-   "col": 4,
-   "dir": "across",
-   "answer": "LAYTON",
-   "clue": "Jack whose name greets Toronto Island ferry passengers"
-  },
-  {
-   "n": 7,
-   "row": 4,
    "col": 0,
    "dir": "across",
-   "answer": "OAKVILLE",
-   "clue": "GO stop at 214 Cross Avenue"
+   "answer": "BARON",
+   "clue": "Noble title hidden in “Burlington bar on Brant”"
   },
   {
    "n": 8,
-   "row": 5,
-   "col": 8,
-   "dir": "down",
-   "answer": "VAN",
-   "clue": "Vehicle with sliding doors"
+   "row": 3,
+   "col": 1,
+   "dir": "across",
+   "answer": "MERE",
+   "clue": "Nothing more than"
   },
   {
    "n": 9,
-   "row": 7,
-   "col": 4,
-   "dir": "across",
-   "answer": "TRAIN",
-   "clue": "Vehicle with a locomotive"
-  },
-  {
-   "n": 10,
-   "row": 8,
+   "row": 4,
    "col": 2,
    "dir": "across",
-   "answer": "ZOO",
-   "clue": "Toronto attraction where admission gets you a day among animals"
+   "answer": "DEW",
+   "clue": "Morning moisture on grass"
+  },
+  {
+   "n": 1,
+   "row": 0,
+   "col": 0,
+   "dir": "down",
+   "answer": "JAB",
+   "clue": "Quick straight punch at a Burlington boxing gym"
+  },
+  {
+   "n": 2,
+   "row": 0,
+   "col": 1,
+   "dir": "down",
+   "answer": "EXAM",
+   "clue": "Big test at the end of a course"
+  },
+  {
+   "n": 3,
+   "row": 0,
+   "col": 2,
+   "dir": "down",
+   "answer": "TIRED",
+   "clue": "Worn out after climbing Hamilton’s escarpment stairs"
+  },
+  {
+   "n": 5,
+   "row": 1,
+   "col": 3,
+   "dir": "down",
+   "answer": "SORE",
+   "clue": "How muscles may feel after a workout"
+  },
+  {
+   "n": 7,
+   "row": 2,
+   "col": 4,
+   "dir": "down",
+   "answer": "NEW",
+   "clue": "___ Street, home to Burlington’s Central library"
   }
  ]
 }

@@ -1,107 +1,94 @@
 {
  "id": "2026-06-01",
  "label": "June 2026",
- "title": "On the border",
+ "title": "Harbour colours",
  "grid": [
-  "####DOCKS#",
-  "########U#",
-  "###GOLDEN#",
-  "##W#T##D##",
-  "WHEAT##G##",
-  "##S#ANGELA",
-  "##T#W##W#L",
-  "###HAIDA#A",
-  "#######L#R",
-  "#BURLOAK#M"
+  "##BAY",
+  "#RACE",
+  "TOKEN",
+  "APES#",
+  "RED##"
  ],
  "words": [
   {
    "n": 1,
    "row": 0,
-   "col": 4,
+   "col": 2,
    "dir": "across",
-   "answer": "DOCKS",
-   "clue": "What LaSalle’s floating breakwater shields from waves"
-  },
-  {
-   "n": 2,
-   "row": 0,
-   "col": 8,
-   "dir": "down",
-   "answer": "SUN",
-   "clue": "Source of daylight"
-  },
-  {
-   "n": 3,
-   "row": 2,
-   "col": 3,
-   "dir": "across",
-   "answer": "GOLDEN",
-   "clue": "___ Horseshoe, the region curving around western Lake Ontario"
+   "answer": "BAY",
+   "clue": "Hamilton’s ___ Street North, or a sheltered inlet"
   },
   {
    "n": 4,
-   "row": 2,
-   "col": 4,
-   "dir": "down",
-   "answer": "OTTAWA",
-   "clue": "Hamilton’s historic fabric street with a capital name"
+   "row": 1,
+   "col": 1,
+   "dir": "across",
+   "answer": "RACE",
+   "clue": "Contest with a finish line"
   },
   {
    "n": 5,
    "row": 2,
-   "col": 7,
-   "dir": "down",
-   "answer": "EDGEWALK",
-   "clue": "Harnessed stroll around the outside of the CN Tower"
+   "col": 0,
+   "dir": "across",
+   "answer": "TOKEN",
+   "clue": "A small gift of thanks from a Burlington volunteer group"
   },
   {
    "n": 6,
    "row": 3,
-   "col": 2,
-   "dir": "down",
-   "answer": "WEST",
-   "clue": "Direction of sunset"
+   "col": 0,
+   "dir": "across",
+   "answer": "APES",
+   "clue": "Copies someone’s mannerisms"
   },
   {
    "n": 7,
    "row": 4,
    "col": 0,
    "dir": "across",
-   "answer": "WHEAT",
-   "clue": "Grain Burlington shipped to Europe after the timber boom"
+   "answer": "RED",
+   "clue": "Light that stops traffic on Guelph Line"
   },
   {
-   "n": 8,
-   "row": 5,
-   "col": 4,
-   "dir": "across",
-   "answer": "ANGELA",
-   "clue": "First name on Burlington’s Coughlan pool"
-  },
-  {
-   "n": 9,
-   "row": 5,
-   "col": 9,
+   "n": 5,
+   "row": 2,
+   "col": 0,
    "dir": "down",
-   "answer": "ALARM",
-   "clue": "Morning noise you can snooze"
+   "answer": "TAR",
+   "clue": "Sticky black roofing material"
   },
   {
-   "n": 10,
-   "row": 7,
-   "col": 3,
-   "dir": "across",
-   "answer": "HAIDA",
-   "clue": "HMCS ___, the museum ship at Hamilton’s Pier 9"
-  },
-  {
-   "n": 11,
-   "row": 9,
+   "n": 4,
+   "row": 1,
    "col": 1,
-   "dir": "across",
-   "answer": "BURLOAK",
-   "clue": "Drive leading to Bronte Creek’s day-use area"
+   "dir": "down",
+   "answer": "ROPE",
+   "clue": "Thick cord for tying up a boat"
+  },
+  {
+   "n": 1,
+   "row": 0,
+   "col": 2,
+   "dir": "down",
+   "answer": "BAKED",
+   "clue": "Made in the oven at a Hamilton pastry shop"
+  },
+  {
+   "n": 2,
+   "row": 0,
+   "col": 3,
+   "dir": "down",
+   "answer": "ACES",
+   "clue": "Tennis serves that go untouched for points"
+  },
+  {
+   "n": 3,
+   "row": 0,
+   "col": 4,
+   "dir": "down",
+   "answer": "YEN",
+   "clue": "Cash for a Hamilton traveller’s trip to Tokyo"
   }
  ]
 }

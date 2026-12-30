@@ -1,107 +1,94 @@
 {
  "id": "2026-12-29",
  "label": "Tuesday, December 29, 2026",
- "title": "End of the line",
+ "title": "Where the street meets the water",
  "grid": [
-  "#####S####",
-  "###KIPLING",
-  "###E#R###A",
-  "MAIL#U###T",
-  "###S#CANOE",
-  "##VOTE####",
-  "##I#R#####",
-  "#KAYAK####",
-  "####I#####",
-  "#MILL#####"
+  "##BOA",
+  "#TOWN",
+  "BRANT",
+  "OURS#",
+  "WED##"
  ],
  "words": [
   {
    "n": 1,
    "row": 0,
-   "col": 5,
-   "dir": "down",
-   "answer": "SPRUCE",
-   "clue": "___ Lane Farm House, a historic stop at Bronte Creek"
-  },
-  {
-   "n": 2,
-   "row": 1,
-   "col": 3,
+   "col": 2,
    "dir": "across",
-   "answer": "KIPLING",
-   "clue": "Western end of the Bloor–Danforth subway"
-  },
-  {
-   "n": 2,
-   "row": 1,
-   "col": 3,
-   "dir": "down",
-   "answer": "KELSO",
-   "clue": "Conservation Halton park that doubles as a ski hill"
-  },
-  {
-   "n": 3,
-   "row": 1,
-   "col": 9,
-   "dir": "down",
-   "answer": "GATE",
-   "clue": "Opening in a fence"
+   "answer": "BOA",
+   "clue": "Feathered wrap for the shoulders"
   },
   {
    "n": 4,
-   "row": 3,
-   "col": 0,
+   "row": 1,
+   "col": 1,
    "dir": "across",
-   "answer": "MAIL",
-   "clue": "What a postal carrier brings"
+   "answer": "TOWN",
+   "clue": "Small urban community"
   },
   {
    "n": 5,
-   "row": 4,
-   "col": 5,
+   "row": 2,
+   "col": 0,
    "dir": "across",
-   "answer": "CANOE",
-   "clue": "Open boat paddled with a single blade at Princess Point"
+   "answer": "BRANT",
+   "clue": "Which Burlington street gives its name to the pier?"
   },
   {
    "n": 6,
-   "row": 5,
-   "col": 2,
+   "row": 3,
+   "col": 0,
    "dir": "across",
-   "answer": "VOTE",
-   "clue": "Cast a ballot"
-  },
-  {
-   "n": 6,
-   "row": 5,
-   "col": 2,
-   "dir": "down",
-   "answer": "VIA",
-   "clue": "Three letters on intercity trains at Union"
+   "answer": "OURS",
+   "clue": "“Hamilton won! The trophy is ___!”"
   },
   {
    "n": 7,
-   "row": 5,
+   "row": 4,
+   "col": 0,
+   "dir": "across",
+   "answer": "WED",
+   "clue": "Tie the knot"
+  },
+  {
+   "n": 5,
+   "row": 2,
+   "col": 0,
+   "dir": "down",
+   "answer": "BOW",
+   "clue": "Front of a ship"
+  },
+  {
+   "n": 4,
+   "row": 1,
+   "col": 1,
+   "dir": "down",
+   "answer": "TRUE",
+   "clue": "“___ or false?” at a Burlington trivia night"
+  },
+  {
+   "n": 1,
+   "row": 0,
+   "col": 2,
+   "dir": "down",
+   "answer": "BOARD",
+   "clue": "___ games, like the ones you can borrow from Burlington’s library"
+  },
+  {
+   "n": 2,
+   "row": 0,
+   "col": 3,
+   "dir": "down",
+   "answer": "OWNS",
+   "clue": "Has the deed to"
+  },
+  {
+   "n": 3,
+   "row": 0,
    "col": 4,
    "dir": "down",
-   "answer": "TRAIL",
-   "clue": "Marked route through woods"
-  },
-  {
-   "n": 8,
-   "row": 7,
-   "col": 1,
-   "dir": "across",
-   "answer": "KAYAK",
-   "clue": "Boat paddled with a double blade"
-  },
-  {
-   "n": 9,
-   "row": 9,
-   "col": 1,
-   "dir": "across",
-   "answer": "MILL",
-   "clue": "Ruins of one stand beside Hilton Falls"
+   "answer": "ANT",
+   "clue": "Tiny six-legged picnic thief at Hamilton’s Bayfront Park"
   }
  ]
 }

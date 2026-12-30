@@ -3,105 +3,92 @@
  "label": "Tuesday, January 5, 2027",
  "title": "Lakeshore Mini № 10",
  "grid": [
-  "###A#PICK#",
-  "###G####I#",
-  "##CHISHOLM",
-  "##R###E#B#",
-  "PEARSON#R#",
-  "I#W###D#I#",
-  "E#F###R#D#",
-  "ROOF#TIME#",
-  "##R###E###",
-  "##DART####"
+  "##PRO",
+  "#GLOW",
+  "TEASE",
+  "ANTE#",
+  "BEE##"
  ],
  "words": [
   {
    "n": 1,
    "row": 0,
-   "col": 3,
-   "dir": "down",
-   "answer": "AGH",
-   "clue": "Three letters for Hamilton’s art gallery, founded in 1914"
-  },
-  {
-   "n": 2,
-   "row": 0,
-   "col": 5,
+   "col": 2,
    "dir": "across",
-   "answer": "PICK",
-   "clue": "Small tool for plucking guitar strings"
-  },
-  {
-   "n": 3,
-   "row": 0,
-   "col": 8,
-   "dir": "down",
-   "answer": "KILBRIDE",
-   "clue": "Burlington library branch on Panton Street"
+   "answer": "PRO",
+   "clue": "Opposite of a con in a debate"
   },
   {
    "n": 4,
-   "row": 2,
-   "col": 2,
+   "row": 1,
+   "col": 1,
    "dir": "across",
-   "answer": "CHISHOLM",
-   "clue": "Colonel William who bought land at the mouth of Sixteen Mile Creek in 1827"
-  },
-  {
-   "n": 4,
-   "row": 2,
-   "col": 2,
-   "dir": "down",
-   "answer": "CRAWFORD",
-   "clue": "Halton lake whose sediment preserves a record year by year"
+   "answer": "GLOW",
+   "clue": "Soft light from the windows of a Burlington home"
   },
   {
    "n": 5,
    "row": 2,
-   "col": 6,
-   "dir": "down",
-   "answer": "HENDRIE",
-   "clue": "Burlington park with the Rose Garden and Teahouse"
-  },
-  {
-   "n": 6,
-   "row": 4,
    "col": 0,
    "dir": "across",
-   "answer": "PEARSON",
-   "clue": "Toronto-area airport served by the 900 Airport Express"
+   "answer": "TEASE",
+   "clue": "Poke fun at"
   },
   {
    "n": 6,
-   "row": 4,
+   "row": 3,
    "col": 0,
-   "dir": "down",
-   "answer": "PIER",
-   "clue": "What you can walk out on at the foot of Brant Street"
+   "dir": "across",
+   "answer": "ANTE",
+   "clue": "Opening stake at a Hamilton poker night"
   },
   {
    "n": 7,
-   "row": 7,
+   "row": 4,
    "col": 0,
    "dir": "across",
-   "answer": "ROOF",
-   "clue": "Where a chimney sticks out"
+   "answer": "BEE",
+   "clue": "Buzzing pollinator in a Royal Botanical Gardens guide"
   },
   {
-   "n": 8,
-   "row": 7,
-   "col": 5,
-   "dir": "across",
-   "answer": "TIME",
-   "clue": "What a clock tells"
+   "n": 5,
+   "row": 2,
+   "col": 0,
+   "dir": "down",
+   "answer": "TAB",
+   "clue": "Running bill at a Hamilton pub"
   },
   {
-   "n": 9,
-   "row": 9,
+   "n": 4,
+   "row": 1,
+   "col": 1,
+   "dir": "down",
+   "answer": "GENE",
+   "clue": "Unit of heredity"
+  },
+  {
+   "n": 1,
+   "row": 0,
    "col": 2,
-   "dir": "across",
-   "answer": "DART",
-   "clue": "Small projectile thrown at a board"
+   "dir": "down",
+   "answer": "PLATE",
+   "clue": "Home, to a batter"
+  },
+  {
+   "n": 2,
+   "row": 0,
+   "col": 3,
+   "dir": "down",
+   "answer": "ROSE",
+   "clue": "Thorny flower with its own garden at Hendrie Park"
+  },
+  {
+   "n": 3,
+   "row": 0,
+   "col": 4,
+   "dir": "down",
+   "answer": "OWE",
+   "clue": "Have a debt to"
   }
  ]
 }

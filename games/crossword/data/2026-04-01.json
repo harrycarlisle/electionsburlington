@@ -1,105 +1,94 @@
 {
  "id": "2026-04-01",
  "label": "April 2026",
- "title": "Up in the air",
+ "title": "Across the water",
  "grid": [
-  "###J#COAT#",
-  "##CASH####",
-  "###P#I####",
-  "#PEARSON##",
-  "#O#N#H#O##",
-  "NOTE#OAR##",
-  "#L#S#L#TAP",
-  "##TEAM#H##"
+  "RBG##",
+  "OARS#",
+  "BRIEF",
+  "#NEMO",
+  "##FIX"
  ],
  "words": [
   {
    "n": 1,
    "row": 0,
-   "col": 3,
-   "dir": "down",
-   "answer": "JAPANESE",
-   "clue": "National style of garden in Spencer Smith Park"
-  },
-  {
-   "n": 2,
-   "row": 0,
-   "col": 5,
+   "col": 0,
    "dir": "across",
-   "answer": "COAT",
-   "clue": "Something to hang by the door"
+   "answer": "RBG",
+   "clue": "Royal Botanical Gardens, in three letters"
   },
   {
-   "n": 2,
-   "row": 0,
-   "col": 5,
-   "dir": "down",
-   "answer": "CHISHOLM",
-   "clue": "Colonel William who bought land at the mouth of Sixteen Mile Creek in 1827"
-  },
-  {
-   "n": 3,
+   "n": 4,
    "row": 1,
-   "col": 2,
+   "col": 0,
    "dir": "across",
-   "answer": "CASH",
-   "clue": "Bills and coins"
-  },
-  {
-   "n": 4,
-   "row": 3,
-   "col": 1,
-   "dir": "across",
-   "answer": "PEARSON",
-   "clue": "Toronto-area airport served by the 900 Airport Express"
-  },
-  {
-   "n": 4,
-   "row": 3,
-   "col": 1,
-   "dir": "down",
-   "answer": "POOL",
-   "clue": "What you’d do laps in at Tansley Woods"
-  },
-  {
-   "n": 5,
-   "row": 3,
-   "col": 7,
-   "dir": "down",
-   "answer": "NORTH",
-   "clue": "Direction opposite south"
+   "answer": "OARS",
+   "clue": "Pair that propels a rowboat off Burlington’s shore"
   },
   {
    "n": 6,
-   "row": 5,
+   "row": 2,
    "col": 0,
    "dir": "across",
-   "answer": "NOTE",
-   "clue": "One sound on a musical scale"
-  },
-  {
-   "n": 7,
-   "row": 5,
-   "col": 5,
-   "dir": "across",
-   "answer": "OAR",
-   "clue": "Blade used by a rower"
+   "answer": "BRIEF",
+   "clue": "Short and to the point"
   },
   {
    "n": 8,
-   "row": 6,
-   "col": 7,
+   "row": 3,
+   "col": 1,
    "dir": "across",
-   "answer": "TAP",
-   "clue": "What a PRESTO user does on and off a GO train"
+   "answer": "NEMO",
+   "clue": "Mount ___, a Burlington conservation area with a fishy name"
   },
   {
    "n": 9,
-   "row": 7,
+   "row": 4,
    "col": 2,
    "dir": "across",
-   "answer": "TEAM",
-   "clue": "Players on the same side"
+   "answer": "FIX",
+   "clue": "Repair a broken zipper, say"
+  },
+  {
+   "n": 1,
+   "row": 0,
+   "col": 0,
+   "dir": "down",
+   "answer": "ROB",
+   "clue": "Steal from"
+  },
+  {
+   "n": 2,
+   "row": 0,
+   "col": 1,
+   "dir": "down",
+   "answer": "BARN",
+   "clue": "Raising the ___, an artwork at Hamilton Farmers’ Market"
+  },
+  {
+   "n": 3,
+   "row": 0,
+   "col": 2,
+   "dir": "down",
+   "answer": "GRIEF",
+   "clue": "Sorrow after a loss"
+  },
+  {
+   "n": 5,
+   "row": 1,
+   "col": 3,
+   "dir": "down",
+   "answer": "SEMI",
+   "clue": "One half of a duplex, informally"
+  },
+  {
+   "n": 7,
+   "row": 2,
+   "col": 4,
+   "dir": "down",
+   "answer": "FOX",
+   "clue": "Terry ___, honoured by a monument in Spencer Smith Park"
   }
  ]
 }

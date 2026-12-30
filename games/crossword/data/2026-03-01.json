@@ -1,107 +1,94 @@
 {
  "id": "2026-03-01",
  "label": "March 2026",
- "title": "Steeltown",
+ "title": "A Hamilton original",
  "grid": [
-  "###R#####",
-  "##RAPTORS",
-  "###I####I",
-  "#KING###X",
-  "##R###HAT",
-  "QUEEN#A#E",
-  "##L#A#L#E",
-  "#HAMILTON",
-  "##N#L#O##",
-  "##D###NEW"
+  "##TIM",
+  "#TIRE",
+  "TALON",
+  "OPEN#",
+  "YES##"
  ],
  "words": [
   {
    "n": 1,
    "row": 0,
-   "col": 3,
-   "dir": "down",
-   "answer": "RAIN",
-   "clue": "What an umbrella keeps off"
-  },
-  {
-   "n": 2,
-   "row": 1,
    "col": 2,
    "dir": "across",
-   "answer": "RAPTORS",
-   "clue": "Toronto’s NBA team with a prehistoric name"
-  },
-  {
-   "n": 3,
-   "row": 1,
-   "col": 8,
-   "dir": "down",
-   "answer": "SIXTEEN",
-   "clue": "Number of miles in the name of the creek at Oakville’s harbour"
+   "answer": "TIM",
+   "clue": "First name on the coffee chain that got its start in east Hamilton"
   },
   {
    "n": 4,
-   "row": 3,
+   "row": 1,
    "col": 1,
    "dir": "across",
-   "answer": "KING",
-   "clue": "Royal street shared by Toronto’s 504A and 504B"
+   "answer": "TIRE",
+   "clue": "What a Burlington cyclist might pump up before a ride"
   },
   {
    "n": 5,
-   "row": 3,
-   "col": 2,
-   "dir": "down",
-   "answer": "IRELAND",
-   "clue": "Burlington’s historic house that shares a name with an island west of Britain"
-  },
-  {
-   "n": 6,
-   "row": 4,
-   "col": 6,
+   "row": 2,
+   "col": 0,
    "dir": "across",
-   "answer": "HAT",
-   "clue": "Headwear you might tip"
+   "answer": "TALON",
+   "clue": "Eagle’s curved claw"
   },
   {
    "n": 6,
-   "row": 4,
-   "col": 6,
-   "dir": "down",
-   "answer": "HALTON",
-   "clue": "Region that includes Burlington, Oakville and Milton"
+   "row": 3,
+   "col": 0,
+   "dir": "across",
+   "answer": "OPEN",
+   "clue": "Ready for customers"
   },
   {
    "n": 7,
-   "row": 5,
+   "row": 4,
    "col": 0,
    "dir": "across",
-   "answer": "QUEEN",
-   "clue": "Royal name on Toronto’s 501 streetcar"
+   "answer": "YES",
+   "clue": "Answer hoped for at a Brant Street Pier proposal"
   },
   {
-   "n": 8,
-   "row": 5,
+   "n": 5,
+   "row": 2,
+   "col": 0,
+   "dir": "down",
+   "answer": "TOY",
+   "clue": "Plaything"
+  },
+  {
+   "n": 4,
+   "row": 1,
+   "col": 1,
+   "dir": "down",
+   "answer": "TAPE",
+   "clue": "Sticky strip on a wrapped gift"
+  },
+  {
+   "n": 1,
+   "row": 0,
+   "col": 2,
+   "dir": "down",
+   "answer": "TILES",
+   "clue": "Lettered squares in a word game at a Hamilton café"
+  },
+  {
+   "n": 2,
+   "row": 0,
+   "col": 3,
+   "dir": "down",
+   "answer": "IRON",
+   "clue": "Club for a tee shot on a short Burlington par three"
+  },
+  {
+   "n": 3,
+   "row": 0,
    "col": 4,
    "dir": "down",
-   "answer": "NAIL",
-   "clue": "What a hammer drives"
-  },
-  {
-   "n": 9,
-   "row": 7,
-   "col": 1,
-   "dir": "across",
-   "answer": "HAMILTON",
-   "clue": "City home to Dundurn Castle and the Tiger-Cats"
-  },
-  {
-   "n": 10,
-   "row": 9,
-   "col": 6,
-   "dir": "across",
-   "answer": "NEW",
-   "clue": "Street with Burlington library branches at 2331 and 5151"
+   "answer": "MEN",
+   "clue": "Plural of man"
   }
  ]
 }

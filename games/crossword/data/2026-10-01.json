@@ -1,106 +1,94 @@
 {
  "id": "2026-10-01",
  "label": "October 2026",
- "title": "Along the waterfront",
+ "title": "Board night",
  "grid": [
-  "CUP######",
-  "##L##U##R",
-  "FOAM#NEMO",
-  "O#I##I##T",
-  "RUN##O##A",
-  "G#SPENCER",
-  "E##A##U#Y",
-  "###T##B##",
-  "###H##E##"
+  "##WAY",
+  "#GORE",
+  "GAMES",
+  "ALAS#",
+  "PAN##"
  ],
  "words": [
   {
    "n": 1,
    "row": 0,
-   "col": 0,
-   "dir": "across",
-   "answer": "CUP",
-   "clue": "Stanley’s prize at Toronto’s Hockey Hall of Fame"
-  },
-  {
-   "n": 2,
-   "row": 0,
    "col": 2,
-   "dir": "down",
-   "answer": "PLAINS",
-   "clue": "Road to RBG Centre, just west of downtown Burlington"
-  },
-  {
-   "n": 3,
-   "row": 1,
-   "col": 5,
-   "dir": "down",
-   "answer": "UNION",
-   "clue": "Toronto rail hub with Bay and York concourses"
+   "dir": "across",
+   "answer": "WAY",
+   "clue": "Itabashi ___, home to Burlington’s Tansley Woods library"
   },
   {
    "n": 4,
    "row": 1,
-   "col": 8,
-   "dir": "down",
-   "answer": "ROTARY",
-   "clue": "Service club name on Burlington’s Centennial Pond"
+   "col": 1,
+   "dir": "across",
+   "answer": "GORE",
+   "clue": "Hamilton’s ___ Park, known for its downtown fountain"
   },
   {
    "n": 5,
    "row": 2,
    "col": 0,
    "dir": "across",
-   "answer": "FOAM",
-   "clue": "Bubbles atop a latte"
-  },
-  {
-   "n": 5,
-   "row": 2,
-   "col": 0,
-   "dir": "down",
-   "answer": "FORGE",
-   "clue": "Hamilton soccer club that shares a stadium with the Tiger-Cats"
+   "answer": "GAMES",
+   "clue": "Board ___, free to borrow from Burlington Public Library"
   },
   {
    "n": 6,
-   "row": 2,
-   "col": 5,
+   "row": 3,
+   "col": 0,
    "dir": "across",
-   "answer": "NEMO",
-   "clue": "Burlington’s Mount ___, home to the Brock Harris Lookout"
+   "answer": "ALAS",
+   "clue": "“What a pity!”"
   },
   {
    "n": 7,
    "row": 4,
    "col": 0,
    "dir": "across",
-   "answer": "RUN",
-   "clue": "What a baseball player scores"
+   "answer": "PAN",
+   "clue": "Skillet for frying"
   },
   {
-   "n": 8,
-   "row": 5,
+   "n": 5,
+   "row": 2,
+   "col": 0,
+   "dir": "down",
+   "answer": "GAP",
+   "clue": "Space between two shops on Burlington’s Brant Street"
+  },
+  {
+   "n": 4,
+   "row": 1,
+   "col": 1,
+   "dir": "down",
+   "answer": "GALA",
+   "clue": "Fancy fundraiser"
+  },
+  {
+   "n": 1,
+   "row": 0,
    "col": 2,
-   "dir": "across",
-   "answer": "SPENCER",
-   "clue": "First name on the sign for ___ Smith Park"
+   "dir": "down",
+   "answer": "WOMAN",
+   "clue": "Adult counterpart of a girl"
   },
   {
-   "n": 9,
-   "row": 5,
+   "n": 2,
+   "row": 0,
    "col": 3,
    "dir": "down",
-   "answer": "PATH",
-   "clue": "Route for walkers"
+   "answer": "ARES",
+   "clue": "Greek god hidden in “Spare seat on the Burlington bus?”"
   },
   {
-   "n": 10,
-   "row": 5,
-   "col": 6,
+   "n": 3,
+   "row": 0,
+   "col": 4,
    "dir": "down",
-   "answer": "CUBE",
-   "clue": "Solid with six square faces"
+   "answer": "YES",
+   "clue": "An answer in the affirmative"
   }
  ]
 }

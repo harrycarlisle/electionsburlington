@@ -1,107 +1,94 @@
 {
  "id": "2027-01-01",
  "label": "Friday, January 1, 2027",
- "title": "Down to the marina",
+ "title": "A winter lookout",
  "grid": [
-  "C##C##M#R",
-  "LAKESHORE",
-  "U##R##O#A",
-  "BREAD#N#D",
-  "###M#####",
-  "##NIAGARA",
-  "###C#O#E#",
-  "#LASALLE#",
-  "#O###F#L#",
-  "#T#######"
+  "LAB##",
+  "OILS#",
+  "TROUT",
+  "#SOME",
+  "##ROW"
  ],
  "words": [
   {
    "n": 1,
    "row": 0,
    "col": 0,
+   "dir": "across",
+   "answer": "LAB",
+   "clue": "Where a Burlington chemist runs tests, for short"
+  },
+  {
+   "n": 4,
+   "row": 1,
+   "col": 0,
+   "dir": "across",
+   "answer": "OILS",
+   "clue": "Paints often used on canvas"
+  },
+  {
+   "n": 6,
+   "row": 2,
+   "col": 0,
+   "dir": "across",
+   "answer": "TROUT",
+   "clue": "Freshwater fish that can be rainbow or brook"
+  },
+  {
+   "n": 8,
+   "row": 3,
+   "col": 1,
+   "dir": "across",
+   "answer": "SOME",
+   "clue": "“Want ___ of my fries?” on a Burlington beach day"
+  },
+  {
+   "n": 9,
+   "row": 4,
+   "col": 2,
+   "dir": "across",
+   "answer": "ROW",
+   "clue": "Line of theatre seats"
+  },
+  {
+   "n": 1,
+   "row": 0,
+   "col": 0,
    "dir": "down",
-   "answer": "CLUB",
-   "clue": "One of up to 14 in a golfer’s bag"
+   "answer": "LOT",
+   "clue": "Vacant parcel on a Burlington real estate map"
   },
   {
    "n": 2,
    "row": 0,
-   "col": 3,
+   "col": 1,
    "dir": "down",
-   "answer": "CERAMICS",
-   "clue": "Pottery and porcelain, collectively"
+   "answer": "AIRS",
+   "clue": "Broadcasts on TV"
   },
   {
    "n": 3,
    "row": 0,
-   "col": 6,
+   "col": 2,
    "dir": "down",
-   "answer": "MOON",
-   "clue": "Earth’s natural satellite"
-  },
-  {
-   "n": 4,
-   "row": 0,
-   "col": 8,
-   "dir": "down",
-   "answer": "READ",
-   "clue": "Take in the words on a page"
+   "answer": "BLOOR",
+   "clue": "Toronto street paired with Danforth in the name of Line 2"
   },
   {
    "n": 5,
    "row": 1,
-   "col": 0,
-   "dir": "across",
-   "answer": "LAKESHORE",
-   "clue": "Road along the north edge of Spencer Smith Park"
-  },
-  {
-   "n": 6,
-   "row": 3,
-   "col": 0,
-   "dir": "across",
-   "answer": "BREAD",
-   "clue": "What a toaster takes in"
+   "col": 3,
+   "dir": "down",
+   "answer": "SUMO",
+   "clue": "Wrestling in a circular ring in Japan"
   },
   {
    "n": 7,
-   "row": 5,
-   "col": 2,
-   "dir": "across",
-   "answer": "NIAGARA",
-   "clue": "___ Falls, home of the Horseshoe Falls"
-  },
-  {
-   "n": 8,
-   "row": 5,
-   "col": 5,
+   "row": 2,
+   "col": 4,
    "dir": "down",
-   "answer": "GOLF",
-   "clue": "Sport played with a putter"
-  },
-  {
-   "n": 9,
-   "row": 5,
-   "col": 7,
-   "dir": "down",
-   "answer": "REEL",
-   "clue": "Part of a fishing rod that winds the line"
-  },
-  {
-   "n": 10,
-   "row": 7,
-   "col": 1,
-   "dir": "across",
-   "answer": "LASALLE",
-   "clue": "Burlington park with a community marina and a French explorer’s name"
-  },
-  {
-   "n": 10,
-   "row": 7,
-   "col": 1,
-   "dir": "down",
-   "answer": "LOT",
-   "clue": "Parking area"
+   "answer": "TEW",
+   "clue": "___ Falls, a waterfall near Hamilton’s Dundas Peak"
   }
  ]
 }

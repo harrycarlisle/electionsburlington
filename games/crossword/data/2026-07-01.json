@@ -1,107 +1,94 @@
 {
  "id": "2026-07-01",
  "label": "July 2026",
- "title": "A day by the lake",
+ "title": "Finding your bearings",
  "grid": [
-  "#######TTC",
-  "#O#MAPLE##",
-  "#A#I#U#E##",
-  "#K#WINONA#",
-  "#R#A#C####",
-  "#I#Y#H#L##",
-  "#D###BLADE",
-  "#G#I#O#D##",
-  "BEACHWAY##",
-  "###E#L####"
+  "##MAP",
+  "#HERE",
+  "BERET",
+  "ARIA#",
+  "TOT##"
  ],
  "words": [
   {
    "n": 1,
    "row": 0,
-   "col": 7,
+   "col": 2,
    "dir": "across",
-   "answer": "TTC",
-   "clue": "Toronto’s streetcar operator, for short"
-  },
-  {
-   "n": 1,
-   "row": 0,
-   "col": 7,
-   "dir": "down",
-   "answer": "TEEN",
-   "clue": "Word before “Tour Band” on a Burlington parade banner"
-  },
-  {
-   "n": 2,
-   "row": 1,
-   "col": 1,
-   "dir": "down",
-   "answer": "OAKRIDGE",
-   "clue": "Farm where the Ireland family built their house in the 1830s"
-  },
-  {
-   "n": 3,
-   "row": 1,
-   "col": 3,
-   "dir": "across",
-   "answer": "MAPLE",
-   "clue": "Tree tapped for Bronte Creek’s March syrup festival"
-  },
-  {
-   "n": 3,
-   "row": 1,
-   "col": 3,
-   "dir": "down",
-   "answer": "MIWAY",
-   "clue": "Mississauga’s transit service with a name that sounds like “my way”"
+   "answer": "MAP",
+   "clue": "RBG’s online guide showing its grounds at a glance"
   },
   {
    "n": 4,
    "row": 1,
-   "col": 5,
-   "dir": "down",
-   "answer": "PUNCHBOWL",
-   "clue": "Devil’s ___, a multicoloured gorge in Stoney Creek"
+   "col": 1,
+   "dir": "across",
+   "answer": "HERE",
+   "clue": "Roll call response"
   },
   {
    "n": 5,
-   "row": 3,
-   "col": 3,
+   "row": 2,
+   "col": 0,
    "dir": "across",
-   "answer": "WINONA",
-   "clue": "Hamilton community that celebrates a certain fuzzy fruit"
+   "answer": "BERET",
+   "clue": "Round, flat cap at a Burlington hat shop"
   },
   {
    "n": 6,
-   "row": 5,
-   "col": 7,
-   "dir": "down",
-   "answer": "LADY",
-   "clue": "First word of the bronze sculpture “___ of the Lake”"
+   "row": 3,
+   "col": 0,
+   "dir": "across",
+   "answer": "ARIA",
+   "clue": "Solo for a soprano at a Hamilton opera"
   },
   {
    "n": 7,
-   "row": 6,
-   "col": 5,
-   "dir": "across",
-   "answer": "BLADE",
-   "clue": "Metal edge under a skate"
-  },
-  {
-   "n": 8,
-   "row": 7,
-   "col": 3,
-   "dir": "down",
-   "answer": "ICE",
-   "clue": "What a Burlington hockey team rents by the hour"
-  },
-  {
-   "n": 9,
-   "row": 8,
+   "row": 4,
    "col": 0,
    "dir": "across",
-   "answer": "BEACHWAY",
-   "clue": "Burlington park with a sandy shore at number 1100 on Lakeshore"
+   "answer": "TOT",
+   "clue": "Very young child"
+  },
+  {
+   "n": 5,
+   "row": 2,
+   "col": 0,
+   "dir": "down",
+   "answer": "BAT",
+   "clue": "Animal that hangs upside down to sleep"
+  },
+  {
+   "n": 4,
+   "row": 1,
+   "col": 1,
+   "dir": "down",
+   "answer": "HERO",
+   "clue": "Person who saves the day"
+  },
+  {
+   "n": 1,
+   "row": 0,
+   "col": 2,
+   "dir": "down",
+   "answer": "MERIT",
+   "clue": "Deserve, as praise"
+  },
+  {
+   "n": 2,
+   "row": 0,
+   "col": 3,
+   "dir": "down",
+   "answer": "AREA",
+   "clue": "Spencer Gorge Conservation ___, near Dundas"
+  },
+  {
+   "n": 3,
+   "row": 0,
+   "col": 4,
+   "dir": "down",
+   "answer": "PET",
+   "clue": "Animal a Burlington tenant might ask to keep"
   }
  ]
 }

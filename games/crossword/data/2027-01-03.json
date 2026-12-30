@@ -1,17 +1,13 @@
 {
  "id": "2027-01-03",
  "label": "Sunday, January 3, 2027",
- "title": "A walk by the creek",
+ "title": "Last stop",
  "grid": [
-  "ELM##H#",
-  "#U##LAP",
-  "#M#S#L#",
-  "#BRONTE",
-  "#E#I#O#",
-  "IRELAND",
-  "##X#G##",
-  "##I#BAY",
-  "BTTB###"
+  "BEG##",
+  "EARL#",
+  "TRAIN",
+  "#NINE",
+  "##LET"
  ],
  "words": [
   {
@@ -19,88 +15,80 @@
    "row": 0,
    "col": 0,
    "dir": "across",
-   "answer": "ELM",
-   "clue": "Tree threatened by Dutch ___ disease"
+   "answer": "BEG",
+   "clue": "Ask on bended knee"
+  },
+  {
+   "n": 4,
+   "row": 1,
+   "col": 0,
+   "dir": "across",
+   "answer": "EARL",
+   "clue": "___ Grey, a bergamot-flavoured tea"
+  },
+  {
+   "n": 6,
+   "row": 2,
+   "col": 0,
+   "dir": "across",
+   "answer": "TRAIN",
+   "clue": "What once arrived on rails at Hamilton’s LIUNA Station?"
+  },
+  {
+   "n": 8,
+   "row": 3,
+   "col": 1,
+   "dir": "across",
+   "answer": "NINE",
+   "clue": "Innings in a standard Hamilton baseball game"
+  },
+  {
+   "n": 9,
+   "row": 4,
+   "col": 2,
+   "dir": "across",
+   "answer": "LET",
+   "clue": "Allow to happen"
+  },
+  {
+   "n": 1,
+   "row": 0,
+   "col": 0,
+   "dir": "down",
+   "answer": "BET",
+   "clue": "Put money on an outcome"
   },
   {
    "n": 2,
    "row": 0,
    "col": 1,
    "dir": "down",
-   "answer": "LUMBER",
-   "clue": "Boards from a sawmill"
+   "answer": "EARN",
+   "clue": "Make money at a Burlington summer job"
   },
   {
    "n": 3,
    "row": 0,
-   "col": 5,
+   "col": 2,
    "dir": "down",
-   "answer": "HALTON",
-   "clue": "The region west of Peel that includes Burlington"
-  },
-  {
-   "n": 4,
-   "row": 1,
-   "col": 4,
-   "dir": "across",
-   "answer": "LAP",
-   "clue": "One trip around a track"
+   "answer": "GRAIL",
+   "clue": "Holy ___, a Hamilton collector’s ultimate find"
   },
   {
    "n": 5,
-   "row": 2,
+   "row": 1,
    "col": 3,
    "dir": "down",
-   "answer": "SOIL",
-   "clue": "What a gardener digs"
-  },
-  {
-   "n": 6,
-   "row": 3,
-   "col": 1,
-   "dir": "across",
-   "answer": "BRONTE",
-   "clue": "___ Creek Provincial Park, just east of Burlington"
+   "answer": "LINE",
+   "clue": "Appleby ___, home to Burlington’s four-rink centre"
   },
   {
    "n": 7,
-   "row": 5,
-   "col": 0,
-   "dir": "across",
-   "answer": "IRELAND",
-   "clue": "___ House, the Burlington museum on Oakridge Farm"
-  },
-  {
-   "n": 8,
-   "row": 5,
-   "col": 2,
-   "dir": "down",
-   "answer": "EXIT",
-   "clue": "Way out"
-  },
-  {
-   "n": 9,
-   "row": 5,
+   "row": 2,
    "col": 4,
    "dir": "down",
-   "answer": "AGB",
-   "clue": "Burlington’s gallery of contemporary ceramics, in brief"
-  },
-  {
-   "n": 10,
-   "row": 7,
-   "col": 4,
-   "dir": "across",
-   "answer": "BAY",
-   "clue": "Three-letter concourse at Union Station"
-  },
-  {
-   "n": 11,
-   "row": 8,
-   "col": 0,
-   "dir": "across",
-   "answer": "BTTB",
-   "clue": "Burlington’s marching ambassadors, in four letters"
+   "answer": "NET",
+   "clue": "What a goalie guards"
   }
  ]
 }

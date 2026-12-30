@@ -1,17 +1,13 @@
 {
  "id": "2026-12-01",
  "label": "December 2026",
- "title": "East end",
+ "title": "From pool to fairway",
  "grid": [
-  "SHOE######",
-  "E###N#####",
-  "APPLEBY###",
-  "W#E#L#O###",
-  "A#A#S#N###",
-  "L#C#O#G##P",
-  "L#HUNTER#A",
-  "#######END",
-  "###FIELD##"
+  "APT##",
+  "SOIL#",
+  "HOLES",
+  "#LEAK",
+  "##SPY"
  ],
  "words": [
   {
@@ -19,88 +15,80 @@
    "row": 0,
    "col": 0,
    "dir": "across",
-   "answer": "SHOE",
-   "clue": "Footwear that may have laces"
+   "answer": "APT",
+   "clue": "Especially fitting"
+  },
+  {
+   "n": 4,
+   "row": 1,
+   "col": 0,
+   "dir": "across",
+   "answer": "SOIL",
+   "clue": "What a gardener digs"
+  },
+  {
+   "n": 6,
+   "row": 2,
+   "col": 0,
+   "dir": "across",
+   "answer": "HOLES",
+   "clue": "A Burlington golfer plays 18 in a full round"
+  },
+  {
+   "n": 8,
+   "row": 3,
+   "col": 1,
+   "dir": "across",
+   "answer": "LEAK",
+   "clue": "Reason to call a Burlington roofer after a storm"
+  },
+  {
+   "n": 9,
+   "row": 4,
+   "col": 2,
+   "dir": "across",
+   "answer": "SPY",
+   "clue": "Secret agent"
   },
   {
    "n": 1,
    "row": 0,
    "col": 0,
    "dir": "down",
-   "answer": "SEAWALL",
-   "clue": "Barrier built in 1939 to keep waves off Lakeshore Road"
+   "answer": "ASH",
+   "clue": "What a campfire leaves behind"
   },
   {
    "n": 2,
-   "row": 1,
-   "col": 4,
+   "row": 0,
+   "col": 1,
    "dir": "down",
-   "answer": "NELSON",
-   "clue": "Port ___, one of the villages that merged to form Burlington"
+   "answer": "POOL",
+   "clue": "What you’d do laps in at Tansley Woods"
   },
   {
    "n": 3,
-   "row": 2,
-   "col": 0,
-   "dir": "across",
-   "answer": "APPLEBY",
-   "clue": "GO stop at 5111 Fairview Street"
-  },
-  {
-   "n": 4,
-   "row": 2,
+   "row": 0,
    "col": 2,
    "dir": "down",
-   "answer": "PEACH",
-   "clue": "Fruit that gets its own festival in Winona"
+   "answer": "TILES",
+   "clue": "Lettered squares in a word game at a Hamilton café"
   },
   {
    "n": 5,
-   "row": 2,
-   "col": 6,
+   "row": 1,
+   "col": 3,
    "dir": "down",
-   "answer": "YONGE",
-   "clue": "Street paired with University on Toronto’s Line 1"
-  },
-  {
-   "n": 6,
-   "row": 5,
-   "col": 9,
-   "dir": "down",
-   "answer": "PAD",
-   "clue": "Stack of paper for taking notes"
+   "answer": "LEAP",
+   "clue": "Jump in a single bound"
   },
   {
    "n": 7,
-   "row": 6,
-   "col": 2,
-   "dir": "across",
-   "answer": "HUNTER",
-   "clue": "Street outside Hamilton GO Centre"
-  },
-  {
-   "n": 8,
-   "row": 6,
-   "col": 7,
+   "row": 2,
+   "col": 4,
    "dir": "down",
-   "answer": "RED",
-   "clue": "Warning colour of the Brant Street Pier light in fog"
-  },
-  {
-   "n": 9,
-   "row": 7,
-   "col": 7,
-   "dir": "across",
-   "answer": "END",
-   "clue": "Finish line, figuratively"
-  },
-  {
-   "n": 10,
-   "row": 8,
-   "col": 3,
-   "dir": "across",
-   "answer": "FIELD",
-   "clue": "Place to play baseball"
+   "answer": "SKY",
+   "clue": "Word before “way” in the name of Burlington’s high bridge"
   }
  ]
 }

@@ -1,106 +1,94 @@
 {
  "id": "2026-12-27",
  "label": "Sunday, December 27, 2026",
- "title": "Across the bay",
+ "title": "Along the stream",
  "grid": [
-  "###L##H##",
-  "R#MILTON#",
-  "E##G##L##",
-  "D##HULL##",
-  "SEAT##O##",
-  "#A#SKYWAY",
-  "#S###A#S#",
-  "#T##ARCH#",
-  "#####D###"
+  "##BRO",
+  "#PLEA",
+  "CREEK",
+  "HEEL#",
+  "APP##"
  ],
  "words": [
   {
    "n": 1,
    "row": 0,
-   "col": 3,
-   "dir": "down",
-   "answer": "LIGHTS",
-   "clue": "What draws winter crowds to Spencer Smith Park’s annual festival"
-  },
-  {
-   "n": 2,
-   "row": 0,
-   "col": 6,
-   "dir": "down",
-   "answer": "HOLLOW",
-   "clue": "Smokey ___, the Waterdown falls on Grindstone Creek"
-  },
-  {
-   "n": 3,
-   "row": 1,
-   "col": 0,
-   "dir": "down",
-   "answer": "REDS",
-   "clue": "Colourful nickname of Toronto FC"
+   "col": 2,
+   "dir": "across",
+   "answer": "BRO",
+   "clue": "Sis’s sibling on a family trip to Burlington, informally"
   },
   {
    "n": 4,
    "row": 1,
-   "col": 2,
+   "col": 1,
    "dir": "across",
-   "answer": "MILTON",
-   "clue": "Halton town with the Mattamy National Cycling Centre"
+   "answer": "PLEA",
+   "clue": "“Guilty” or “not guilty”"
   },
   {
    "n": 5,
-   "row": 3,
-   "col": 3,
+   "row": 2,
+   "col": 0,
    "dir": "across",
-   "answer": "HULL",
-   "clue": "Body of a ship"
+   "answer": "CREEK",
+   "clue": "Spencer ___, the stream at Webster Falls in Dundas"
   },
   {
    "n": 6,
-   "row": 4,
+   "row": 3,
    "col": 0,
    "dir": "across",
-   "answer": "SEAT",
-   "clue": "What a ticket may assign"
+   "answer": "HEEL",
+   "clue": "Part of a shoe under the back of the foot"
   },
   {
    "n": 7,
    "row": 4,
+   "col": 0,
+   "dir": "across",
+   "answer": "APP",
+   "clue": "Download for checking train times at Burlington GO"
+  },
+  {
+   "n": 5,
+   "row": 2,
+   "col": 0,
+   "dir": "down",
+   "answer": "CHA",
+   "clue": "Dance syllable said three times"
+  },
+  {
+   "n": 4,
+   "row": 1,
    "col": 1,
    "dir": "down",
-   "answer": "EAST",
-   "clue": "Direction of sunrise"
+   "answer": "PREP",
+   "clue": "Kitchen work before the dinner rush in Hamilton, for short"
   },
   {
-   "n": 8,
-   "row": 5,
+   "n": 1,
+   "row": 0,
+   "col": 2,
+   "dir": "down",
+   "answer": "BLEEP",
+   "clue": "Sound that covers a swear word"
+  },
+  {
+   "n": 2,
+   "row": 0,
    "col": 3,
-   "dir": "across",
-   "answer": "SKYWAY",
-   "clue": "High bridge in the view from Spencer Smith Park"
-  },
-  {
-   "n": 9,
-   "row": 5,
-   "col": 5,
    "dir": "down",
-   "answer": "YARD",
-   "clue": "Three feet, as a measure"
+   "answer": "REEL",
+   "clue": "Part of a fishing rod that winds the line"
   },
   {
-   "n": 10,
-   "row": 5,
-   "col": 7,
-   "dir": "down",
-   "answer": "ASH",
-   "clue": "What a campfire leaves behind"
-  },
-  {
-   "n": 11,
-   "row": 7,
+   "n": 3,
+   "row": 0,
    "col": 4,
-   "dir": "across",
-   "answer": "ARCH",
-   "clue": "Curve over a doorway"
+   "dir": "down",
+   "answer": "OAK",
+   "clue": "Acorn tree in the name of Hendrie Park’s ___ Allee"
   }
  ]
 }

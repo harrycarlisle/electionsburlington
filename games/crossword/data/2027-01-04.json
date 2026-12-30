@@ -3,15 +3,11 @@
  "label": "Monday, January 4, 2027",
  "title": "Lakeshore Mini № 9",
  "grid": [
-  "FLAT#OAT",
-  "#A#A##L#",
-  "#N#P##D#",
-  "NEW##TEW",
-  "O###P#R#",
-  "RAPTORS#",
-  "T###O#H#",
-  "HAMILTON",
-  "######T#"
+  "AGB##",
+  "GOAL#",
+  "ESSAY",
+  "#HIKE",
+  "##SET"
  ],
  "words": [
   {
@@ -19,88 +15,80 @@
    "row": 0,
    "col": 0,
    "dir": "across",
-   "answer": "FLAT",
-   "clue": "What a punctured tire may go"
+   "answer": "AGB",
+   "clue": "Initials of the Art Gallery of Burlington"
+  },
+  {
+   "n": 4,
+   "row": 1,
+   "col": 0,
+   "dir": "across",
+   "answer": "GOAL",
+   "clue": "A puck in the net at a Burlington rink"
+  },
+  {
+   "n": 6,
+   "row": 2,
+   "col": 0,
+   "dir": "across",
+   "answer": "ESSAY",
+   "clue": "Short piece of writing on one topic"
+  },
+  {
+   "n": 8,
+   "row": 3,
+   "col": 1,
+   "dir": "across",
+   "answer": "HIKE",
+   "clue": "Long walk on a trail"
+  },
+  {
+   "n": 9,
+   "row": 4,
+   "col": 2,
+   "dir": "across",
+   "answer": "SET",
+   "clue": "Group of games in tennis"
+  },
+  {
+   "n": 1,
+   "row": 0,
+   "col": 0,
+   "dir": "down",
+   "answer": "AGE",
+   "clue": "Number of candles on a birthday cake, often"
   },
   {
    "n": 2,
    "row": 0,
    "col": 1,
    "dir": "down",
-   "answer": "LANE",
-   "clue": "Marked strip of road"
+   "answer": "GOSH",
+   "clue": "Mild cry of surprise"
   },
   {
    "n": 3,
    "row": 0,
-   "col": 3,
+   "col": 2,
    "dir": "down",
-   "answer": "TAP",
-   "clue": "What a PRESTO user does on and off a GO train"
-  },
-  {
-   "n": 4,
-   "row": 0,
-   "col": 5,
-   "dir": "across",
-   "answer": "OAT",
-   "clue": "Grain in porridge"
+   "answer": "BASIS",
+   "clue": "“On a first-come, first-served ___” in a Hamilton class listing"
   },
   {
    "n": 5,
-   "row": 0,
-   "col": 6,
+   "row": 1,
+   "col": 3,
    "dir": "down",
-   "answer": "ALDERSHOT",
-   "clue": "Burlington GO stop on Waterdown Road"
-  },
-  {
-   "n": 6,
-   "row": 3,
-   "col": 0,
-   "dir": "across",
-   "answer": "NEW",
-   "clue": "Street with Burlington library branches at 2331 and 5151"
-  },
-  {
-   "n": 6,
-   "row": 3,
-   "col": 0,
-   "dir": "down",
-   "answer": "NORTH",
-   "clue": "Direction opposite south"
+   "answer": "LAKE",
+   "clue": "Lady of the ___, a bronze sculpture in Spencer Smith Park"
   },
   {
    "n": 7,
-   "row": 3,
-   "col": 5,
-   "dir": "across",
-   "answer": "TEW",
-   "clue": "Three-letter waterfall often visited with Webster Falls"
-  },
-  {
-   "n": 8,
-   "row": 4,
+   "row": 2,
    "col": 4,
    "dir": "down",
-   "answer": "POOL",
-   "clue": "What you’d do laps in at Tansley Woods"
-  },
-  {
-   "n": 9,
-   "row": 5,
-   "col": 0,
-   "dir": "across",
-   "answer": "RAPTORS",
-   "clue": "Toronto’s NBA team with a prehistoric name"
-  },
-  {
-   "n": 10,
-   "row": 7,
-   "col": 0,
-   "dir": "across",
-   "answer": "HAMILTON",
-   "clue": "City home to Dundurn Castle and the Tiger-Cats"
+   "answer": "YET",
+   "clue": "“Are we in Hamilton ___?” on a family road trip"
   }
  ]
 }
