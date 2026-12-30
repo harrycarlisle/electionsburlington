@@ -16,3 +16,9 @@
 #reader-poll .fine,#cart-check .fine{font-size:.89rem;line-height:1.5}
 #reader-poll summary{font-size:.93rem;cursor:pointer;text-decoration:underline}
 #reader-poll .poll-label{font-size:.78rem;text-transform:uppercase;letter-spacing:.09em;font-weight:750;margin-top:0}
+
+#cart-check .cart-measures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+#cart-check .cart-measures label{display:flex;flex-direction:column;gap:.3rem;font:inherit;font-weight:600}
+#cart-check .cart-measures input{box-sizing:border-box;width:100%;max-width:none;font-size:1rem;min-width:0}
+#cart-check #fit-result:empty{display:none}
+#cart-check #fit-result{font-weight:650}

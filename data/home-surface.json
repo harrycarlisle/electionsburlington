@@ -4,8 +4,8 @@
   "feature": [
     {
       "slug": "halton-garbage-bins-burlington-townhouses",
-      "headline": "Where do Halton’s new bins go if the car barely fits?",
-      "deck": "Two new carts are coming to Burlington driveways. Measure the gap beside your car, see what fits and tell us whether you’d choose them.",
+      "headline": "Where do Halton’s new bins go if your garage is full?",
+      "deck": "Deliveries start in January, but pickup starts in April. Some Burlington households will need room for two sets of bins.",
       "label": "Waste collection",
       "topic": "city",
       "image": "assets/reporting/halton-carts-single-garage.webp",
@@ -16,11 +16,9 @@
       "keywords": "garbage bins disposal Halton waste carts recycling blue box green cart moving mobility seniors accessibility storage garage space townhouses 311 Phase One sizes reader poll 2027",
       "sources": [
         "https://www.halton.ca/for-residents/recycling-waste/wheeled-cart-waste-collection-program",
-        "https://edmweb.halton.ca/OnBaseAgendaOnline/Documents/ViewDocument/PW-15-24.docx?documentType=Minutes&isSection=false&itemId=127533&meetingId=4475&publishId=80278#page=6",
-        "https://edmweb.halton.ca/OnBaseAgendaOnline/Documents/ViewDocument/PW-14-24.docx.pdf?documentType=Agenda&isSection=false&itemId=127443&meetingId=4475&publishId=79842#page=6",
-        "https://www.burlington.ca/fire-and-emergency-services/fire-department/fire-and-public-safety-education/garage-safety/",
-        "https://spotlight.peelregion.ca/townhouses/",
-        "https://www.peelregion.ca/services/walk-waste-collection"
+        "https://www.burlington.ca/zoning",
+        "https://www.burlington.ca/media/cbeovtss/consolidated-zoning-by-law-009-2026.pdf#page=38",
+        "https://www.burlington.ca/contact"
       ],
       "id": "halton-garbage-bins-burlington-townhouses",
       "kind": "feature",
@@ -37,7 +35,7 @@
       "activeUntil": "2027-01-14",
       "editorialWorkflow": "ready",
       "verificationTier": "reported",
-      "storyGoal": "Two new carts are coming to Burlington driveways. Measure the gap beside your car, see what fits and tell us whether you’d choose them.",
+      "storyGoal": "Deliveries start in January, but pickup starts in April. Some Burlington households will need room for two sets of bins.",
       "gates": {
         "evidence": "passed",
         "burlington": "passed",
@@ -50,7 +48,8 @@
         "Halton Region",
         "poll"
       ],
-      "thumbnail": "assets/reporting/halton-carts-single-garage-sm.webp"
+      "thumbnail": "assets/reporting/halton-carts-single-garage-sm.webp",
+      "dateModified": "2026-12-30T17:25:55-05:00"
     },
     {
       "id": "why-brant-street-pier-turns-red",
@@ -243,8 +242,8 @@
   "latest": [
     {
       "slug": "halton-garbage-bins-burlington-townhouses",
-      "headline": "Where do Halton’s new bins go if the car barely fits?",
-      "deck": "Two new carts are coming to Burlington driveways. Measure the gap beside your car, see what fits and tell us whether you’d choose them.",
+      "headline": "Where do Halton’s new bins go if your garage is full?",
+      "deck": "Deliveries start in January, but pickup starts in April. Some Burlington households will need room for two sets of bins.",
       "label": "Waste collection",
       "topic": "city",
       "image": "assets/reporting/halton-carts-single-garage.webp",
@@ -255,11 +254,9 @@
       "keywords": "garbage bins disposal Halton waste carts recycling blue box green cart moving mobility seniors accessibility storage garage space townhouses 311 Phase One sizes reader poll 2027",
       "sources": [
         "https://www.halton.ca/for-residents/recycling-waste/wheeled-cart-waste-collection-program",
-        "https://edmweb.halton.ca/OnBaseAgendaOnline/Documents/ViewDocument/PW-15-24.docx?documentType=Minutes&isSection=false&itemId=127533&meetingId=4475&publishId=80278#page=6",
-        "https://edmweb.halton.ca/OnBaseAgendaOnline/Documents/ViewDocument/PW-14-24.docx.pdf?documentType=Agenda&isSection=false&itemId=127443&meetingId=4475&publishId=79842#page=6",
-        "https://www.burlington.ca/fire-and-emergency-services/fire-department/fire-and-public-safety-education/garage-safety/",
-        "https://spotlight.peelregion.ca/townhouses/",
-        "https://www.peelregion.ca/services/walk-waste-collection"
+        "https://www.burlington.ca/zoning",
+        "https://www.burlington.ca/media/cbeovtss/consolidated-zoning-by-law-009-2026.pdf#page=38",
+        "https://www.burlington.ca/contact"
       ],
       "id": "halton-garbage-bins-burlington-townhouses",
       "kind": "feature",
@@ -276,7 +273,7 @@
       "activeUntil": "2027-01-14",
       "editorialWorkflow": "ready",
       "verificationTier": "reported",
-      "storyGoal": "Two new carts are coming to Burlington driveways. Measure the gap beside your car, see what fits and tell us whether you’d choose them.",
+      "storyGoal": "Deliveries start in January, but pickup starts in April. Some Burlington households will need room for two sets of bins.",
       "gates": {
         "evidence": "passed",
         "burlington": "passed",
@@ -289,7 +286,8 @@
         "Halton Region",
         "poll"
       ],
-      "thumbnail": "assets/reporting/halton-carts-single-garage-sm.webp"
+      "thumbnail": "assets/reporting/halton-carts-single-garage-sm.webp",
+      "dateModified": "2026-12-30T17:25:55-05:00"
     },
     {
       "slug": "halton-police-burlington-2017-charge",

@@ -1,15 +1,36 @@
 (() => {
   const width = document.querySelector('#available');
+  const depth = document.querySelector('#cart-depth');
   const hint = document.querySelector('#fit-result');
-  width.addEventListener('input', () => {
-    const cm = width.valueAsNumber;
-    if (!width.value) { hint.textContent = ''; return; }
-    if (!width.validity.valid || !Number.isFinite(cm)) { hint.textContent = 'Enter a width between 1 and 1,000 cm.'; return; }
-    const diff = n => Math.abs(cm - n).toLocaleString('en-CA', {maximumFractionDigits:1});
-    hint.textContent = [ [115, 'Standard pair'], [102, 'Smaller pair'] ].map(([n,name]) =>
-      name + (cm === n ? ' fits exactly, with no extra room.' :
-        cm < n ? ' needs ' + diff(n) + ' cm more.' : ' leaves ' + diff(n) + ' cm.')).join(' ');
-  });
+  function checkFit() {
+    const w = width.valueAsNumber, d = depth.valueAsNumber;
+    if (![width,depth].every(input => input.validity.valid)) {
+      hint.textContent = 'Enter measurements between 1 and 1,000 cm.';
+      return;
+    }
+    if (!width.value || !depth.value) {
+      hint.textContent = !width.value && !depth.value ? '' : 'Add the ' + (width.value ? 'depth' : 'width') + ' to check both layouts.';
+      return;
+    }
+    const layouts = [
+      ['side by side',115,71],['one behind the other',64,127],
+      ['side by side, turned sideways',71,115],['one behind the other, turned sideways',127,64]
+    ];
+    const fit = options => options.find(([,x,y])=>w>x && d>y) || options.find(([,x,y])=>w>=x && d>=y);
+    const standard = fit(layouts);
+    const smaller = fit([['side by side',102,56],['one behind the other',51,112],
+      ['side by side, turned sideways',56,102],['one behind the other, turned sideways',112,51]]);
+    const match = standard || smaller;
+    if (!match) {
+      hint.textContent = 'Neither pair fits in these layouts. Try measuring two separate spots for the carts.';
+      return;
+    }
+    const [layout,x,y] = match;
+    hint.textContent = (standard ? 'The standard pair fits ' : 'Only the smaller pair fits ') + layout +
+      ' (' + x + ' × ' + y + ' cm).' + (w===x || d===y ? ' That leaves no clearance on one side.' : '');
+  }
+  width.addEventListener('input', checkFit);
+  depth.addEventListener('input', checkFit);
 
   const api = 'https://burlington-reader-poll-d30.har-a-1991.chatgpt.site/v1/carts';
   const form = document.querySelector('#vote-form');
