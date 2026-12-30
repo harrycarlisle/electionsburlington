@@ -91,41 +91,200 @@
     document.getElementById('puzzlePlay').textContent = data.id === day ? 'Play today’s crossword' : 'Play latest crossword';
   }
 
-  function player(data,{tiles,entries,play,width}) {
-    const key = 'bn-crossword-mini-v2-' + data.id;
+  const home = '/games/crossword/';
+  const editions = new Map();
+  const puzzles = new Map();
+  const monthly = new Set(Array.from({length:12}, (_, i) =>
+    '2026-' + String(i+1).padStart(2,'0') + '-01'));
+  const shortDay = new Intl.DateTimeFormat('en-US',{
+    weekday:'short', month:'short', day:'numeric', year:'numeric', timeZone:'UTC'
+  });
+  const shortMonth = new Intl.DateTimeFormat('en-CA',{
+    month:'long', year:'numeric', timeZone:'UTC'
+  });
+  const labelFor = id => (monthly.has(id) ? shortMonth : shortDay).format(new Date(id+'T12:00:00Z'));
+  const puzzleURL = id => home + '?date=' + id;
+  const progressKey = id => 'bn-crossword-mini-v2-' + id;
+  const inMemory = new Map();
+  let lastCheer;
+  const cheers = ['Woo, you did it!', 'Nice one!', 'Great work!', 'You nailed it!',
+    'That’s a wrap!', 'Way to go!', 'Ten out of ten!', 'You got it!'];
+
+  function timeText(ms) {
+    const seconds = Math.floor(ms/1000);
+    return [Math.floor(seconds/60),seconds%60].map(n=>String(n).padStart(2,'0')).join(':');
+  }
+
+  // Compare different puzzles on this device only. Hints and partial times never count.
+  function personalResult(id, seconds) {
+    try {
+      const key = 'bn-mini-recent-v1';
+      const other = JSON.parse(localStorage.getItem(key) || '[]')
+        .filter(row=>row.id!==id && Number.isInteger(row.seconds) && row.seconds>0).slice(0,3);
+      localStorage.setItem(key,JSON.stringify([{id,seconds},...other]));
+      if (other.length===3) {
+        const average = other.reduce((total,row)=>total+row.seconds,0)/3;
+        const percent = Math.round(100*(1-seconds/average));
+        if (percent>0 && percent<100) return percent+'% under your 3-puzzle average';
+        return 'Your last 3 averaged '+timeText(Math.round(average)*1000);
+      }
+    } catch (_) { /* A result still works without storage. */ }
+    return '';
+  }
+
+  function dateNav(id, dates) {
+    const nav = el('div','cw-dates');
+    nav.setAttribute('role','group');
+    nav.setAttribute('aria-label','Puzzle date');
+    const index = dates.indexOf(id);
+    function arrow(step, name, glyph) {
+      const target = dates[index+step];
+      const control = button('cw-day',glyph,()=>go(target));
+      control.setAttribute('aria-label',name+' puzzle');
+      control.disabled = !target;
+      if (target) control.title = name+' puzzle · '+labelFor(target);
+      return control;
+    }
+    const select = el('select');
+    select.setAttribute('aria-label','Choose a puzzle date');
+    for (const date of [...dates].reverse()) {
+      const option = el('option','',labelFor(date));
+      option.value = date;
+      select.append(option);
+    }
+    select.value = id;
+    select.addEventListener('change',()=>{
+      const target = select.value;
+      select.value = id;
+      if (target!==id) go(target);
+    });
+    const picker = el('label','cw-picker');
+    const date = el('time','',labelFor(id));
+    date.dateTime = monthly.has(id) ? id.slice(0,7) : id;
+    date.setAttribute('aria-hidden','true');
+    picker.append(date,select);
+    nav.append(arrow(-1,'Previous','‹'),picker,arrow(1,'Next','›'));
+    return nav;
+  }
+
+  function shareControl(data, result) {
+    const container = el('div','cw-share-wrap');
+    const feedback = el('span','cw-feedback');
+    feedback.setAttribute('role','status');
+    const copyBox = el('textarea','cw-copy');
+    copyBox.readOnly = true;
+    copyBox.hidden = true;
+    copyBox.setAttribute('aria-label','Result to copy');
+    const share = button('cw-share','',async()=>{
+      feedback.textContent = '';
+      copyBox.hidden = true;
+      const url = new URL(puzzleURL(data.id),'https://burlingtonnews.ca').href;
+      const text = 'I did the Burlington 5x5 crossword.\n'+labelFor(data.id)+result();
+      if (navigator.share) {
+        try {
+          await navigator.share({title:'Burlington Mini',text,url});
+          return;
+        } catch (e) {
+          if (e.name==='AbortError') return;
+        }
+      }
+      const message = text+'\n'+url;
+      try {
+        await navigator.clipboard.writeText(message);
+        feedback.textContent = 'Result and link copied';
+      } catch (_) {
+        copyBox.value = message;
+        copyBox.hidden = false;
+        copyBox.focus();
+        copyBox.select();
+        feedback.textContent = 'Copy your result below';
+      }
+    });
+    share.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M5 11H3v10h18V11h-2"/></svg>Share';
+    container.append(share,feedback,copyBox);
+    return container;
+  }
+
+  function player(data,{tiles,entries,play,width},dates) {
+    const controller = new AbortController();
+    const {signal} = controller;
+    const key = progressKey(data.id);
     const signature = data.grid.join('/');
-    let canSave = true;
+    let canSave = true, started = false, elapsed = 0, since = null, timer, winDelay;
+    let resumed = false, comparison = '', cheer = '';
     let active = entries[0], cursor = active.cells[0], checked = false;
     const empty = t => !t.value;
     const solved = () => play.every(t=>t.value === t.answer);
     const start = word => word.cells.find(empty) || word.cells[0];
+    let state = inMemory.get(key);
     try {
-      const state = JSON.parse(localStorage.getItem(key));
-      if (state?.signature === signature && state.letters?.length === play.length) {
-        play.forEach((tile,i)=>{
-          const value = state.letters[i];
-          if (/^[A-Z]$/.test(value)) tile.value = value;
-          tile.revealed = Boolean(state.hints?.includes(i));
-        });
-        active = entries[state.entry] || active;
-        cursor = active.cells.find(t=>t.i===state.position) || start(active);
-      }
+      if (!state) state = JSON.parse(localStorage.getItem(key));
     } catch (_) { canSave=false; }
+    if (state?.signature === signature && state.letters?.length === play.length) {
+      play.forEach((tile,i)=>{
+        const value = state.letters[i];
+        if (/^[A-Z]$/.test(value)) tile.value = value;
+        tile.revealed = Boolean(state.hints?.includes(i));
+      });
+      active = entries[state.entry] || active;
+      cursor = active.cells.find(t=>t.i===state.position) || start(active);
+      elapsed = Number.isFinite(state.elapsed) && state.elapsed>=0 ? state.elapsed : 0;
+      started = !!state.started;
+      resumed = !!state.resumed || (!started && play.some(t=>t.value));
+      comparison = state.comparison || '';
+      cheer = state.cheer || '';
+    }
+    let completed = solved();
+    const clock = el('span','cw-clock');
+    const icon = el('span','cw-stopwatch');
+    icon.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 2h4m-2 0v3m6.6 2.4 1.7-1.7M12 14l3-4"/><circle cx="12" cy="14" r="8.5"/></svg>';
+    const digits = el('span','cw-digits');
+    clock.append(icon,digits);
+    clock.setAttribute('role','timer');
+    clock.setAttribute('aria-label','Solve time');
+    const duration = () => elapsed + (since===null ? 0 : performance.now()-since);
+    function tick() {
+      const value = completed && !started ? '–:––' : timeText(duration());
+      if (digits.textContent!==value) digits.textContent=value;
+    }
+    function run() {
+      if (!started || completed || document.hidden || since!==null) return;
+      since = performance.now();
+      timer = setInterval(tick,250);
+    }
+    function pause() {
+      if (since===null) return;
+      elapsed = duration();
+      since = null;
+      clearInterval(timer);
+      tick();
+      save();
+    }
+    document.addEventListener('visibilitychange',()=>document.hidden ? pause() : run(),{signal});
+    window.addEventListener('pagehide',pause,{signal});
+    window.addEventListener('pageshow',run,{signal});
 
     function save() {
-      if (!canSave) return;
-      try {
-        localStorage.setItem(key,JSON.stringify({
-          signature, letters:play.map(t=>t.value || '-').join(''),
-          hints:play.flatMap((t,i)=>t.revealed ? [i] : []),
-          entry:entries.indexOf(active),position:cursor.i
-        }));
-      } catch (_) { canSave=false; }
+      const snapshot = {
+        signature, letters:play.map(t=>t.value || '-').join(''),
+        hints:play.flatMap((t,i)=>t.revealed ? [i] : []),
+        entry:entries.indexOf(active),position:cursor.i,
+        elapsed:duration(),started,resumed,comparison,cheer
+      };
+      if (canSave) {
+        try {
+          localStorage.setItem(key,JSON.stringify(snapshot));
+          inMemory.delete(key);
+          return;
+        } catch (_) { canSave=false; }
+      }
+      inMemory.set(key,snapshot);
     }
 
     const title = el('div','cw-date');
-    title.append(el('time','',data.label),el('strong','',data.title));
-    title.firstChild.dateTime = data.id;
+    const heading = el('strong','cw-title',data.title);
+    heading.setAttribute('aria-live','polite');
+    title.append(dateNav(data.id,dates),heading);
     const actions = el('div','cw-actions');
     const check = button('cw-tool','Check',()=>{
       checked=true;
@@ -142,7 +301,7 @@
     const clear = button('cw-tool','Restart',()=>restart.showModal());
     actions.append(check,reveal,clear);
     const top = el('div','cw-top');
-    top.append(title,actions);
+    top.append(title,clock,actions);
     const status = el('div','cw-status');
     status.setAttribute('role','status');
     const currentClue = el('div','cw-strip');
@@ -177,6 +336,7 @@
       tile.glyph = el('span','cw-glyph');
       cell.append(tile.glyph);
       tile.node = cell;
+      cell.style.setProperty('--step',Math.floor(tile.i/width) + tile.i%width);
       board.append(cell);
     }
 
@@ -214,15 +374,69 @@
     const layout = el('div','cw-layout'), left = el('div','cw-left');
     const done=el('div','cw-finish');
     done.setAttribute('role','status');
+    const summary=el('div');
     const finishTitle=el('strong','','Puzzle complete');
     const finishNote=el('span');
-    const archive=el('a','','Choose another puzzle');
-    archive.href='/games/crossword/archive/';
-    done.append(finishTitle,finishNote,archive);
+    const win=el('dialog','cw-win');
+    win.setAttribute('aria-labelledby','cw-celebration');
+    win.setAttribute('aria-describedby','cw-score');
+    const close=button('cw-close','×',()=>win.close());
+    close.setAttribute('aria-label','Close results');
+    const badge=el('div','cw-badge');
+    badge.setAttribute('aria-hidden','true');
+    for (let i=0;i<14;i++) {
+      const fleck=el('i');
+      fleck.style.setProperty('--angle',i*360/14+'deg');
+      badge.append(fleck);
+    }
+    const mark=el('span');
+    mark.innerHTML='<svg viewBox="0 0 48 48" width="48" height="48" fill="none" aria-hidden="true"><path d="m11 25 9 9 18-20" stroke="currentColor" stroke-width="5" stroke-linejoin="round" stroke-linecap="round" pathLength="1"/></svg>';
+    badge.append(mark);
+    const congrats=el('h2');
+    congrats.id='cw-celebration';
+    const score=el('div','cw-score');
+    score.id='cw-score';
+    const compare=el('p','cw-compare');
+    const detail=el('p','cw-detail');
+    const nextDate=dates[dates.indexOf(data.id)+1];
+    const another=nextDate || dates[dates.indexOf(data.id)-1];
+    const hintText=()=>{
+      const count=play.filter(t=>t.revealed).length;
+      return count ? count+' '+(count===1?'letter':'letters')+' revealed' : 'No reveals';
+    };
+    const timeLabel=()=>started ? (resumed ? 'Time since resuming' : 'Your time') : 'Puzzle complete';
+    const share=shareControl(data,()=> (started ? ' · '+(resumed ? 'Since resuming ' : '')+timeText(elapsed) : '')+
+        (play.some(t=>t.revealed) ? ' · '+hintText() : ''));
+    win.append(close,badge,congrats,el('p','cw-subtitle',data.title+' · '+labelFor(data.id)),
+      score,detail,compare,share);
+    if (another) win.append(button('cw-another',nextDate?'Play the next mini →':'Play the previous mini',()=>{
+      win.close();
+      go(another);
+    }));
+    function showResult() {
+      clearTimeout(winDelay);
+      if (!completed || win.open || restart.open) return;
+      share.querySelector('.cw-feedback').textContent='';
+      share.querySelector('.cw-copy').hidden=true;
+      congrats.textContent=cheer || 'Puzzle complete';
+      score.replaceChildren(el('span','',timeLabel()));
+      if (started) score.append(el('strong','',timeText(elapsed)));
+      detail.textContent='10 answers · '+hintText();
+      compare.hidden=!comparison;
+      compare.textContent=comparison;
+      win.showModal();
+    }
+    const results=button('cw-tool','View result',showResult);
+    win.addEventListener('close',()=>{
+      if (completed && !signal.aborted) results.focus({preventScroll:true});
+    });
+    summary.append(finishTitle,finishNote);
+    done.append(summary,results);
     left.append(board,currentClue,status,keyboard,done);
     layout.append(left,rail);
     const help=el('details','cw-help');
-    help.append(el('summary','','How to play'),el('p','','Choose a clue or square. Tap a crossing twice to switch direction. Type letters or use the on-screen keys. On a computer, use the arrow keys to move and Space to switch direction. Check flags incorrect letters. Reveal marks the letters it fills with a dot.'));
+    help.append(el('summary','','How to play'),el('p','','Pick a date with the top arrows. Choose a clue or square. Tap a crossing twice or press Space to switch direction. Type or use the on-screen keys. Check flags mistakes. A dot marks each letter you reveal.'),
+      el('p','','The clock starts with your first letter and pauses when you leave. After three timed minis without reveals, see how your next solve compares with your average on this device.'));
     const note=el('p','cw-note');
     const chooser=el('dialog','cw-dialog'),restart=el('dialog','cw-dialog');
     chooser.setAttribute('aria-label','Reveal answers');
@@ -233,15 +447,32 @@
     chooser.append(el('strong','','Reveal an answer'),el('p','','Revealed squares will be marked for this puzzle.'),
       button('cw-tool','Reveal letter',()=>hint([cursor])),
       button('cw-tool','Reveal word',()=>hint(active.cells)),cancel(chooser));
-    restart.append(el('strong','','Clear this puzzle?'),el('p','','This will erase your progress for '+data.label+'.'),
+    restart.append(el('strong','','Clear this puzzle?'),el('p','','This will clear your letters and reset the timer for '+data.label+'.'),
       cancel(restart),button('cw-tool','Clear puzzle',()=>{
         for(const tile of play) { tile.value='';tile.revealed=false; }
+        pause();
+        clearTimeout(winDelay);
+        elapsed=0; started=completed=resumed=false; comparison=cheer='';
+        board.classList.remove('cw-solved');
+        tick();
         active=entries[0];cursor=start(active);checked=false;restart.close();update('',true);
       }));
-    root.replaceChildren(top,layout,help,note,chooser,restart);
+    root.replaceChildren(top,layout,help,note,chooser,restart,win);
 
     function update(message='',focus=false) {
       const complete = solved();
+      const justSolved = complete && !completed;
+      if (justSolved) {
+        pause();
+        completed=true;
+        elapsed=Math.max(1000,elapsed);
+        tick();
+        if (!resumed && !play.some(t=>t.revealed)) {
+          comparison=personalResult(data.id,Math.floor(elapsed/1000));
+        }
+        const choices=cheers.filter(line=>line!==lastCheer);
+        lastCheer=cheer=choices[Math.floor(Math.random()*choices.length)];
+      }
       const count = play.filter(t=>t.value).length;
       for (const tile of play) {
         const wrong = checked && tile.value && tile.value !== tile.answer;
@@ -272,8 +503,11 @@
       done.hidden=!complete;
       check.disabled=reveal.disabled=complete;
       if (complete) {
-        const hints=play.filter(t=>t.revealed).length;
-        finishNote.textContent=entries.length+' answers · '+(hints ? hints+' revealed '+(hints===1?'letter':'letters'):'Solved without reveals');
+        finishNote.textContent=(started ? (resumed ? 'Since resuming ' : '')+timeText(elapsed)+' · ' : '')+hintText();
+        if (justSolved) {
+          board.classList.add('cw-solved');
+          winDelay=setTimeout(showResult,matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 540);
+        }
       }
       save();
       note.hidden=canSave;
@@ -315,6 +549,8 @@
 
     function type(letter) {
       if (solved()) return;
+      started=true;
+      run();
       cursor.value=letter;
       checked=false;
       advance();
@@ -322,6 +558,8 @@
 
     function hint(cells) {
       chooser.close();
+      started=true;
+      run();
       for(const tile of cells) {
         if(tile.value!==tile.answer) tile.revealed=true;
         tile.value=tile.answer;
@@ -357,25 +595,90 @@
       else if(k.startsWith('Arrow')) move(k);
       else return;
       event.preventDefault();
-    });
+    },{signal});
+    tick();
+    run();
     update();
+    return ()=>{
+      pause();
+      clearTimeout(winDelay);
+      controller.abort();
+    };
+  }
+
+  let dispose, current, request=0;
+  const original = root?.dataset.puzzle || 'today';
+  const datedPage = original!=='today';
+  const days = () => {
+    const day = editionDate();
+    return Array.from(editions.keys()).filter(id=>id<=day).sort();
+  };
+
+  async function go(id,push=true) {
+    if (!id || !editions.has(id) || id>editionDate()) return;
+    // Archive HTML has its own canonical address and printed clues. Leave it intact.
+    if (datedPage && push) {
+      location.assign(puzzleURL(id));
+      return;
+    }
+    const version=++request;
+    if (current===id) {
+      root?.removeAttribute('aria-busy');
+      return;
+    }
+    root?.setAttribute('aria-busy','true');
+    try {
+      const data = puzzles.get(id) || await read(editions.get(id));
+      if (version!==request) return;
+      if (data.id!==id) throw Error('Different edition');
+      const model=prepare(data);
+      if (!root) return showPreview(data,model,editionDate());
+      puzzles.set(id,data);
+      if (push) history.pushState(null,'',puzzleURL(id));
+      dispose?.();
+      dispose=player(data,model,days());
+      if (current) {
+        const top=root.getBoundingClientRect().top;
+        if (top<54) scrollBy({top:top-65,behavior:'instant'});
+      }
+      current=id;
+    } catch (error) {
+      if (version!==request) return;
+      if (!current) throw error;
+      const notice=root.querySelector('.cw-note');
+      notice.hidden=false;
+      notice.textContent='Couldn’t load that mini. Please try again.';
+      if (!push) history.replaceState(null,'',puzzleURL(current));
+    } finally {
+      if (version===request) root?.removeAttribute('aria-busy');
+    }
   }
 
   (async()=>{
-    let path=root?.dataset.puzzle || 'today', expected;
-    const day=editionDate();
-    if (path==='today') {
+    const pinned = new URL(location.href).searchParams.get('date');
+    const archiveID = datedPage && original.match(/\/(\d{4}-\d\d-\d\d)\.json$/)?.[1];
+    for (const id of monthly) editions.set(id,home+'data/'+id+'.json');
+    try {
       const calendar=await read(todayURL);
-      const id=Object.keys(calendar).filter(id=>/^\d{4}-\d{2}-\d{2}$/.test(id)&&id<=day).sort().pop();
-      if (!id) throw Error('No edition');
-      expected = id;
-      path=calendar[id];
+      for (const [id,path] of Object.entries(calendar)) {
+        if (/^\d{4}-\d{2}-\d{2}$/.test(id) && path===home+'data/'+id+'.json') editions.set(id,path);
+      }
+    } catch (e) {
+      if (!archiveID && !monthly.has(pinned)) throw e;
     }
-    const data=await read(path);
-    if (expected && data.id !== expected) throw Error('Different edition');
-    const model=prepare(data);
-    if (root) player(data,model);
-    else showPreview(data,model,day);
+    if (archiveID) editions.set(archiveID,original);
+    const available=days();
+    const latest=available.at(-1);
+    const id=archiveID || (root && available.includes(pinned) ? pinned : latest);
+    if (root && !datedPage && pinned && id!==pinned) history.replaceState(null,'',home);
+    if (!id || !available.includes(id)) throw Error('No edition');
+    await go(id,false);
+    if (root && !datedPage) {
+      window.addEventListener('popstate',()=>{
+        const date=new URL(location.href).searchParams.get('date');
+        go(days().includes(date) ? date : days().at(-1),false);
+      });
+    }
   })().catch(()=>{
     if (!root) return;
     const message=el('p','','We couldn’t load the crossword. ');
