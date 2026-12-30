@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T13:30:07-05:00",
+  "updated": "2026-12-30T17:47:35-05:00",
   "sources": {
     "budget": {
       "ok": true,
@@ -8,17 +8,18 @@
     },
     "bpl": {
       "ok": true,
-      "count": 331,
+      "count": 328,
       "cancellationsSeen": 0
     },
     "downtown": {
-      "ok": true,
-      "count": 1,
-      "cancellationsSeen": 0
+      "ok": false,
+      "count": 0,
+      "cancellationsSeen": 0,
+      "error": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
     },
     "skating": {
       "ok": true,
-      "count": 8,
+      "count": 6,
       "cancellationsSeen": 0
     },
     "lights": {
@@ -40,18 +41,13 @@
     },
     {
       "source": "downtown",
-      "id": "bia-60355",
-      "reason": "Conflicting BIA and performing arts centre dates. Confirm before listing."
-    },
-    {
-      "source": "downtown",
-      "id": "bia-62274",
-      "reason": "Missing confirmed venue"
+      "id": "downtown",
+      "reason": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
     }
   ],
   "expired": 5,
   "merged": 0,
   "added": 0,
   "cancelled": 0,
-  "active": 350
+  "active": 345
 }
