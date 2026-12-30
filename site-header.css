@@ -387,19 +387,32 @@ html body .menu-drawer-top .drawer-search{
   margin:0!important;
   flex:1 1 auto!important
 }
-html body .drawer-search .search-prompt-fade,
-html body .header-search .search-prompt-fade{
+html body .header-search {--hint-colour:#747679}
+html[data-theme="dark"] body .header-search {--hint-colour:#a6b1bc}
+html body .header-search:is(.is-home-search,.is-drawer-search,#headerSearch) input::placeholder,
+html body .drawer-search input::placeholder {
+  color:var(--hint-colour)!important;
+  font-weight:400;
+  opacity:1
+}
+html body .header-search .search-prompt-fade {
   position:absolute;
-  left:16px;
-  right:36px;
-  color:var(--muted,#5d7287);
-  font:500 13px/1 Inter,ui-sans-serif,Arial,sans-serif;
+  inset:0 36px 0 12px;
+  display:flex;
+  align-items:center;
+  overflow:hidden;
+  white-space:nowrap;
+  color:var(--hint-colour);
+  font:400 13px/1.2 Inter,ui-sans-serif,Arial,sans-serif;
   pointer-events:none;
   opacity:1;
-  transition:opacity .28s ease
+  transition:opacity .22s ease
 }
-html body .drawer-search .search-prompt-fade.is-hidden,
-html body .header-search .search-prompt-fade.is-hidden{opacity:0}
+html body .header-search .search-prompt-fade.is-hidden {opacity:0}
+html body .header-search .search-prompt-fade[hidden] {display:none!important}
+@media(prefers-reduced-motion:reduce) {
+  html body .header-search .search-prompt-fade {transition:none}
+}
 html body .drawer-search .search-popover,
 html body .menu-panel .drawer-search .search-popover{
   padding:8px 10px!important

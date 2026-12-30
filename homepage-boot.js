@@ -80,7 +80,7 @@
     const load = () => {
       if (loaded || window.BurlingtonSearch || document.querySelector('script[data-feature="site-search"]')) return;
       loaded = true;
-      loadScript('/site-search.js?v=20261227p3');
+      loadScript('/site-search.js?v=20261230hint1');
     };
     input.addEventListener('focus', load, { once: true });
     input.addEventListener('pointerdown', load, { once: true });

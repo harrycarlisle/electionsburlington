@@ -69,12 +69,14 @@
 
   function ensureScript(src, key) {
     const base = src.split('?')[0];
-    if (document.querySelector(`script[data-feature="${key}"], script[src*="${base}"]`)) return;
+    const existing = document.querySelector(`script[data-feature="${key}"], script[src*="${base}"]`);
+    if (existing) return existing;
     const script = document.createElement('script');
     script.src = src;
     script.async = false;
     script.dataset.feature = key;
     document.head.appendChild(script);
+    return script;
   }
 
   function ensureStyles() {
@@ -85,7 +87,7 @@
     if (isArticle()) ensureStyle('/article-modern.css?v=20261227p4', 'article-modern');
     if (isElectionGuide()) ensureStyle('/elections-guide.css?v=20260826f', 'elections-guide');
     ensureStyle('/type-system.css?v=20260826a', 'type-system');
-    ensureStyle('/site-header.css?v=20261230mark1', 'site-header');
+    ensureStyle('/site-header.css?v=20261230hint1', 'site-header');
     ensureStyle('/desktop-system.css?v=20260826hu', 'desktop-system');
   }
 
@@ -234,7 +236,7 @@
   }
 
   function drawerSearchMarkup() {
-    return `<form class="drawer-search header-search" data-drawer-search role="search" autocomplete="off"><label class="sr-only" for="drawerSearchInput">Search Burlington News</label><input id="drawerSearchInput" type="search" spellcheck="false" aria-autocomplete="list" aria-controls="drawerSearchResults" aria-expanded="false" placeholder="Search anything..."><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.8"></circle><path d="m15 15 4.2 4.2"></path></svg><div class="search-popover" hidden><div class="search-suggestions" hidden></div><div class="search-results" id="drawerSearchResults" role="listbox" aria-live="polite"></div></div></form>`;
+    return `<form class="drawer-search header-search" data-drawer-search role="search" autocomplete="off"><label class="sr-only" for="drawerSearchInput">Search Burlington News</label><input id="drawerSearchInput" type="search" spellcheck="false" aria-autocomplete="list" aria-controls="drawerSearchResults" aria-expanded="false" placeholder="This weekend"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.8"></circle><path d="m15 15 4.2 4.2"></path></svg><div class="search-popover" hidden><div class="search-suggestions" hidden></div><div class="search-results" id="drawerSearchResults" role="listbox" aria-live="polite"></div></div></form>`;
   }
 
   function buildDrawer(nav) {
@@ -292,7 +294,7 @@
   function installDrawerSearch(nav) {
     const form = (nav || document).querySelector('[data-drawer-search]');
     if (form && window.BurlingtonSearch) {
-      window.BurlingtonSearch.install(form, {homepage:false, drawer:true, rotate:true, prompts:window.BurlingtonSearch.DRAWER_PROMPTS, placeholder:'Search “Best food”'});
+      window.BurlingtonSearch.install(form, { homepage: false, drawer: true });
     }
   }
 
@@ -556,8 +558,6 @@
     inner.insertBefore(nav, controls);
   }
 
-  function rotateSearchPrompt() {}
-
   function candidateData() {
     return [...document.querySelectorAll('#candidateStrip .candidate-card')].map((card, index) => ({
       card,
@@ -636,12 +636,19 @@
   fetch('/data/site-timing.json', { cache: 'no-store' })
     .then(response => response.ok ? response.json() : null)
     .then(data => {
+      const wasPrimary = electionInPrimaryNav();
       applyTiming(data);
+      const primary = electionInPrimaryNav();
       const nav = document.getElementById('mainNav');
-      if (nav?.classList.contains('menu-panel')) {
-        buildDrawer(nav);
+      if (nav?.classList.contains('menu-panel') && primary !== wasPrimary) {
+        // Late timing data must not recreate a focused search field or its timers.
+        const link = nav.querySelector('a[href="/elections/"]');
+        if (link) {
+          link.classList.toggle('menu-secondary-link', !primary);
+          if (primary) nav.querySelector('a[href="/news/"]')?.after(link);
+          else nav.querySelector('.menu-utility-links')?.prepend(link);
+        }
         installDesktopNav();
-        setTheme(root.dataset.theme || preferredTheme(), false);
       }
     })
     .catch(() => {});
@@ -712,7 +719,7 @@
     if (!isHome()) ensureStyles();
     else {
       ensureStyle('/type-system.css?v=20260826a', 'type-system');
-      ensureStyle('/site-header.css?v=20261230mark1', 'site-header');
+      ensureStyle('/site-header.css?v=20261230hint1', 'site-header');
       ensureStyle('/desktop-system.css?v=20260826hu', 'desktop-system');
     }
     ensureScript('/theme-boot.js?v=20260830logo1', 'theme-boot');
@@ -737,7 +744,6 @@
     addSeo();
     prepareHeader();
     installDesktopNav();
-    rotateSearchPrompt();
     if (!isElectionGuide()) {
       buildHero();
       setupCandidateScroll();
@@ -746,7 +752,7 @@
     if (electionHeading) electionHeading.textContent = 'Meet the mayoral candidates';
     ensureFooter();
     applyBrand();
-    ensureScript('/site-search.js?v=20261227p3', 'site-search');
+    const searchScript = ensureScript('/site-search.js?v=20261230hint1', 'site-search');
     if (!isHome() && !isElectionPage() && !isArticle() && !document.body.classList.contains('authority-page') && !document.body.classList.contains('food-passport-page')) {
       ensureScript('/site-bundle.js?v=20261227p1', 'site-bundle');
     }
@@ -764,15 +770,7 @@
       installDrawerSearch(document.getElementById('mainNav'));
     };
     if (window.BurlingtonSearch) ready();
-    else {
-      const wait = setInterval(() => {
-        if (window.BurlingtonSearch) {
-          clearInterval(wait);
-          ready();
-        }
-      }, 30);
-      setTimeout(() => clearInterval(wait), 2500);
-    }
+    else searchScript.addEventListener('load', ready, { once: true });
   });
 
   matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => {

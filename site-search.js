@@ -3,24 +3,10 @@
   const normalize = value => String(value || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
   const INNER_PLACEHOLDER = 'Search anything...';
   const MIN_CHARS = 2;
-  const HOME_PROMPTS = [
-    'Search “Date night”',
-    'Search “This weekend”',
-    'Search “Best food”',
-    'Search “Best tacos”',
-    'Search “I’m bored”'
-  ];
-  const DRAWER_PROMPTS = [
-    'Search “Best food”',
-    'Search “This weekend”',
-    'Search “What to do”',
-    'Search “Next event”',
-    'Search “Election”',
-    'Search “Road closures”',
-    'Search “Schools”',
-    'Search “Crime”',
-    'Search “Things to do”'
-  ];
+  const HOME_PROMPTS = ['This weekend', 'Food passport', 'Date night', 'Crossword', 'I’m bored'];
+  const DRAWER_PROMPTS = ['This weekend', 'Road closures', 'Food passport', 'Crossword', 'Parking'];
+  const HINT_INTERVAL = 5000;
+  const HINT_FADE = 220; // Match the opacity transition in site-header.css.
   // Utility destinations stay instant. Story records come from the sitemap build.
   const index = [
     ...['2024','2025','2026'].map(year => ({
@@ -53,7 +39,7 @@
     {title:'Things to do this weekend',url:'/explore/weekend/',section:'Explore',keywords:'weekend events ribfest market date night'},
     {title:'Food in this weekend’s Burlington plan',url:'/explore/weekend/?plan=1#eat',section:'Explore',keywords:'restaurants food dinner tonight where to eat weekend plan'}
   ];
-  const homeSuggested = ['I’m bored','Best tacos','This weekend','Things to do'];
+  const homeSuggested = ['I’m bored','Food passport','This weekend','Things to do'];
   const innerSuggested = ['Skyway','Events','Food','Election'];
 
   function isHomepage() {
@@ -196,6 +182,64 @@
       .sort((a,b) => b.score - a.score).map(result => result.item);
   }
 
+  function installHints(form, input, prompts) {
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const hint = document.createElement('span');
+    hint.className = 'search-prompt-fade';
+    hint.setAttribute('aria-hidden', 'true');
+    form.insertBefore(hint, form.querySelector('svg'));
+    input.setAttribute('aria-label', 'Search Burlington News');
+    let index = 0;
+    let interval, fade;
+
+    function idle() {
+      return !document.hidden && !input.value && document.activeElement !== input &&
+        form.isConnected && form.clientWidth > 0;
+    }
+
+    function paint() {
+      // Check real type metrics, including enlarged text and the space used by the icon.
+      for (const text of [prompts[index], 'Search']) {
+        hint.textContent = text;
+        if (hint.scrollWidth <= hint.clientWidth) return;
+      }
+      hint.textContent = '';
+    }
+
+    function rotate() {
+      if (!idle() || motion.matches) return sync();
+      hint.classList.add('is-hidden');
+      fade = window.setTimeout(() => {
+        if (!idle() || motion.matches) return sync();
+        index = (index + 1) % prompts.length;
+        paint();
+        hint.classList.remove('is-hidden');
+      }, HINT_FADE);
+    }
+
+    function sync() {
+      window.clearInterval(interval);
+      window.clearTimeout(fade);
+      hint.classList.remove('is-hidden');
+      const show = idle();
+      hint.hidden = !show;
+      input.placeholder = show ? '' : 'Search';
+      if (!show) return;
+      paint();
+      if (!motion.matches && prompts.length > 1) interval = window.setInterval(rotate, HINT_INTERVAL);
+    }
+
+    input.addEventListener('focus', sync);
+    input.addEventListener('input', sync);
+    input.addEventListener('blur', sync);
+    document.addEventListener('visibilitychange', sync);
+    window.addEventListener('pageshow', sync);
+    motion.addEventListener?.('change', sync);
+    if (window.ResizeObserver) new ResizeObserver(sync).observe(form);
+    else window.addEventListener('resize', sync);
+    sync();
+  }
+
   function install(form, options={}) {
     if (!form || form.dataset.searchReady === 'true') return;
     const input = form.querySelector('input[type="search"], input');
@@ -208,16 +252,9 @@
     const homepage = options.homepage ?? isHomepage();
     const drawer = Boolean(options.drawer || form.hasAttribute('data-drawer-search'));
     const prompts = options.prompts || (drawer ? DRAWER_PROMPTS : HOME_PROMPTS);
-    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const rotating = options.rotate !== false && !reduceMotion;
-    const placeholder = options.placeholder || (rotating ? prompts[0] : INNER_PLACEHOLDER);
+    const hasHints = options.rotate !== false && prompts.length > 0;
     const chips = drawer ? [] : (homepage ? homeSuggested : innerSuggested);
-    let promptIndex = 0;
-    let timer = 0;
-    let fading = false;
-    let overlay = form.querySelector('.search-prompt-fade');
-
-    input.placeholder = placeholder;
+    input.placeholder = hasHints ? 'Search' : options.placeholder || INNER_PLACEHOLDER;
     input.setAttribute('autocomplete', 'off');
     input.setAttribute('aria-autocomplete', 'list');
     form.classList.toggle('is-home-search', homepage && !drawer);
@@ -228,80 +265,8 @@
       suggestions.innerHTML = chips.map(term => `<button type="button" data-search="${esc(term)}">${esc(term)}</button>`).join('');
     }
 
-    if (rotating) {
-      if (!overlay) {
-        overlay = document.createElement('span');
-        overlay.className = 'search-prompt-fade';
-        overlay.setAttribute('aria-hidden', 'true');
-        form.insertBefore(overlay, form.querySelector('svg'));
-      }
-      overlay.textContent = prompts[0];
-      input.placeholder = '';
-      input.setAttribute('aria-label', 'Search Burlington News');
-    } else if (overlay) {
-      overlay.remove();
-      overlay = null;
-    }
-
-    function currentPrompt() {
-      return prompts[promptIndex % prompts.length];
-    }
-
-    function showOverlay() {
-      if (!overlay) return;
-      overlay.hidden = false;
-      overlay.classList.toggle('is-hidden', false);
-      input.placeholder = '';
-    }
-
-    function hideOverlay() {
-      if (!overlay) return;
-      overlay.classList.add('is-hidden');
-      overlay.hidden = true;
-    }
-
-    function canRotate() {
-      return rotating && document.activeElement !== input && !input.value && !fading;
-    }
-
-    function applyPrompt(text, animate) {
-      if (!overlay) {
-        input.placeholder = text;
-        return;
-      }
-      if (!animate || reduceMotion) {
-        overlay.textContent = text;
-        if (canRotate() || overlay.hidden === false) showOverlay();
-        return;
-      }
-      fading = true;
-      overlay.classList.add('is-hidden');
-      window.setTimeout(() => {
-        overlay.textContent = text;
-        if (document.activeElement !== input && !input.value) {
-          overlay.hidden = false;
-          overlay.classList.remove('is-hidden');
-        }
-        fading = false;
-      }, 280);
-    }
-
-    function rotate() {
-      if (!canRotate()) return;
-      promptIndex += 1;
-      applyPrompt(currentPrompt(), true);
-    }
-
-    function startRotation() {
-      if (!rotating || timer) return;
-      timer = window.setInterval(rotate, 5000);
-    }
-
-    function stopRotation() {
-      if (!timer) return;
-      window.clearInterval(timer);
-      timer = 0;
-    }
+    // Keep suggestions decorative. The input label and the reader’s query never rotate.
+    if (hasHints) installHints(form, input, prompts);
 
     let revision = 0;
     function hideResults() {
@@ -351,34 +316,17 @@
         return;
       }
       input.value = term;
-      hideOverlay();
-      render(input.value);
+      input.dispatchEvent(new Event('input'));
     });
     function onFocus() {
       loadStories();
-      stopRotation();
-      hideOverlay();
-      if (!input.value) input.placeholder = rotating ? currentPrompt() : INNER_PLACEHOLDER;
       if (input.value.trim().length >= MIN_CHARS) render(input.value);
       else hideResults();
     }
     input.addEventListener('focus', onFocus);
-    input.addEventListener('input', () => {
-      stopRotation();
-      hideOverlay();
-      if (input.value) input.placeholder = INNER_PLACEHOLDER;
-      render(input.value);
-    });
+    input.addEventListener('input', () => render(input.value));
     input.addEventListener('blur', () => {
-      if (input.value) return;
-      hideResults();
-      if (rotating) {
-        input.placeholder = '';
-        applyPrompt(currentPrompt(), false);
-        startRotation();
-      } else {
-        input.placeholder = INNER_PLACEHOLDER;
-      }
+      if (!input.value) hideResults();
     });
     form.addEventListener('submit', event => {
       event.preventDefault();
@@ -394,7 +342,6 @@
     });
 
     if (document.activeElement === input) onFocus();
-    else if (rotating) startRotation();
     if (new URLSearchParams(location.search).get('search') === '1') {
       requestAnimationFrame(() => { input.focus(); });
     }
