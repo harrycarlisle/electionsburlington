@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T17:47:35-05:00",
+  "updated": "2026-12-30T18:58:47-05:00",
   "sources": {
     "budget": {
       "ok": true,
@@ -45,7 +45,7 @@
       "reason": "JSONDecodeError: Expecting value: line 1 column 1 (char 0)"
     }
   ],
-  "expired": 5,
+  "expired": 0,
   "merged": 0,
   "added": 0,
   "cancelled": 0,
