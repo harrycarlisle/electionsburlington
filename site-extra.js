@@ -78,14 +78,14 @@
   }
 
   function ensureStyles() {
-    ensureStyle('/site-bundle.css?v=20261227p1', 'site-bundle');
+    ensureStyle('/site-bundle.css?v=20261230mark1', 'site-bundle');
     ensureStyle('/site-shell.css?v=20261227p1', 'site-shell');
     ensureStyle('/publication-polish.css?v=20260826hu', 'publication-polish');
     ensureStyle('/product-pass.css?v=20260826hu', 'product-pass');
     if (isArticle()) ensureStyle('/article-modern.css?v=20261227p4', 'article-modern');
     if (isElectionGuide()) ensureStyle('/elections-guide.css?v=20260826f', 'elections-guide');
     ensureStyle('/type-system.css?v=20260826a', 'type-system');
-    ensureStyle('/site-header.css?v=20261229p1', 'site-header');
+    ensureStyle('/site-header.css?v=20261230mark1', 'site-header');
     ensureStyle('/desktop-system.css?v=20260826hu', 'desktop-system');
   }
 
@@ -712,7 +712,7 @@
     if (!isHome()) ensureStyles();
     else {
       ensureStyle('/type-system.css?v=20260826a', 'type-system');
-      ensureStyle('/site-header.css?v=20261229p1', 'site-header');
+      ensureStyle('/site-header.css?v=20261230mark1', 'site-header');
       ensureStyle('/desktop-system.css?v=20260826hu', 'desktop-system');
     }
     ensureScript('/theme-boot.js?v=20260830logo1', 'theme-boot');

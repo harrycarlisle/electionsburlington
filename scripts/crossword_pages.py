@@ -32,8 +32,8 @@ def pages(puzzles,today):
     nav='<nav class="local-links" aria-label="More puzzles">'+link(HOME,'Today’s crossword')+link(ARCH,'Past puzzles')+link('/games/#visualQuiz','Burlington photo quiz')+'</nav>'
     play=lambda src:f'<div id="crossword" data-puzzle="{src}"><p>Loading crossword…</p><noscript>Turn on JavaScript to play.</noscript></div>'
     game={'@type':'Game','genre':'Crossword','isAccessibleForFree':True,'numberOfPlayers':1}
-    page(HOME,'Daily 5×5 Burlington crossword','A free 5×5 crossword with ten clues, including five from Burlington, Hamilton and nearby communities.',
-         'Burlington Mini · 5×5',play('today')+nav.replace(link(HOME,'Today’s crossword'),'')+
+    page(HOME,'Burlington Mini daily crossword','A free 5×5 crossword with ten clues, including five from Burlington, Hamilton and nearby communities.',
+         'Burlington Mini',play('today')+nav.replace(link(HOME,'Today’s crossword'),'')+
          '<p class="game-intro">A new crossword opens at 6 a.m. Burlington time.</p>',game)
     listing=[]
     for puzzle in reversed(past):
@@ -45,13 +45,13 @@ def pages(puzzles,today):
         source=HOME+'data/'+key+'.json'
         clues=''.join(f'<li>{w["n"]} {w["dir"]} · {esc(w["clue"])} ({len(w["answer"])})</li>' for w in puzzle['words'])
         desc=label+' | '+title+'. Try this 5×5 Burlington mini. '+puzzle['words'][0]['clue'].rstrip('.')
-        page(path,title+' · Burlington crossword, '+label,desc,'Burlington Mini · 5×5',
+        page(path,title+' · Burlington crossword, '+label,desc,'Burlington Mini',
              play(source)+nav+'<details class="game-notes"><summary>All 10 clues</summary><ul>'+clues+'</ul></details>',game)
     archive='<p class="game-intro">Five across. Five down. Pick a date to play.</p>'+nav.replace(link(ARCH,'Past puzzles'),'')
     for heading,items in [('Daily editions',listing[:-12]),('The 2026 monthly collection',listing[-12:])]:
         if not items: continue
         archive+='<h2>'+heading+'</h2><ul class="game-list">'+''.join(f'<li><a href="{u}"><span>{esc(d)}</span><strong>{esc(t)}</strong></a></li>' for u,d,t in items)+'</ul>'
-    page(ARCH,'Burlington crossword archive','Choose a free local 5×5 from the daily archive or the 2026 monthly collection.','5×5 crossword archive',archive,
+    page(ARCH,'Burlington crossword archive','Choose a free local 5×5 from the daily archive or the 2026 monthly collection.','Burlington Mini archive',archive,
          {'@type':'CollectionPage','mainEntity':{'@type':'ItemList','itemListElement':[{'@type':'ListItem','name':d+' · '+t,'url':BASE+url,'position':i} for i,(url,d,t) in enumerate(listing,1)]}})
     site=ROOT/'sitemap.xml'
     doc=re.sub(r'^  <url><loc>https://burlingtonnews.ca/games/.*?\n','',site.read_text(),flags=re.M)

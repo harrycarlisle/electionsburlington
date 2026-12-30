@@ -58,6 +58,15 @@ async function start(path='',iso='2026-12-30T14:00:00Z',mode='native'){
 async function tests(){
   await start();check(day);assert(next().disabled);
   assert(!node('select').options.some(o=>o.value>day));
+  assert.equal(node('h1').textContent,'Burlington Mini');
+  assert(!node('.cw-top').textContent.includes(puzzle(day).title));
+  const tools=btn(/^Tools$/);
+  tools.click();assert.equal(tools.getAttribute('aria-expanded'),'true');
+  node('.cw-tools').emit('keydown',{key:'Escape'});
+  assert.equal(tools.getAttribute('aria-expanded'),'false');
+  tools.click();doc.emit('pointerdown');
+  assert.equal(tools.getAttribute('aria-expanded'),'false');
+  console.log('PASS short heading, edition name off board, tool menu opens and dismisses');
   tick(3500);check(day);const s=answer(day);type(s.slice(0,3));tick(3400);check(day,s.slice(0,3),'00:03');
   hide(true);tick(60000);hide(false);tick(2000);check(day,s.slice(0,3),'00:05');
   back().click();await settle();check(prev);assert.equal(loc.searchParams.get('date'),prev);
@@ -70,6 +79,8 @@ async function tests(){
   const stopped=clock();assert.match(dialog.textContent,new RegExp(stopped));tick(10000);assert.equal(clock(),stopped);
   assert.equal(shared.length,0);btn(/share/i,dialog).click();await settle();assert.equal(shared.length,1);
   console.log('PASS corrected grid, win, frozen time; simulated share payload',shared[0]);
+  assert(dialog.textContent.includes(puzzle(day).title));
+  assert.match(shared[0].text,/No reveals\nThink you can beat it\?/);
   const msg=shared[0];assert.match(msg.text,/I did the Burlington 5x5 crossword\./);assert(!msg.text.includes(s));
   const link=msg.url||msg.text.match(/https?:\/\/\S+/)[0];assert.equal(new URL(link).searchParams.get('date'),day);
   dialog.close();await start();tick(3000);check(day,s,stopped);assert(!node('.cw-win').open);
@@ -97,19 +108,25 @@ async function tests(){
   console.log('PASS real personal 3-puzzle comparison, manual copy fallback');
   storage.clear();await start();btn(/^Reveal$/).click();btn(/^Reveal letter$/).click();tick(5000);type(s.slice(1));tick(2000);
   assert.equal(glyphs(),s);assert.equal(storage.has(recent),false);
-  console.log('PASS revealed letter excluded from personal times');
+  btn(/share/i,node('.cw-win')).click();await settle();assert.match(shared[0].text,/1 letter revealed/);
+  storage.clear();await start();
+  for (let i=0;i<5;i++){btn(/^Reveal$/).click();btn(/^Reveal word$/).click()}
+  tick(1500);assert(node('.cw-win').open);assert.equal(storage.has(recent),false);
+  btn(/share/i,node('.cw-win')).click();await settle();assert.match(shared[0].text,/All letters revealed/);
+  assert(!shared[0].text.includes('beat it'));
+  console.log('PASS partial and full reveals disclosed and excluded from personal times');
   storage.clear();storage.set(key(day),JSON.stringify({signature:puzzle(day).grid.join('/'),letters:s[0]+'-'.repeat(s.length-1),hints:[],entry:0,position:3}));
   await start();assert.equal(glyphs(),s[0]);type(s.slice(1));tick(2000);assert(node('.cw-win').open);
   await start('','2026-12-30T14:00:00Z','blocked');assert.equal(glyphs(),'');type(s);tick(2000);assert(node('.cw-win').open);
   console.log('PASS existing pre-timer progress and storage unavailable');
   storage.clear();
-  const days=readdirSync('games/crossword/data').filter(k=>/^202[67]-[0-9-]+\.json$/.test(k)).map(k=>k.replace('.json','')).filter(k=>k<='2027-01-05').sort();
-  await start('?date='+days[0],'2027-01-05T14:00:00Z');
+  const days=readdirSync('games/crossword/data').filter(k=>/^202[67]-[0-9-]+\.json$/.test(k)).map(k=>k.replace('.json','')).sort();
+  await start('?date='+days[0],days.at(-1)+'T14:00:00Z');
   for (const [i,id] of days.entries()){
     if(i){next().click();await settle()}
     check(id);type(answer(id));tick(1400);const popup=node('.cw-win');assert(popup.open);assert.equal(glyphs(),answer(id));popup.close();
   }
-  assert.equal(days.length,22);
+  assert(days.length>=22);
   console.log('PASS all',days.length,'editions via Next puzzle and keyboard entry');
 }
 try{await tests()}finally{mock.timers.reset()}

@@ -3,6 +3,8 @@
 
   const root = document.getElementById('crossword');
   const preview = document.getElementById('puzzlePreview');
+  // Reuse the static page heading across date changes.
+  const pageHeading = root?.previousElementSibling;
   if (!root && !preview) return;
   const todayURL = '/games/crossword/data/calendar.json';
 
@@ -179,7 +181,7 @@
       feedback.textContent = '';
       copyBox.hidden = true;
       const url = new URL(puzzleURL(data.id),'https://burlingtonnews.ca').href;
-      const text = 'I did the Burlington 5x5 crossword.\n'+labelFor(data.id)+result();
+      const text = result();
       if (navigator.share) {
         try {
           await navigator.share({title:'Burlington Mini',text,url});
@@ -281,10 +283,6 @@
       inMemory.set(key,snapshot);
     }
 
-    const title = el('div','cw-date');
-    const heading = el('strong','cw-title',data.title);
-    heading.setAttribute('aria-live','polite');
-    title.append(dateNav(data.id,dates),heading);
     const actions = el('div','cw-actions');
     const check = button('cw-tool','Check',()=>{
       checked=true;
@@ -301,7 +299,35 @@
     const clear = button('cw-tool','Restart',()=>restart.showModal());
     actions.append(check,reveal,clear);
     const top = el('div','cw-top');
-    top.append(title,clock,actions);
+    const tools = el('div','cw-tools');
+    const toggle = button('cw-tools-toggle','Tools',()=>{
+      setTools(toggle.getAttribute('aria-expanded')!=='true');
+    });
+    actions.id='cw-tools-panel';
+    toggle.setAttribute('aria-controls',actions.id);
+    function setTools(open) {
+      toggle.setAttribute('aria-expanded',String(open));
+      tools.classList.toggle('is-open',open);
+    }
+    setTools(false);
+    tools.append(toggle,actions);
+    // Close before an action moves focus to the board or a confirmation dialog.
+    actions.addEventListener('click',()=>setTools(false),{capture:true});
+    function closeOutside(e) {
+      if (tools.classList.contains('is-open') && !tools.contains(e.target)) setTools(false);
+    }
+    document.addEventListener('pointerdown',closeOutside,{signal});
+    document.addEventListener('focusin',closeOutside,{signal});
+    tools.addEventListener('keydown',e=>{
+      if (e.key==='Escape') {
+        setTools(false);
+        toggle.focus();
+        e.preventDefault();
+      }
+    });
+    const heading = pageHeading?.tagName==='H1' ? pageHeading : el('h1');
+    heading.textContent='Burlington Mini';
+    top.append(heading,clock,dateNav(data.id,dates),tools);
     const status = el('div','cw-status');
     status.setAttribute('role','status');
     const currentClue = el('div','cw-strip');
@@ -404,9 +430,15 @@
       const count=play.filter(t=>t.revealed).length;
       return count ? count+' '+(count===1?'letter':'letters')+' revealed' : 'No reveals';
     };
-    const timeLabel=()=>started ? (resumed ? 'Time since resuming' : 'Your time') : 'Puzzle complete';
-    const share=shareControl(data,()=> (started ? ' · '+(resumed ? 'Since resuming ' : '')+timeText(elapsed) : '')+
-        (play.some(t=>t.revealed) ? ' · '+hintText() : ''));
+    const allRevealed=()=>play.every(t=>t.revealed);
+    const timeLabel=()=>allRevealed() ? 'Elapsed time' :
+      started ? (resumed ? 'Time since resuming' : 'Your time') : 'Puzzle complete';
+    const share=shareControl(data,()=>{
+      if (allRevealed()) return 'I tried the Burlington 5×5 crossword.\n'+labelFor(data.id)+' · All letters revealed\nCan you solve it?';
+      const timing=started ? (resumed ? 'Time since resuming ' : '')+timeText(elapsed)+' · ' : '';
+      return 'I did the Burlington 5x5 crossword.\n'+labelFor(data.id)+' · '+timing+hintText()+
+        (started && !resumed ? '\nThink you can beat it?' : '');
+    });
     win.append(close,badge,congrats,el('p','cw-subtitle',data.title+' · '+labelFor(data.id)),
       score,detail,compare,share);
     if (another) win.append(button('cw-another',nextDate?'Play the next mini →':'Play the previous mini',()=>{
@@ -418,10 +450,11 @@
       if (!completed || win.open || restart.open) return;
       share.querySelector('.cw-feedback').textContent='';
       share.querySelector('.cw-copy').hidden=true;
-      congrats.textContent=cheer || 'Puzzle complete';
+      badge.hidden=allRevealed();
+      congrats.textContent=allRevealed() ? 'Puzzle revealed' : cheer || 'Puzzle complete';
       score.replaceChildren(el('span','',timeLabel()));
       if (started) score.append(el('strong','',timeText(elapsed)));
-      detail.textContent='10 answers · '+hintText();
+      detail.textContent=allRevealed() ? 'All letters revealed' : hintText();
       compare.hidden=!comparison;
       compare.textContent=comparison;
       win.showModal();
@@ -435,7 +468,7 @@
     left.append(board,currentClue,status,keyboard,done);
     layout.append(left,rail);
     const help=el('details','cw-help');
-    help.append(el('summary','','How to play'),el('p','','Pick a date with the top arrows. Choose a clue or square. Tap a crossing twice or press Space to switch direction. Type or use the on-screen keys. Check flags mistakes. A dot marks each letter you reveal.'),
+    help.append(el('summary','','How to play'),el('p','','Use the date arrows to change puzzles. Tap a square again or press Space to switch direction. On a phone, open Tools to check, reveal or restart. A dot marks each revealed letter.'),
       el('p','','The clock starts with your first letter and pauses when you leave. After three timed minis without reveals, see how your next solve compares with your average on this device.'));
     const note=el('p','cw-note');
     const chooser=el('dialog','cw-dialog'),restart=el('dialog','cw-dialog');
@@ -458,7 +491,6 @@
         active=entries[0];cursor=start(active);checked=false;restart.close();update('',true);
       }));
     root.replaceChildren(top,layout,help,note,chooser,restart,win);
-
     function update(message='',focus=false) {
       const complete = solved();
       const justSolved = complete && !completed;
@@ -503,9 +535,10 @@
       done.hidden=!complete;
       check.disabled=reveal.disabled=complete;
       if (complete) {
+        finishTitle.textContent=allRevealed() ? 'Puzzle revealed' : 'Puzzle complete';
         finishNote.textContent=(started ? (resumed ? 'Since resuming ' : '')+timeText(elapsed)+' · ' : '')+hintText();
         if (justSolved) {
-          board.classList.add('cw-solved');
+          if (!allRevealed()) board.classList.add('cw-solved');
           winDelay=setTimeout(showResult,matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 540);
         }
       }
@@ -599,6 +632,9 @@
     tick();
     run();
     update();
+    // Keep the static clue list when a dated puzzle cannot load.
+    const printedClues=document.querySelector('.game-notes');
+    if (printedClues) printedClues.hidden=true;
     return ()=>{
       pause();
       clearTimeout(winDelay);

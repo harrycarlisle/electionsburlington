@@ -599,6 +599,18 @@ html body .menu-link:focus-visible{
   color:#0864c7!important;
 }
 
+/* Keep the transparent artwork clear of older tile backgrounds and shadows. */
+html body :is(.header,.site-header) a.brand.brand-mark-only,
+html body :is(.header,.site-header) .news-brand-logo{
+  background:transparent!important;
+  box-shadow:none!important;
+  border:0!important;
+  border-radius:0!important
+}
+html body :is(.footer-news-brand,.footer-brand) :is(.news-brand-mark,.news-brand-logo){
+  background-color:transparent!important;
+  box-shadow:none!important
+}
 /* The brand has the same Home action at every width. Enlarge its hit area
    without pushing the live card or menu into a second row. */
 html body .header a.brand {position:relative;cursor:pointer}
