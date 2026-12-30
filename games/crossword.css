@@ -197,3 +197,11 @@ html[data-theme=dark] :is(#crossword,#main.puzzles-main){
 .game-notes summary{cursor:pointer;font-weight:bold}
 #main.puzzles-main:has(#crossword) h1{font-size:clamp(26px,4vw,42px);margin-bottom:12px}
 @media(max-width:700px){#main.puzzles-main:has(#crossword){margin-top:14px;width:calc(100% - 22px)}}
+@media(max-width:820px){
+  #main.puzzles-main:has(#crossword) h1{font-size:clamp(23px,7vw,32px)!important;line-height:1.05!important;margin:0 0 8px!important}
+  #crossword .cw-top{padding:6px 0 8px;margin-top:0;gap:6px}
+  #crossword .cw-date{gap:2px 12px}
+  #crossword .cw-tool{min-height:44px}
+  #crossword .cw-strip{min-height:56px}
+  #crossword .cw-board{max-width:clamp(225px,100svh - 503px,470px)}
+}
