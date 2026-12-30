@@ -1,6 +1,32 @@
 {
-  "updated": "2026-12-29T22:32:40-05:00",
+  "updated": "2026-12-30T07:52:28-05:00",
   "events": [
+    {
+      "id": "lights-2026-12-29",
+      "title": "Burlington Festival of Lights",
+      "category": "Festival",
+      "start": "2026-12-29T16:00:00-05:00",
+      "end": "2026-12-30T00:00:00-05:00",
+      "dateLabel": "Tue, Dec 29 · 4 p.m. to midnight",
+      "venue": "Spencer Smith Park",
+      "location": "Spencer Smith Park, 1400 Lakeshore Road, Burlington",
+      "scope": "Burlington",
+      "city": "Burlington",
+      "source": "https://www.burlington.ca/news-and-notices/posts/upcoming-festivals-and-events/burlington-festival-of-lights/",
+      "sourceName": "City of Burlington",
+      "summary": "Walk past more than 60 light displays along the waterfront in Spencer Smith Park.",
+      "details": "Walk past more than 60 light displays along the waterfront in Spencer Smith Park. The lights come on at 4 p.m. and stay on until midnight.",
+      "price": "Free",
+      "isFree": true,
+      "familyFriendly": true,
+      "series": "burlington-festival-of-lights-2026",
+      "weight": 9,
+      "feed": "lights",
+      "verifiedAt": "2026-12-29T22:32:40-05:00",
+      "url": "/events/burlington-festival-of-lights-2026/",
+      "archivedAt": "2026-12-30T07:52:28-05:00",
+      "archiveReason": "expired"
+    },
     {
       "id": "winter-wonders-2026-12-29",
       "title": "Winter Wonders at RBG",
