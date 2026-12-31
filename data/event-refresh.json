@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T13:51:22-05:00",
+  "updated": "2026-12-31T17:40:21-05:00",
   "sources": {
     "budget": {
       "ok": true,
@@ -18,7 +18,7 @@
     },
     "skating": {
       "ok": true,
-      "count": 5,
+      "count": 3,
       "cancellationsSeen": 0
     },
     "lights": {
@@ -49,9 +49,9 @@
       "reason": "Missing confirmed venue"
     }
   ],
-  "expired": 5,
+  "expired": 2,
   "merged": 0,
   "added": 0,
   "cancelled": 0,
-  "active": 342
+  "active": 340
 }
