@@ -7,8 +7,24 @@
   const esc = value => String(value || '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const displayHeadline = value => String(value || '').trim().replace(/\.+$/, '');
 
+  // JSON fields are data. Only allow local paths and explicit secure web links.
+  function feedUrl(raw, localOnly = false) {
+    if (typeof raw !== 'string' || /[\u0000-\u001f\u007f\\]/.test(raw)) return '';
+    const value = raw.trim();
+    if (!value || value.startsWith('//')) return '';
+    if (/^[a-z][a-z0-9+.-]*:/i.test(value) && !/^https?:\/\/[^/]/i.test(value)) return '';
+    try {
+      const target = new URL(value, location.href);
+      if (target.username || target.password) return '';
+      if (target.origin === location.origin && /^https?:$/.test(target.protocol)) {
+        return target.pathname.startsWith('//') ? target.href : target.pathname + target.search + target.hash;
+      }
+      return !localOnly && /^https:\/\/[^/]/i.test(value) && target.protocol === 'https:' ? target.href : '';
+    } catch (_) { return ''; }
+  }
+
   function storyUrl(item) {
-    return item?.storyUrl || item?.url || '';
+    return feedUrl(item?.storyUrl || item?.url);
   }
 
   function timestamp(item) {

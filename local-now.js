@@ -140,6 +140,22 @@ import { incidentMatchesRoute } from '/lib/traffic-route.js';
     return rows.sort((a,b) => Number(b.alert) - Number(a.alert));
   }
 
+  // JSON fields are data. Only allow local paths and explicit secure web links.
+  function feedUrl(raw, localOnly = false) {
+    if (typeof raw !== 'string' || /[\u0000-\u001f\u007f\\]/.test(raw)) return '';
+    const value = raw.trim();
+    if (!value || value.startsWith('//')) return '';
+    if (/^[a-z][a-z0-9+.-]*:/i.test(value) && !/^https?:\/\/[^/]/i.test(value)) return '';
+    try {
+      const target = new URL(value, location.href);
+      if (target.username || target.password) return '';
+      if (target.origin === location.origin && /^https?:$/.test(target.protocol)) {
+        return target.pathname.startsWith('//') ? target.href : target.pathname + target.search + target.hash;
+      }
+      return !localOnly && /^https:\/\/[^/]/i.test(value) && target.protocol === 'https:' ? target.href : '';
+    } catch (_) { return ''; }
+  }
+
   function goModel(data) {
     const model = buildGoModel(data || {}, new Date());
     const title = model.headline.replace(/^Burlington → /, 'GO → ');
@@ -149,7 +165,7 @@ import { incidentMatchesRoute } from '/lib/traffic-route.js';
       detail: model.critical ? model.headline : (model.time
         ? (tomorrow ? 'Tomorrow ' : '') + model.time : 'Train schedule'),
       context: model.time ? [model.status, model.detail].filter(Boolean).join(' · ') : '',
-      url: model.url || '/go/burlington-to-union/',
+      url: feedUrl(model.url) || '/go/burlington-to-union/',
       alert: Boolean(model.alert)
     };
   }
@@ -190,7 +206,7 @@ import { incidentMatchesRoute } from '/lib/traffic-route.js';
       context: item.venue,
       // Event IDs open the matching Explore detail card immediately. A generic
       // event URL would add an unnecessary second tap before the useful detail.
-      url: item.id ? `/explore/?event=${encodeURIComponent(item.id)}` : (item.url || '/explore/'),
+      url: item.id ? `/explore/?event=${encodeURIComponent(item.id)}` : (feedUrl(item.url) || '/explore/'),
       isTonight: tonight
     };
   }

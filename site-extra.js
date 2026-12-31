@@ -596,9 +596,23 @@
       const person = people[i % people.length];
       slide.classList.add('is-changing');
       setTimeout(() => {
-        slide.innerHTML = person.img
-          ? `<img src="${person.img}" alt=""><span>${person.name}</span>`
-          : `<span class="hero-candidate-initials">${person.initials}</span><span>${person.name}</span>`;
+        const label = document.createElement('span');
+        label.textContent = person.name;
+        const portrait = document.createElement('span');
+        portrait.className = 'hero-candidate-initials';
+        portrait.textContent = person.initials;
+        slide.replaceChildren(portrait, label);
+        if (person.img) {
+          try {
+            const url = new URL(person.img);
+            if (url.origin === location.origin && /^https?:$/.test(url.protocol) && !url.username && !url.password) {
+              const image = document.createElement('img');
+              image.alt = '';
+              image.src = url.href;
+              portrait.replaceWith(image);
+            }
+          } catch (_) { /* Keep the initials if the image URL is invalid. */ }
+        }
         slide.classList.remove('is-changing');
       }, 120);
     };
@@ -755,7 +769,7 @@
     applyBrand();
     const searchScript = ensureScript('/site-search.js?v=20261230hint1', 'site-search');
     if (!isHome() && !isElectionPage() && !isArticle() && !document.body.classList.contains('authority-page') && !document.body.classList.contains('food-passport-page')) {
-      ensureScript('/site-bundle.js?v=20261227p1', 'site-bundle');
+      ensureScript('/site-bundle.js?v=20261231secure', 'site-bundle');
     }
     ensureScript('/weather-alert.js?v=20260826f', 'weather-alert');
     if (isArticle()) {

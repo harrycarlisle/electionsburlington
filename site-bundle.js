@@ -1,3 +1,20 @@
+(() => {
+  // JSON fields are data. Only allow local paths and explicit secure web links.
+  function feedUrl(raw, localOnly = false) {
+    if (typeof raw !== 'string' || /[\u0000-\u001f\u007f\\]/.test(raw)) return '';
+    const value = raw.trim();
+    if (!value || value.startsWith('//')) return '';
+    if (/^[a-z][a-z0-9+.-]*:/i.test(value) && !/^https?:\/\/[^/]/i.test(value)) return '';
+    try {
+      const target = new URL(value, location.href);
+      if (target.username || target.password) return '';
+      if (target.origin === location.origin && /^https?:$/.test(target.protocol)) {
+        return target.pathname.startsWith('//') ? target.href : target.pathname + target.search + target.hash;
+      }
+      return !localOnly && /^https:\/\/[^/]/i.test(value) && target.protocol === 'https:' ? target.href : '';
+    } catch (_) { return ''; }
+  }
+
 /* news-v1.js */
 (() => {
   const esc=s=>String(s??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
@@ -28,7 +45,7 @@
     if(/city of burlington|burlingtontoday|focus burlington|burlington election/.test((i.source||'').toLowerCase()))return true;
     return /\bburlington\b|appleby|aldershot|brant street|ward [1-6]|halton region|burloak/.test(hay);
   };
-  const normalizedStory=i=>({date:(i.published||i.date||'').slice(0,10),tag:i.tag||'Burlington',headline:i.headline||i.title||'Burlington update',summary:i.summary||i.description||i.headline||i.title||'',why:i.why||'',importance:Number(i.importance||0),url:i.url||'#',image:i.image||''});
+  const normalizedStory=i=>({date:(i.published||i.date||'').slice(0,10),tag:i.tag||'Burlington',headline:i.headline||i.title||'Burlington update',summary:i.summary||i.description||i.headline||i.title||'',why:i.why||'',importance:Number(i.importance||0),url:feedUrl(i.url),image:feedUrl(i.image,true)});
   const isEditorialStory=i=>{
     const headline=String(i.headline||'').replace(/\s+/g,' ').trim(),summary=String(i.summary||'').replace(/\s+/g,' ').trim(),words=headline.split(/\s+/).filter(Boolean);
     const blocked=/^(list of candidates|for candidates|candidate financials|candidate news and updates|infrastructure and growth|water and wastewater services|water and wastewater for business|low water.*)$/i;
@@ -60,7 +77,7 @@
     const grid=document.querySelector('#dates .date-grid');if(!grid)return;
     [...grid.querySelectorAll('.date-stop')].forEach(card=>{
       if(card.tagName==='A'){card.querySelector('.date-calendar-action')?.remove();card.querySelector('.date-source')?.remove();return}
-      const titleLink=card.querySelector('.date-title-link'),href=titleLink?.getAttribute('href');if(!href)return;
+      const titleLink=card.querySelector('.date-title-link'),href=feedUrl(titleLink?.getAttribute('href'));if(!href)return;
       if(titleLink){const h=titleLink.closest('h3');if(h)h.textContent=titleLink.textContent}
       card.querySelector('.date-calendar-action')?.remove();card.querySelector('.date-source')?.remove();
       const a=document.createElement('a');a.className=card.className;a.href=href;a.target='_blank';a.rel='noopener';a.setAttribute('aria-label',`${card.querySelector('h3')?.textContent||'Election date'} — open details`);a.innerHTML=card.innerHTML;card.replaceWith(a);
@@ -89,7 +106,7 @@
   };
 
   async function stories(){
-    try{const r=await fetch('data/source-monitor.json',{cache:'no-store'}),d=await r.json();return (d.items||[]).map(x=>({...x,headline:x.headline||x.title||'',summary:x.summary||x.description||''})).filter(x=>{const words=x.headline.trim().split(/\s+/);return x.url&&words.length>=6&&words.length<=20&&x.summary.length>=45&&!/^(List of Candidates|For Candidates|Candidate Financials|Candidate News and Updates|Infrastructure and Growth|Low Water.*)$/i.test(x.headline)&&x.summary.toLowerCase()!==x.headline.toLowerCase()&&!/(\b\w+\b)(?:\s+\1){2,}/i.test(x.headline)}).slice(0,3)}catch(_){return[]}
+    try{const r=await fetch('data/source-monitor.json',{cache:'no-store'}),d=await r.json();return (d.items||[]).map(x=>({...x,url:feedUrl(x.url),image:feedUrl(x.image,true),headline:x.headline||x.title||'',summary:x.summary||x.description||''})).filter(x=>{const words=x.headline.trim().split(/\s+/);return x.url&&words.length>=6&&words.length<=20&&x.summary.length>=45&&!/^(List of Candidates|For Candidates|Candidate Financials|Candidate News and Updates|Infrastructure and Growth|Low Water.*)$/i.test(x.headline)&&x.summary.toLowerCase()!==x.headline.toLowerCase()&&!/(\b\w+\b)(?:\s+\1){2,}/i.test(x.headline)}).slice(0,3)}catch(_){return[]}
   }
   const media=item=>item?.image?`<img src="${esc(item.image)}" alt="" loading="eager">`:'<span class="publication-media-mark" aria-hidden="true">B</span>';
   async function buildPublicationHome(){
@@ -127,4 +144,5 @@
   async function enhancePromises(){const shell=document.querySelector('.record-shell'),toolbar=document.querySelector('.record-toolbar');if(!shell||!toolbar||document.querySelector('.polimeter-summary')||shell.dataset.summaryLoading)return;shell.dataset.summaryLoading='1';try{const data=await fetch('data/track-record.json',{cache:'no-store'}).then(r=>r.json()),wrap=document.createElement('section');wrap.className='polimeter-summary';wrap.innerHTML=Object.entries(data.candidates||{}).map(([name,p])=>{const counts={kept:0,progress:0,partial:0,broken:0,other:0};(p.items||[]).forEach(i=>{const s=String(i.status||'').toLowerCase();if(s==='kept')counts.kept++;else if(/advanced|progress/.test(s))counts.progress++;else if(/partial/.test(s))counts.partial++;else if(/broken|not kept/.test(s))counts.broken++;else counts.other++});const total=p.items.length||1,bar=Object.entries(counts).filter(([,n])=>n).map(([k,n])=>`<span class="bar-${k}" style="width:${n/total*100}%"></span>`).join('');return `<article class="promise-overview"><div class="promise-overview-top"><div><span class="promise-place">Burlington · In office</span><small>Current Ward 2 councillor</small><h2>${esc(name)}</h2></div><span class="promise-see">Reviewed record</span></div><div class="promise-metrics"><div><small>Promises tracked</small><strong>${p.items.length}</strong></div><div><small>Last review</small><strong>${esc(data.updated)}</strong></div><div><small>Overall score</small><strong>Not published</strong></div></div><div class="promise-bar" aria-label="Reviewed promise statuses">${bar}</div><div class="promise-legend"><span><i class="bar-kept"></i>Kept ${counts.kept}</span><span><i class="bar-progress"></i>In progress ${counts.progress}</span>${counts.partial?`<span><i class="bar-partial"></i>Partly kept ${counts.partial}</span>`:''}${counts.broken?`<span><i class="bar-broken"></i>Broken ${counts.broken}</span>`:''}</div><p class="promise-sample-note">This describes the ${p.items.length} commitments reviewed so far. It is not a complete record or a candidate grade.</p></article>`}).join('');toolbar.before(wrap)}catch(_){}finally{shell.dataset.summaryLoading=''}}
   function run(){fixCompare();fixBallot();fixEvidence();fixPuzzles();fixDates();tidyFooter();enhancePromises()}
   document.addEventListener('DOMContentLoaded',()=>{buildPublicationHome();run();const body=document.body;if(!body||body.dataset.bundleWatch==='1')return;body.dataset.bundleWatch='1';let queued=false;new MutationObserver(()=>{if(queued)return;queued=true;requestAnimationFrame(()=>{queued=false;run()})}).observe(body,{childList:true,subtree:false})},{once:true});
+})();
 })();
