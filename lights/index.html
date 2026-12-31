@@ -1,11 +1,43 @@
 <!doctype html>
-<html lang="en-CA">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>Light Up Burlington | Burlington News</title>
-<style>body{background:#081725;color:#fff;font:1.1rem/1.5 system-ui;display:grid;min-height:95svh;place-items:center;margin:0}main{padding:2rem;max-width:28rem}h1{font-size:clamp(1.6rem,6vw,2.3rem);line-height:1.1}a{color:#ffcf65;display:inline-block;padding:12px 0}</style>
-</head>
-<body><main><h1>Light Up Burlington</h1><p>The map is temporarily unavailable.</p><a href="/">Back to Burlington News</a></main></body>
-</html>
+<html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; frame-src https://lights.burlingtonnews.ca; img-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Light Up Burlington | Interactive 3D Map of Burlington, Ontario</title>
+<meta name="description" content="What’s happening a few streets over? Read public notes or leave a message on the Burlington, Ontario map.">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#10273c">
+<link rel="canonical" href="https://burlingtonnews.ca/lights/">
+<link rel="icon" href="/assets/brand/favicon-32x32.png" type="image/png">
+<meta property="og:title" content="Light Up Burlington | What’s happening a few streets over?">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Burlington News">
+<meta property="og:locale" content="en_CA">
+<meta property="og:url" content="https://burlingtonnews.ca/lights/">
+<meta property="og:image" content="https://burlingtonnews.ca/assets/editorial/home-share.webp">
+<meta property="og:image:alt" content="Burlington News">
+<meta property="og:description" content="What’s happening a few streets over? Read public notes or leave a message on the Burlington, Ontario map.">
+<meta name="twitter:image" content="https://burlingtonnews.ca/assets/editorial/home-share.webp">
+<meta name="twitter:title" content="Light Up Burlington">
+<meta name="twitter:description" content="What’s happening a few streets over? Read public notes or leave a message on the Burlington, Ontario map.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","@id":"https://burlingtonnews.ca/lights/#page","name":"Light Up Burlington | Interactive 3D Map of Burlington, Ontario","url":"https://burlingtonnews.ca/lights/","inLanguage":"en-CA","description":"What’s happening a few streets over? Read public notes or leave a message on the Burlington, Ontario map.","image":"https://burlingtonnews.ca/assets/editorial/home-share.webp","publisher":{"@type":"Organization","@id":"https://burlingtonnews.ca/#publisher","name":"Burlington News","url":"https://burlingtonnews.ca/"},"isPartOf":{"@type":"WebSite","@id":"https://burlingtonnews.ca/#website","name":"Burlington News","url":"https://burlingtonnews.ca/"},"mainEntity":{"@type":"Map","@id":"https://burlingtonnews.ca/lights/#map","url":"https://burlingtonnews.ca/lights/","name":"Light Up Burlington","image":"https://burlingtonnews.ca/assets/editorial/home-share.webp","about":{"@type":"City","name":"Burlington","containedInPlace":{"@type":"State","name":"Ontario","containedInPlace":{"@type":"Country","name":"Canada"}}}}}</script>
+<meta name="twitter:card" content="summary_large_image">
+<style>
+html,body,iframe{width:100%;height:100%;border:0;margin:0;display:block}body{background:#10273c;color:#fff;font:16px/1.45 system-ui}
+#fallback{position:fixed;inset:0;place-content:center;text-align:center;padding:18px;background:#10273c}
+#fallback:not([hidden]){display:grid}a{color:#ffe595;padding:14px}
+</style></head><body>
+<div id="fallback" role="status" hidden><strong>Having trouble loading the map?</strong>
+<a href="https://lights.burlingtonnews.ca/lights/">Open Light Up Burlington directly</a><a href="/">Back to Burlington News</a></div>
+<iframe title="Light Up Burlington neighbourhood map" referrerpolicy="no-referrer" allow="fullscreen" allowfullscreen></iframe>
+<script>
+const map=document.querySelector('iframe'),panel=document.getElementById('fallback');
+const alarm=setTimeout(()=>panel.hidden=false,16000);
+window.addEventListener('message',event=>{
+ if(event.source===map.contentWindow&&event.origin==='https://lights.burlingtonnews.ca'&&event.data?.type==='lights-map-loaded'){
+  clearTimeout(alarm);panel.hidden=true
+ }
+});
+map.src='https://lights.burlingtonnews.ca/lights/';
+</script>
+<noscript>Turn on JavaScript to use the map, or <a href="/">return to Burlington News</a>.</noscript>
+</body></html>
