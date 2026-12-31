@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T11:46:31-05:00",
+  "updated": "2026-12-31T13:51:22-05:00",
   "sources": {
     "budget": {
       "ok": true,
@@ -8,7 +8,7 @@
     },
     "bpl": {
       "ok": true,
-      "count": 333,
+      "count": 328,
       "cancellationsSeen": 0
     },
     "downtown": {
@@ -49,9 +49,9 @@
       "reason": "Missing confirmed venue"
     }
   ],
-  "expired": 0,
+  "expired": 5,
   "merged": 0,
   "added": 0,
   "cancelled": 0,
-  "active": 347
+  "active": 342
 }
