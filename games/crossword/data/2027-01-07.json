@@ -1,0 +1,94 @@
+{
+ "id": "2027-01-07",
+ "label": "Thursday, January 7, 2027",
+ "title": "Swing Shift",
+ "grid": [
+  "##HIT",
+  "#FORE",
+  "ALTON",
+  "TEENS",
+  "EEL##"
+ ],
+ "words": [
+  {
+   "n": 1,
+   "row": 0,
+   "col": 2,
+   "dir": "across",
+   "answer": "HIT",
+   "clue": "Single or double on a Hamilton baseball diamond"
+  },
+  {
+   "n": 4,
+   "row": 1,
+   "col": 1,
+   "dir": "across",
+   "answer": "FORE",
+   "clue": "Golfer’s warning shout"
+  },
+  {
+   "n": 5,
+   "row": 2,
+   "col": 0,
+   "dir": "across",
+   "answer": "ALTON",
+   "clue": "Burlington library branch on Tim Dobbie Drive"
+  },
+  {
+   "n": 6,
+   "row": 3,
+   "col": 0,
+   "dir": "across",
+   "answer": "TEENS",
+   "clue": "Ages thirteen through nineteen"
+  },
+  {
+   "n": 7,
+   "row": 4,
+   "col": 0,
+   "dir": "across",
+   "answer": "EEL",
+   "clue": "Long, slippery fish"
+  },
+  {
+   "n": 5,
+   "row": 2,
+   "col": 0,
+   "dir": "down",
+   "answer": "ATE",
+   "clue": "Had a bite"
+  },
+  {
+   "n": 4,
+   "row": 1,
+   "col": 1,
+   "dir": "down",
+   "answer": "FLEE",
+   "clue": "Run from danger, as deer might on a Burlington trail"
+  },
+  {
+   "n": 1,
+   "row": 0,
+   "col": 2,
+   "dir": "down",
+   "answer": "HOTEL",
+   "clue": "Where a Hamilton visitor might book a suite"
+  },
+  {
+   "n": 2,
+   "row": 0,
+   "col": 3,
+   "dir": "down",
+   "answer": "IRON",
+   "clue": "Club for a tee shot on a short Burlington par three"
+  },
+  {
+   "n": 3,
+   "row": 0,
+   "col": 4,
+   "dir": "down",
+   "answer": "TENS",
+   "clue": "Place to the left of the ones"
+  }
+ ]
+}
