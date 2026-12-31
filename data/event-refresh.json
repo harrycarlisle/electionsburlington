@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-30T22:42:45-05:00",
+  "updated": "2026-12-31T08:08:44-05:00",
   "sources": {
     "budget": {
       "ok": true,
@@ -8,7 +8,7 @@
     },
     "bpl": {
       "ok": true,
-      "count": 324,
+      "count": 333,
       "cancellationsSeen": 0
     },
     "downtown": {
@@ -23,7 +23,7 @@
     },
     "lights": {
       "ok": true,
-      "count": 5,
+      "count": 4,
       "cancellationsSeen": 0
     },
     "winter": {
@@ -49,9 +49,9 @@
       "reason": "Missing confirmed venue"
     }
   ],
-  "expired": 6,
+  "expired": 1,
   "merged": 0,
-  "added": 0,
+  "added": 9,
   "cancelled": 0,
-  "active": 339
+  "active": 347
 }
