@@ -259,6 +259,7 @@
         ${navLink('/explore/', 'explore', 'Explore')}
         ${navLink('/sports/', 'sports', 'Sports')}
         ${navLink('/games/', 'games', 'Puzzles')}
+        ${navLink('/lights/', 'lights', 'Light Up Burlington')}
       </div>
       ${divider}
       <div class="menu-primary menu-utility-links" role="list">
