@@ -2,6 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:news="http://www.google.com/schemas/sitemap-news/0.9">
   <url>
+    <loc>https://burlingtonnews.ca/stories/new-years-day-burlington-open-closed-2027/</loc>
+    <news:news>
+      <news:publication><news:name>Burlington News</news:name><news:language>en</news:language></news:publication>
+      <news:publication_date>2026-12-31T11:48:42-05:00</news:publication_date>
+      <news:title>What is open in Burlington on New Year’s Day?</news:title>
+    </news:news>
+  </url>
+  <url>
     <loc>https://burlingtonnews.ca/stories/halton-garbage-bins-burlington-townhouses/</loc>
     <news:news>
       <news:publication><news:name>Burlington News</news:name><news:language>en</news:language></news:publication>
