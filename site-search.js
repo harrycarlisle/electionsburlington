@@ -13,7 +13,6 @@
       title:'Burlington in ' + year, url:'/news/' + year + '/', section:'News', keywords:'stories archive ' + year
     })),
     {title:'Explore Burlington',url:'/explore/',section:'Explore',keywords:'this weekend bored passport calendar places free farmers market date night things to do'},
-    {title:'Light Up Burlington · A 3D map of neighbourhood lights',url:'/lights/',section:'Explore',keywords:'map neighbourhood notes illustrated street tour'},
     {title:'Search the events calendar',url:'/explore/?view=all',section:'Explore',keywords:'events this month tomorrow music family shows library concerts skating festival market today'},
     {title:'Burlington neighbourhoods',url:'/neighbourhoods/',section:'Neighbourhoods',keywords:'planning map street construction'},
     {title:'Aldershot neighbourhood guide',url:'/neighbourhoods/aldershot/',section:'Neighbourhoods',keywords:'Plains Road King Road station district'},
