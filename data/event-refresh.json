@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-01T08:41:19-05:00",
+  "updated": "2027-01-01T13:54:08-05:00",
   "sources": {
     "budget": {
       "ok": true,
@@ -44,9 +44,9 @@
       "reason": "Missing confirmed venue"
     }
   ],
-  "expired": 1,
+  "expired": 0,
   "merged": 0,
-  "added": 3,
+  "added": 0,
   "cancelled": 0,
   "active": 342
 }
