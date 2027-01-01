@@ -1,0 +1,94 @@
+{
+ "id": "2027-01-08",
+ "label": "Friday, January 8, 2027",
+ "title": "Morning Rush",
+ "grid": [
+  "##TIM",
+  "#RACE",
+  "COMET",
+  "APE##",
+  "BED##"
+ ],
+ "words": [
+  {
+   "n": 1,
+   "row": 0,
+   "col": 2,
+   "dir": "across",
+   "answer": "TIM",
+   "clue": "First name on the coffee chain that got its start in east Hamilton"
+  },
+  {
+   "n": 4,
+   "row": 1,
+   "col": 1,
+   "dir": "across",
+   "answer": "RACE",
+   "clue": "Contest with a finish line"
+  },
+  {
+   "n": 5,
+   "row": 2,
+   "col": 0,
+   "dir": "across",
+   "answer": "COMET",
+   "clue": "Tailed object a stargazer north of Burlington might spot"
+  },
+  {
+   "n": 6,
+   "row": 3,
+   "col": 0,
+   "dir": "across",
+   "answer": "APE",
+   "clue": "Mimic someone’s gestures"
+  },
+  {
+   "n": 7,
+   "row": 4,
+   "col": 0,
+   "dir": "across",
+   "answer": "BED",
+   "clue": "Garden plot in a Burlington backyard"
+  },
+  {
+   "n": 5,
+   "row": 2,
+   "col": 0,
+   "dir": "down",
+   "answer": "CAB",
+   "clue": "Ride with a meter"
+  },
+  {
+   "n": 4,
+   "row": 1,
+   "col": 1,
+   "dir": "down",
+   "answer": "ROPE",
+   "clue": "Thick cord for tying up a boat"
+  },
+  {
+   "n": 1,
+   "row": 0,
+   "col": 2,
+   "dir": "down",
+   "answer": "TAMED",
+   "clue": "Brought under control, as weeds in a Hamilton garden"
+  },
+  {
+   "n": 2,
+   "row": 0,
+   "col": 3,
+   "dir": "down",
+   "answer": "ICE",
+   "clue": "Appleby ___ Centre, Burlington skating venue"
+  },
+  {
+   "n": 3,
+   "row": 0,
+   "col": 4,
+   "dir": "down",
+   "answer": "MET",
+   "clue": "Was introduced to"
+  }
+ ]
+}
