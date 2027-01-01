@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31T22:49:38-05:00",
+  "updated": "2027-01-01T08:41:19-05:00",
   "sources": {
     "budget": {
       "ok": true,
@@ -8,7 +8,7 @@
     },
     "bpl": {
       "ok": true,
-      "count": 328,
+      "count": 331,
       "cancellationsSeen": 0
     },
     "downtown": {
@@ -23,7 +23,7 @@
     },
     "lights": {
       "ok": true,
-      "count": 4,
+      "count": 3,
       "cancellationsSeen": 0
     },
     "winter": {
@@ -40,18 +40,13 @@
     },
     {
       "source": "downtown",
-      "id": "bia-60355",
-      "reason": "Conflicting BIA and performing arts centre dates. Confirm before listing."
-    },
-    {
-      "source": "downtown",
       "id": "bia-62274",
       "reason": "Missing confirmed venue"
     }
   ],
-  "expired": 0,
+  "expired": 1,
   "merged": 0,
-  "added": 0,
+  "added": 3,
   "cancelled": 0,
-  "active": 340
+  "active": 342
 }
