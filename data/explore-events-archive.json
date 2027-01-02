@@ -1,6 +1,32 @@
 {
-  "updated": "2027-01-01T17:46:23-05:00",
+  "updated": "2027-01-02T07:16:20-05:00",
   "events": [
+    {
+      "id": "lights-2027-01-01",
+      "title": "Burlington Festival of Lights",
+      "category": "Festival",
+      "start": "2027-01-01T16:00:00-05:00",
+      "end": "2027-01-02T00:00:00-05:00",
+      "dateLabel": "Fri, Jan 1 · 4 p.m. to midnight",
+      "venue": "Spencer Smith Park",
+      "location": "Spencer Smith Park, 1400 Lakeshore Road, Burlington",
+      "scope": "Burlington",
+      "city": "Burlington",
+      "source": "https://www.burlington.ca/news-and-notices/posts/upcoming-festivals-and-events/burlington-festival-of-lights/",
+      "sourceName": "City of Burlington",
+      "summary": "Walk past more than 60 light displays along the waterfront in Spencer Smith Park.",
+      "details": "Walk past more than 60 light displays along the waterfront in Spencer Smith Park. The lights come on at 4 p.m. and stay on until midnight.",
+      "price": "Free",
+      "isFree": true,
+      "familyFriendly": true,
+      "series": "burlington-festival-of-lights-2026",
+      "weight": 9,
+      "feed": "lights",
+      "verifiedAt": "2027-01-01T22:31:01-05:00",
+      "url": "/events/burlington-festival-of-lights-2026/",
+      "archivedAt": "2027-01-02T07:16:20-05:00",
+      "archiveReason": "expired"
+    },
     {
       "id": "skate-20270101-appleby-rink-4",
       "title": "Free holiday skate at Appleby Ice Centre, Rink 4",
