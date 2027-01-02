@@ -241,16 +241,12 @@
 
   function buildDrawer(nav) {
     const electionPrimary = electionInPrimaryNav();
-    const divider = '<div class="menu-section-divider" aria-hidden="true" style="height:1px!important;margin:10px 6px!important;padding:0!important;border:0!important;background:var(--line,#d8e2ec)!important;overflow:visible!important"></div>';
+    const divider = '<div class="menu-section-divider" aria-hidden="true" style="height:1px!important;margin:5px 6px!important;padding:0!important;border:0!important;background:var(--line,#d8e2ec)!important;overflow:visible!important"></div>';
     nav.className = 'nav menu-panel';
     nav.innerHTML = `
       <div class="menu-drawer-top">
         <button class="menu-theme-toggle" type="button" data-theme-toggle aria-label="Dark mode"></button>
         ${drawerSearchMarkup()}
-      </div>
-      <div class="menu-scroll-cue" data-menu-scroll-cue hidden aria-hidden="true">
-        <span>More menu items below</span>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 9 5 5 5-5"></path></svg>
       </div>
       <div class="menu-primary" role="list">
         ${navLink('/', 'home', 'Home')}
@@ -278,16 +274,6 @@
       <div class="menu-drawer-util">
         <a class="drawer-weather-line" href="https://weather.gc.ca/city/pages/on-15_metric_e.html" rel="noopener" data-weather-temperature data-weather-drawer>Burlington weather</a>
       </div>`;
-    const syncScrollCue = () => {
-      const cue = nav.querySelector('[data-menu-scroll-cue]');
-      if (!cue) return;
-      cue.hidden = nav.scrollHeight <= nav.clientHeight + 4 || nav.scrollTop > 24;
-    };
-    nav._menuScrollCueSync = syncScrollCue;
-    if (nav.dataset.scrollCueBound !== 'true') {
-      nav.addEventListener('scroll', () => nav._menuScrollCueSync?.(), { passive: true });
-      nav.dataset.scrollCueBound = 'true';
-    }
     installDrawerSearch(nav);
     try { window.BurlingtonWeather?.load(); } catch (_) {}
   }
@@ -457,7 +443,6 @@
       backdrop.hidden = false;
       lockScroll();
       requestAnimationFrame(() => {
-        nav._menuScrollCueSync?.();
         nav.querySelector('.menu-primary a, a.menu-link')?.focus();
       });
     };
@@ -640,7 +625,7 @@
     }
     // The legacy bundle respects this marker and leaves the linked wordmark intact.
     footer.dataset.newsFooter = '3';
-    footer.innerHTML = '<div class="site-legal-footer-inner"><a class="footer-news-brand" href="/" aria-label="Burlington News home"><span class="news-brand-mark" aria-hidden="true"></span><div><strong>Burlington News</strong><p>Independent news for Burlington, Ontario.</p></div></a><div class="site-footer-columns"><nav aria-label="Explore"><strong>Explore</strong><a href="/news/">News</a><a href="/elections/">Elections</a><a href="/explore/">Explore</a><a href="/traffic/">Traffic</a><a href="/go/">GO</a><a href="/development/">Development</a><a href="/sports/">Sports</a></nav><nav aria-label="About"><strong>About</strong><a href="/about/">About</a><a href="/editorial-standards/">Editorial standards</a><a href="/corrections/">Corrections</a><a href="/methodology.html">Sources</a><a href="/feedback/">Feedback</a><a href="/work-with-us/">Work with us</a></nav></div><p class="preferred-source"><a href="https://www.google.com/preferences/source?q=burlingtonnews.ca">Add Burlington News as a preferred source on Google</a></p></div>';
+    footer.innerHTML = '<div class="site-legal-footer-inner"><a class="footer-news-brand" href="/" aria-label="Burlington News home"><span class="news-brand-mark" aria-hidden="true"></span><div><strong>Burlington News</strong><p>Independent news for Burlington, Ontario.</p></div></a><div class="site-footer-columns"><nav aria-label="Explore"><strong>Explore</strong><a href="/news/">News</a><a href="/elections/">Elections</a><a href="/explore/">Explore</a><a href="/traffic/">Traffic</a><a href="/go/">GO</a><a href="/development/">Development</a><a href="/sports/">Sports</a></nav><nav aria-label="About"><strong>About</strong><a href="/about/">About</a><a href="/editorial-standards/">Editorial standards</a><a href="/corrections/">Corrections</a><a href="/methodology.html">Sources</a><a href="/feedback/">Feedback</a><a href="/work-with-us/">Work with us</a></nav></div><p class="preferred-source"><a href="https://www.google.com/preferences/source?q=burlingtonnews.ca">Add as a preferred source on Google</a></p><nav class="bn-policies" aria-label="Site policies"><a href="/privacy.html">Privacy</a><a href="/terms.html">Terms</a><a href="/feedback/">Accessibility feedback</a></nav><small>© '+new Date().getFullYear()+' Burlington News</small></div>';
   }
 
   function applyTiming(data) {
